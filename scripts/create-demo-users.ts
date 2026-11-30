@@ -19,14 +19,14 @@ const demoUsers: DemoUser[] = [
   {
     email: 'owner@hameesattire.com',
     password: 'admin123',
-    name: 'Shop Owner',
+    name: 'Jagmeet Dhariwal',
     role: 'OWNER',
     phone: '+91-9876543210',
   },
   {
     email: 'admin@hameesattire.com',
     password: 'admin123',
-    name: 'Administrator',
+    name: 'Harlagan Singh Pannu',
     role: 'ADMIN',
     phone: '+91-9876543211',
   },

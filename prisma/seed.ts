@@ -108,7 +108,7 @@ async function main() {
     data: {
       email: 'owner@hameesattire.com',
       password: hashedPassword,
-      name: 'Hamees Khan (Owner)',
+      name: 'Jagmeet Dhariwal',
       role: UserRole.OWNER,
       phone: '+91 98765 43210',
     },
@@ -118,7 +118,7 @@ async function main() {
     data: {
       email: 'admin@hameesattire.com',
       password: hashedPassword,
-      name: 'Zara Ahmed (Admin)',
+      name: 'Harlagan Singh Pannu',
       role: UserRole.ADMIN,
       phone: '+91 98765 43211',
     },
