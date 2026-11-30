@@ -158,6 +158,31 @@ Tests may override a model or `$transaction` by assignment or with `vi.mocked(..
 
 `lib/excel-processor.ts` handles Excel import with safe-fail (continues on invalid rows). `scripts/export-to-excel.ts` exports current DB data. Orders/Order Items/POs are export-only (no import) due to stock reservation complexity.
 
+## Repository Lens (FeatureTrace markers, Function Lens, generated docs)
+
+Static, read-only tooling ([repository-lens](https://github.com/gagneet/repository-lens); profile in `repolens.toml`). It never imports the app or touches the database. CI (`.github/workflows/repolens.yml`) pins the repolens commit and fails a PR on a new marker issue, a new undocumented export, or a stale lens digest / FeatureTrace map / `docs/generated/` file.
+
+- Markers: `// @featuretrace:<tag>` + `Layer:` / `Data flow:` / `Related:` (/ `Table:`) in the **first 10 lines** of a file, after any `'use client'`. Every `Related:` path must carry its own marker. `// @functionlens:fn-…` ids sit directly above a function (or its JSDoc); move them with the function, never copy them
+- Outputs: `docs/featuretrace/` (per-tag maps + `FEATURETRACE_INDEX.md`), `docs/generated/` (OpenAPI, Prisma ER diagram, architecture, per-route-area pages), `.repolens/function_lens_digest.json`, and the ratchet baselines `.repolens/featuretrace_baseline.json` / `.repolens/docstring_baseline.json`. Never hand-edit these; `docs/FEATURETRACE.md` and `docs/MINDMAPS.md` keep only the narrative
+
+```bash
+RL="python3 /path/to/repository-lens/bin/repolens"    # needs its [stack] extras (tree-sitter, sqlglot)
+$RL analyze --out .repolens/analysis                  # fix API_CALL_WITHOUT_HANDLER / API_METHOD_MISMATCH / SQL_* first
+# new files: draft markers/ids/JSDoc, review the patch, apply, then rename the tag and drop "(draft)"
+$RL featuretrace propose --jsdoc --function-lens --tag <route-area>=<feature>
+$RL featuretrace propose --apply                      # files must be committed (clean) first
+# after any code change, regenerate and commit:
+$RL featuretrace audit --check && $RL docs coverage --check
+PYTHONHASHSEED=0 $RL docs generate --out docs/generated   # fixed seed: 0.3.0 output order depends on it
+$RL lens
+$RL featuretrace map --index --out docs/featuretrace/ && $RL featuretrace map <tag> --format all --out docs/featuretrace/
+$RL featuretrace map --check                          # every committed map current
+# after a genuine improvement (fewer issues / more JSDoc), lock it in:
+$RL featuretrace audit --update-baseline; $RL docs coverage --update-baseline
+```
+
+Drafted JSDoc opens with `TODO(repolens)` and counts as undocumented until the purpose is written. `tests/unit/api/purchase-orders.test.ts` is excluded from the scan (the parser rejects `typeof import()` type arguments; see `repolens.toml`).
+
 ## Deployment Notes
 
 - **Port**: 3009 (other apps on server: 3002, 3003, 8000, 8001 — no conflicts)

@@ -5,6 +5,22 @@
 > **Inspired by:** [CodeSee.io](https://codesee.io) concept — code should be self-documenting about its own relationships.
 >
 > Format: `Page → Component → API Route → lib function → Prisma model`
+>
+> **Generated maps come first.** The linkage below (which page calls which route, which handler
+> touches which table) is now generated from the source by [Repository Lens](https://github.com/gagneet/repository-lens)
+> and checked in CI (`.github/workflows/repolens.yml`):
+>
+> | What | Where |
+> |---|---|
+> | Per-feature flowchart, mindmap, tour and JSON graph from the `@featuretrace:` markers | [`docs/featuretrace/`](featuretrace/FEATURETRACE_INDEX.md) |
+> | OpenAPI 3.1 for every `app/api` route, with callers and tables | [`docs/generated/openapi.json`](generated/openapi.json) |
+> | ER diagram from `prisma/schema.prisma` | [`docs/generated/schema.md`](generated/schema.md) |
+> | Architecture flowchart and per-route-area evidence pages | [`docs/generated/architecture.md`](generated/architecture.md), [`docs/generated/features/`](generated/features/) |
+> | Function index (stable `@functionlens:` ids) | `.repolens/function_lens_digest.json` — `repolens lens --lookup <id or name>` |
+>
+> Where this hand-written page and a generated file disagree, the generated file is right and this
+> page is stale. This page keeps what static analysis cannot see: business rules, intent and the
+> narrative call chains. How to regenerate: CLAUDE.md, "Repository Lens".
 
 ---
 
@@ -207,39 +223,7 @@ const navItems = allNavItems.filter(item =>
 
 ### Entity Relationship Diagram
 
-```
-User ──────────────────┐
- │                     │ createdBy
- │ created             ▼
- ├──── Order ◄──── Customer ◄──── Measurement
- │      │               │              │
- │      │               └── WhatsAppMessage
- │      │
- │      ├──── OrderItem ──► GarmentPattern ──► GarmentAccessory ──► AccessoryInventory
- │      │         │
- │      │         └──► ClothInventory
- │      │         └──► Measurement (per-item copy)
- │      │         └──── DesignUpload
- │      │         └──── User (assignedTailor)
- │      │
- │      ├──── OrderHistory
- │      ├──── PaymentInstallment
- │      ├──── StockMovement ──► ClothInventory
- │      └──── AccessoryStockMovement ──► AccessoryInventory
- │
- ├──── Expense
- ├──── UploadHistory
- └──── StockMovement
-
-ClothInventory ──► Supplier ◄── AccessoryInventory
-     │                │
-     └── SupplierPrice └── PurchaseOrder ──► POItem
-
-Alert (standalone — references relatedId/relatedType by convention)
-Settings (standalone key-value store)
-BusinessSettings (singleton)
-WhatsAppTemplate (standalone)
-```
+Generated from `prisma/schema.prisma`: [`docs/generated/schema.md`](generated/schema.md) (Mermaid ER diagram of every model, column and foreign key). The hand-drawn diagram that was here had drifted from the schema and was removed.
 
 ### Model Quick Reference
 
@@ -1454,88 +1438,9 @@ processRows(rows): Promise<ProcessResult>
 
 ## 23. API Route Directory
 
-### Authentication
-| Route | Method | Permission | Description |
-|-------|--------|-----------|-------------|
-| `/api/auth/[...nextauth]` | GET, POST | none | NextAuth handler |
+Generated, not maintained by hand: [`docs/generated/openapi.json`](generated/openapi.json) lists every route handler under `app/api` with its methods, path parameters, static callers and the tables it reads and writes; [`docs/generated/features/<area>.md`](generated/features/) has the same per route area with an endpoint-by-endpoint debugging chain. Permissions are not inferred there: read the handler's `requirePermission(...)` call and `lib/permissions.ts`.
 
-### Orders
-| Route | Method | Permission | DB Models Touched |
-|-------|--------|-----------|-------------------|
-| `/api/orders` | GET | view_orders | Order, Customer, OrderItem; returns `statusCounts` for tab bar |
-| `/api/orders` | POST | create_order | Order, OrderItem, ClothInventory, AccessoryInventory, StockMovement, OrderHistory |
-| `/api/orders/[id]` | GET | view_orders | Order + all relations |
-| `/api/orders/[id]` | PATCH | update_order | Order, OrderHistory |
-| `/api/orders/[id]` | DELETE | delete_order | Order (soft delete) |
-| `/api/orders/[id]/status` | PATCH | update_order_status | Order, ClothInventory, StockMovement, OrderHistory |
-| `/api/orders/[id]/split` | POST | update_order | Order(×2), OrderItem, StockMovement, OrderHistory |
-| `/api/orders/[id]/payments` | POST | update_order | PaymentInstallment, Order |
-| `/api/orders/[id]/installments` | GET | view_orders | PaymentInstallment |
-| `/api/orders/[id]/items/[itemId]` | PATCH | update_order | OrderItem |
-| `/api/orders/[id]/tailor-notes` | PATCH | update_order_status | Order, OrderHistory |
-
-### Excel VBA Integration (API-key auth, no session)
-| Route | Method | Auth | Description |
-|-------|--------|------|-------------|
-| `/api/excel/submit-order` | POST | x-excel-api-key header | Create order from Excel VBA macro; upserts Customer; creates Measurement, Order, OrderItem, StockMovement |
-| `/api/excel/submit-order` | GET | x-excel-api-key header | Health check; returns garment patterns + cloth inventory for dropdown population |
-
-### Customers
-| Route | Method | Permission | DB Models |
-|-------|--------|-----------|-----------|
-| `/api/customers` | GET | view_customers | Customer |
-| `/api/customers` | POST | manage_customers | Customer |
-| `/api/customers/[id]` | GET | view_customers | Customer, Order, Measurement |
-| `/api/customers/[id]` | PATCH | manage_customers | Customer |
-| `/api/customers/[id]` | DELETE | delete_customer | Customer |
-| `/api/customers/returning` | GET | view_customer_reports | Customer, Order |
-| `/api/customers/[id]/measurements` | GET/POST | manage_measurements | Measurement |
-| `/api/customers/[id]/measurements/[mId]` | PATCH/DELETE | manage_measurements | Measurement |
-| `/api/customers/[id]/measurements/[mId]/history` | GET | manage_measurements | Measurement |
-
-### Inventory
-| Route | Method | Permission | DB Models |
-|-------|--------|-----------|-----------|
-| `/api/inventory/cloth` | GET/POST | view/add_inventory | ClothInventory |
-| `/api/inventory/cloth/[id]` | GET/PATCH/DELETE | view/manage/delete_inventory | ClothInventory |
-| `/api/inventory/cloth/[id]/adjust-stock` | POST | manage_inventory | ClothInventory, StockMovement |
-| `/api/inventory/cloth/[id]/history` | GET | view_inventory | StockMovement |
-| `/api/inventory/accessories` | GET/POST | view/add_inventory | AccessoryInventory |
-| `/api/inventory/accessories/[id]` | GET/PATCH/DELETE | view/manage/delete_inventory | AccessoryInventory |
-| `/api/inventory/low-stock` | GET | view_inventory | ClothInventory |
-| `/api/inventory/barcode` | GET | view_inventory | ClothInventory |
-
-### Purchase Orders
-| Route | Method | Permission | DB Models |
-|-------|--------|-----------|-----------|
-| `/api/purchase-orders` | GET/POST | view/manage_purchase_orders | PurchaseOrder, POItem |
-| `/api/purchase-orders/[id]` | GET/PATCH/DELETE | view/manage/delete_purchase_order | PurchaseOrder |
-| `/api/purchase-orders/[id]/receive` | POST | manage_purchase_orders | PurchaseOrder, POItem, ClothInventory, StockMovement |
-| `/api/purchase-orders/[id]/payment` | POST | manage_purchase_orders | PurchaseOrder |
-
-### Reports & Dashboard
-| Route | Method | Permission | DB Models |
-|-------|--------|-----------|-----------|
-| `/api/dashboard/stats` | GET | view_dashboard | Order, Customer, ClothInventory, Expense |
-| `/api/dashboard/enhanced-stats` | GET | view_dashboard | Order, Customer, ClothInventory, Expense, StockMovement |
-| `/api/reports/financial` | GET | view_financial_reports | Order, Expense, PaymentInstallment |
-| `/api/reports/expenses` | GET | view_expense_reports | Expense |
-| `/api/reports/customers` | GET | view_customer_reports | Customer, Order |
-
-### Other Features
-| Route | Method | Permission | Notes |
-|-------|--------|-----------|-------|
-| `/api/alerts` | GET | view_alerts | Alert |
-| `/api/alerts/generate` | POST | manage_alerts | Triggers lib/generate-alerts.ts |
-| `/api/alerts/[id]/read` | PATCH | view_alerts | Alert |
-| `/api/alerts/[id]/dismiss` | PATCH | view_alerts | Alert |
-| `/api/expenses` | GET/POST | view/manage_expenses | Expense |
-| `/api/garment-patterns` | GET/POST | view/manage_garment_types | GarmentPattern |
-| `/api/whatsapp/send` | POST | update_order | WhatsAppMessage, WhatsAppService |
-| `/api/whatsapp/templates` | GET | view_orders | WhatsAppTemplate |
-| `/api/bulk-upload/process` | POST | bulk_upload | Customer, ClothInventory, AccessoryInventory |
-| `/api/admin/users` | GET/POST | manage_users | User |
-| `/api/measurements/[id]` | GET/PATCH | manage_measurements | Measurement |
+The table that was here listed handlers that did not exist (`GET` and `DELETE /api/orders/[id]`) and had fallen behind the routes added since; it was removed rather than corrected by hand.
 
 ---
 
@@ -1911,60 +1816,33 @@ INVENTORY ADJUSTMENT (manual correction)
 
 ---
 
-## Code Comments Standard (FeatureTrace Inline Documentation)
+## Code Comments Standard (FeatureTrace markers)
 
-All new code added to this codebase should follow this comment standard to keep FeatureTrace current:
-
-### API Route Comment Block
-
-```typescript
-/**
- * @featuretrace Order Creation
- * @route POST /api/orders
- * @permission create_order
- * @calls lib/gst-utils.ts:calculateGST, lib/utils.ts:generateOrderNumber
- * @writes Order, OrderItem, StockMovement, AccessoryStockMovement, OrderHistory
- * @reads Customer, GarmentPattern, ClothInventory, AccessoryInventory
- * @atomic prisma.$transaction — all writes succeed or all fail
- * @sideeffects ClothInventory.reserved increases, async alert generation
- */
-export async function POST(req: Request) { ... }
-```
-
-### Component Comment Block
+Pages, route handlers and server libraries carry a compact marker in their **first 10 lines**,
+which `repolens featuretrace audit` checks and `repolens featuretrace map` draws:
 
 ```typescript
-/**
- * @featuretrace Order Status Update
- * @component OrderActions
- * @renders Status update buttons + confirmation dialog
- * @calls PATCH /api/orders/[id]/status
- * @reads order.status (from props)
- * @permissions update_order_status | update_order
- * @stateeffect Order status changes → triggers stock movement if DELIVERED/CANCELLED
- */
-export function OrderActions({ order, permissions }: Props) { ... }
+// @featuretrace:orders — API GET, POST /api/orders
+// Layer: router
+// Data flow: page /orders, components/command-palette.tsx, ... → GET, POST /api/orders → AccessoryInventory, ... and 12 more.
+// Related: lib/stock.ts
+//   lib/order-finance.ts
+// Table: AccessoryInventory, ClothInventory, Customer, Order, StockMovement, ...
 ```
 
-### Database Query Comment Block
+- The tag is the feature (`orders`, `inventory`, `production`, `payments`, ...; `repolens featuretrace map --list`).
+- `Layer:` is one of `frontend`, `router`, `service`, `model`, `seed`, `script`, `test` (repolens.toml).
+- Every `Related:` path must exist and carry a marker of its own.
+- Exported route handlers and data-access functions also carry a `// @functionlens:fn-…` id directly
+  above the declaration (or its JSDoc). Keep it with the function when renaming or moving it; never
+  copy it to another function.
+- The older free-form `@featuretrace <Title>` JSDoc blocks below a marker are still useful prose
+  (`@route`, `@permission`, business rules); keep them, but the colon form above is what the tools read.
 
-```typescript
-// @featuretrace Stock Reservation
-// Reserves fabric for this order. Increments ClothInventory.reserved.
-// Must be inside a $transaction — partial updates would corrupt stock counts.
-// See: FEATURETRACE.md §25 for full lifecycle
-await prisma.clothInventory.update({
-  where: { id: clothInventoryId },
-  data: { reserved: { increment: estimatedMeters } }
-})
-```
+New files are drafted by `repolens featuretrace propose --jsdoc --function-lens` (see CLAUDE.md,
+"Repository Lens"); rename the drafted tag and remove `(draft)` before committing.
 
 ---
 
-*This document should be updated whenever:*
-- *A new API route is added*
-- *A new DB model is created or modified*
-- *A component's data source changes*
-- *A permission is added or reassigned*
-
-*Last updated: May 2026 (Phase 2: Excel VBA integration, Production Board, 22-field measurements, status tab bar, compact view)*
+*Hand-written sections of this document should be updated whenever business rules, permissions or
+intent change. Routes, callers and tables are regenerated, not edited here.*
