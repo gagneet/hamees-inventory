@@ -6,6 +6,7 @@ import {
   currencyDecimals,
   formatDate,
   shopStartOfDay,
+  shopDaysUntil,
   shopEndOfDay,
   isValidCurrency,
   normalizeLocaleConfig,
@@ -274,5 +275,23 @@ describe('shop-local day boundaries', () => {
   it('defaults to the active shop time zone', () => {
     setActiveLocaleConfig({ currency: 'GBP', locale: 'en-GB', timeZone: 'Europe/London' })
     expect(shopStartOfDay('2026-07-01T12:00:00Z').toISOString()).toBe('2026-06-30T23:00:00.000Z')
+  })
+})
+
+describe('shopDaysUntil', () => {
+  it('counts shop-local calendar days, not 24-hour periods', () => {
+    setActiveLocaleConfig({ currency: 'INR', locale: 'en-IN', timeZone: 'Asia/Kolkata' })
+    // 20:00 UTC on the 1st is already 01:30 on the 2nd in Amritsar
+    const now = new Date('2026-03-01T20:00:00Z')
+    expect(shopDaysUntil(new Date('2026-03-02T00:00:00Z'), now)).toBe(0) // due today (shop date)
+    expect(shopDaysUntil(new Date('2026-03-03T00:00:00Z'), now)).toBe(1)
+    expect(shopDaysUntil(new Date('2026-03-01T00:00:00Z'), now)).toBe(-1) // overdue by one day
+    // A change one minute ago is 0 days, not 1
+    expect(shopDaysUntil(now, new Date(now.getTime() - 60_000))).toBe(0)
+  })
+
+  it('is exact across a DST change', () => {
+    setActiveLocaleConfig({ currency: 'GBP', locale: 'en-GB', timeZone: 'Europe/London' })
+    expect(shopDaysUntil(new Date('2026-03-30T12:00:00Z'), new Date('2026-03-28T12:00:00Z'))).toBe(2)
   })
 })

@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:garment-types — page /garment-types
+// Layer: frontend
+// Data flow: page /garment-types → GET /api/garment-patterns → GarmentPattern.
+// Related: app/api/garment-patterns/route.ts
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -44,6 +48,7 @@ interface GarmentPattern {
   }>
 }
 
+// @functionlens:fn-09b37403704acf17
 export default function GarmentTypesPage() {
   const [patterns, setPatterns] = useState<GarmentPattern[]>([])
   const [loading, setLoading] = useState(true)

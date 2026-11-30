@@ -5,6 +5,57 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-11-30 — Security upgrade, no package overrides, per-garment tailor dialog
+
+### Security
+- **Next.js 16.3.5 → 16.4.6.** The deployed version carried three critical unauthenticated
+  remote-code-execution advisories (plus SSRF and DoS). Deploy this release promptly.
+- `pnpm audit --prod` now gates CI on critical advisories.
+
+### Changed
+- **No `pnpm.overrides`, no `--legacy-peer-deps`.** Every package is at the latest version whose
+  peer ranges agree. Two deliberate holds, recorded in `renovate.json`: eslint stays on 9
+  (eslint-config-next's react/import/jsx-a11y plugins declare `eslint ^9`) and TypeScript on 6.0
+  (typescript-eslint supports `<6.1`).
+- **`exceljs` replaced by `read-excel-file` + `write-excel-file`.** exceljs has been unmaintained
+  since Dec 2024, and six of the seven overrides only patched its dependency tree.
+- **The bulk-upload template is built in memory** (`lib/excel-export.ts`). The route no longer
+  runs `pnpm tsx` (a dev dependency) per request, leaves customer data in `exports/`, or serves
+  whichever export file happened to be newest.
+- Removed unused dependencies: `@auth/prisma-adapter`, `@hookform/resolvers`, `react-hook-form`,
+  `@testing-library/jest-dom`, `@testing-library/user-event`. Removed the stray
+  `package-lock.json`.
+- `react-day-picker` 10, TypeScript 6.0, `@types/node` 24 and `engines.node >=24` (the server's
+  Node). CI runs on Node 24 with current action majors.
+- Marketing imagery is WebP (19 MB → 1.1 MB, same resolution).
+- The enquiry inbox filters by type (order enquiry / fitting), and its search is debounced.
+
+### Fixed
+- **Tailor item dialog: "Advance" moved the whole order.** It called the order-level status
+  route with the order's status, so a tailor with one garment on a multi-item order was refused
+  or moved everything. It now moves that garment (`/items/[itemId]/status`) under the same
+  `canMove` rule as the order page, and never offers DELIVERED. "Time in phase" reads that
+  item's history.
+- Tailors on a garment can upload work photos and add work notes from the dialog. The APIs
+  already allowed this; the UI checked `update_order` only.
+- Design images show lazy thumbnails, and each stored file is cached privately by the browser
+  (it never changes under its id) instead of being re-downloaded on every view.
+- **Every sign-out was logged as a failure** and landed on `/login?error=signout`: the action
+  caught Auth.js's redirect signal. It now rethrows it, and a genuine failure is shown on the
+  login page.
+- Day counts ("due today", "3 days overdue", "days in phase") come from one helper,
+  `shopDaysUntil()`, which counts the shop's calendar days. Alerts and the item dialog had
+  rounded 24-hour periods instead: a change made a minute ago read "1 days".
+
+### Added
+- `app/robots.ts` and `app/sitemap.ts`. Tracking links, the login page and the staff app are
+  excluded from crawling.
+- CI job running the integration tests against a disposable Postgres (migrate → seed → test).
+
+### Removed
+- `clean-build.sh`. Run in the live directory, it deleted the running app's `.next` and
+  `node_modules`; `scripts/deploy.sh` replaced it.
+
 ## [1.0.0] - 2026-09-12 — Public website, staff login at `/login`, customer-facing forms
 
 The first major release. The root of the deployment stops being the staff login screen and becomes

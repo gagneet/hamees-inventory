@@ -1,0 +1,800 @@
+{
+  "group": "customers",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [
+    {
+      "route": "/customers/{id}/measurements/new",
+      "file": "app/(dashboard)/customers/[id]/measurements/new/page.tsx"
+    },
+    {
+      "route": "/customers/new",
+      "file": "app/(dashboard)/customers/new/page.tsx"
+    },
+    {
+      "route": "/customers/{id}/visual-measurements",
+      "file": "app/(dashboard)/customers/[id]/visual-measurements/page.tsx"
+    },
+    {
+      "route": "/customers/{id}",
+      "file": "app/(dashboard)/customers/[id]/page.tsx"
+    },
+    {
+      "route": "/customers",
+      "file": "app/(dashboard)/customers/page.tsx"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "PATCH",
+      "path": "/api/customers/{id}",
+      "handlers": [
+        {
+          "symbol": "PATCH",
+          "file": "app/api/customers/[id]/route.ts",
+          "line": 105
+        }
+      ],
+      "callers": [
+        "components/customer-edit-dialog.tsx:73"
+      ],
+      "stores": [
+        "BusinessSettings",
+        "Customer"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/customers/route.ts",
+          "line": 50
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/customers/page.tsx:106",
+        "app/(dashboard)/orders/new/page.tsx:207",
+        "components/command-palette.tsx:116"
+      ],
+      "stores": [
+        "BusinessSettings",
+        "Customer"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers/{id}/measurements",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/customers/[id]/measurements/route.ts",
+          "line": 56
+        }
+      ],
+      "callers": [
+        "components/measurements/visual-measurement-tool.tsx:167",
+        "components/orders/add-order-item-measurement-dialog.tsx:171"
+      ],
+      "stores": [
+        "Customer",
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/customers/{id}/measurements/{measurementId}",
+      "handlers": [
+        {
+          "symbol": "PATCH",
+          "file": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+          "line": 121
+        }
+      ],
+      "callers": [
+        "components/orders/edit-measurement-dialog.tsx:192"
+      ],
+      "stores": [
+        "Customer",
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers/{id}/measurements/{measurementId}/history",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/customers/[id]/measurements/[measurementId]/history/route.ts",
+          "line": 23
+        }
+      ],
+      "callers": [
+        "components/measurement-history-dialog.tsx:77"
+      ],
+      "stores": [
+        "Customer",
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers/returning",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/customers/returning/route.ts",
+          "line": 23
+        }
+      ],
+      "callers": [
+        "components/dashboard/customer-retention-chart.tsx:61"
+      ],
+      "stores": [
+        "Customer"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/customers/{id}",
+      "handlers": [
+        {
+          "symbol": "DELETE",
+          "file": "app/api/customers/[id]/route.ts",
+          "line": 171
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "Customer"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customers/{id}/measurements",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/customers/[id]/measurements/route.ts",
+          "line": 110
+        }
+      ],
+      "callers": [
+        "components/measurements/visual-measurement-tool.tsx:139"
+      ],
+      "stores": [
+        "Customer",
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/customers/{id}/measurements/{measurementId}",
+      "handlers": [
+        {
+          "symbol": "DELETE",
+          "file": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+          "line": 236
+        }
+      ],
+      "callers": [
+        "components/customer-measurements-section.tsx:112"
+      ],
+      "stores": [
+        "Customer",
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers/{id}/measurements/{measurementId}",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+          "line": 57
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "Customer",
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/customers",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/customers/route.ts",
+          "line": 151
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/customers/new/page.tsx:62",
+        "components/orders/customer-selector.tsx:110"
+      ],
+      "stores": [
+        "BusinessSettings",
+        "Customer"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/customers/{id}",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/customers/[id]/route.ts",
+          "line": 44
+        }
+      ],
+      "callers": [
+        "components/orders/customer-selector.tsx:335"
+      ],
+      "stores": [
+        "Customer"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/(dashboard)/customers/[id]/measurements/new/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/customers/[id]/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/customers/[id]/visual-measurements/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/customers/new/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/customers/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/api/customers/[id]/measurements/[measurementId]/history/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/customers/[id]/measurements/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/customers/[id]/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/customers/returning/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/customers/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "components/command-palette.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/customer-edit-dialog.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/customer-measurements-section.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/dashboard/customer-retention-chart.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/measurement-history-dialog.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/measurements/visual-measurement-tool.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/orders/add-order-item-measurement-dialog.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/orders/customer-selector.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/orders/edit-measurement-dialog.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "lib/authz.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/phone-lookup.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/settings.ts",
+      "layer": "service"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260911000000_release_hardening/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000100_item_status_po_links_settings/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "Customer",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "BusinessSettings",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Measurement",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [
+    "GET /api/orders"
+  ],
+  "gaps": [
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for GET /api/customers/{dynamic}/measurements/{dynamic}.",
+      "evidence": "app/api/customers/[id]/measurements/[measurementId]/route.ts"
+    },
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for DELETE /api/customers/{dynamic}.",
+      "evidence": "app/api/customers/[id]/route.ts"
+    }
+  ],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query customers",
+    "traces": [
+      {
+        "request": "PATCH /api/customers/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/customer-edit-dialog.tsx:73",
+          "PATCH /api/customers/{id}",
+          "app/api/customers/[id]/route.ts:105",
+          "BusinessSettings",
+          "Customer"
+        ],
+        "caller_locations": [
+          "components/customer-edit-dialog.tsx:73"
+        ],
+        "handler_locations": [
+          "app/api/customers/[id]/route.ts:105"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/customers/page.tsx:106",
+          "app/(dashboard)/orders/new/page.tsx:207",
+          "components/command-palette.tsx:116",
+          "GET /api/customers",
+          "app/api/customers/route.ts:50",
+          "BusinessSettings",
+          "Customer"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/customers/page.tsx:106",
+          "app/(dashboard)/orders/new/page.tsx:207",
+          "components/command-palette.tsx:116"
+        ],
+        "handler_locations": [
+          "app/api/customers/route.ts:50"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers/{id}/measurements",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/measurements/visual-measurement-tool.tsx:167",
+          "components/orders/add-order-item-measurement-dialog.tsx:171",
+          "GET /api/customers/{id}/measurements",
+          "app/api/customers/[id]/measurements/route.ts:56",
+          "Customer",
+          "Measurement"
+        ],
+        "caller_locations": [
+          "components/measurements/visual-measurement-tool.tsx:167",
+          "components/orders/add-order-item-measurement-dialog.tsx:171"
+        ],
+        "handler_locations": [
+          "app/api/customers/[id]/measurements/route.ts:56"
+        ],
+        "stores": [
+          "Customer",
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "PATCH /api/customers/{id}/measurements/{measurementId}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/orders/edit-measurement-dialog.tsx:192",
+          "PATCH /api/customers/{id}/measurements/{measurementId}",
+          "app/api/customers/[id]/measurements/[measurementId]/route.ts:121",
+          "Customer",
+          "Measurement"
+        ],
+        "caller_locations": [
+          "components/orders/edit-measurement-dialog.tsx:192"
+        ],
+        "handler_locations": [
+          "app/api/customers/[id]/measurements/[measurementId]/route.ts:121"
+        ],
+        "stores": [
+          "Customer",
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers/{id}/measurements/{measurementId}/history",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/measurement-history-dialog.tsx:77",
+          "GET /api/customers/{id}/measurements/{measurementId}/history",
+          "app/api/customers/[id]/measurements/[measurementId]/history/route.ts:23",
+          "Customer",
+          "Measurement"
+        ],
+        "caller_locations": [
+          "components/measurement-history-dialog.tsx:77"
+        ],
+        "handler_locations": [
+          "app/api/customers/[id]/measurements/[measurementId]/history/route.ts:23"
+        ],
+        "stores": [
+          "Customer",
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers/returning",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/dashboard/customer-retention-chart.tsx:61",
+          "GET /api/customers/returning",
+          "app/api/customers/returning/route.ts:23",
+          "Customer"
+        ],
+        "caller_locations": [
+          "components/dashboard/customer-retention-chart.tsx:61"
+        ],
+        "handler_locations": [
+          "app/api/customers/returning/route.ts:23"
+        ],
+        "stores": [
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "DELETE /api/customers/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "DELETE /api/customers/{id}",
+          "app/api/customers/[id]/route.ts:171",
+          "Customer"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/customers/[id]/route.ts:171"
+        ],
+        "stores": [
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/customers/{id}/measurements",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/measurements/visual-measurement-tool.tsx:139",
+          "POST /api/customers/{id}/measurements",
+          "app/api/customers/[id]/measurements/route.ts:110",
+          "Customer",
+          "Measurement"
+        ],
+        "caller_locations": [
+          "components/measurements/visual-measurement-tool.tsx:139"
+        ],
+        "handler_locations": [
+          "app/api/customers/[id]/measurements/route.ts:110"
+        ],
+        "stores": [
+          "Customer",
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "DELETE /api/customers/{id}/measurements/{measurementId}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/customer-measurements-section.tsx:112",
+          "DELETE /api/customers/{id}/measurements/{measurementId}",
+          "app/api/customers/[id]/measurements/[measurementId]/route.ts:236",
+          "Customer",
+          "Measurement"
+        ],
+        "caller_locations": [
+          "components/customer-measurements-section.tsx:112"
+        ],
+        "handler_locations": [
+          "app/api/customers/[id]/measurements/[measurementId]/route.ts:236"
+        ],
+        "stores": [
+          "Customer",
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers/{id}/measurements/{measurementId}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/customers/{id}/measurements/{measurementId}",
+          "app/api/customers/[id]/measurements/[measurementId]/route.ts:57",
+          "Customer",
+          "Measurement"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/customers/[id]/measurements/[measurementId]/route.ts:57"
+        ],
+        "stores": [
+          "Customer",
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/customers",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/customers/new/page.tsx:62",
+          "components/orders/customer-selector.tsx:110",
+          "POST /api/customers",
+          "app/api/customers/route.ts:151",
+          "BusinessSettings",
+          "Customer"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/customers/new/page.tsx:62",
+          "components/orders/customer-selector.tsx:110"
+        ],
+        "handler_locations": [
+          "app/api/customers/route.ts:151"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/orders/customer-selector.tsx:335",
+          "GET /api/customers/{id}",
+          "app/api/customers/[id]/route.ts:44",
+          "Customer"
+        ],
+        "caller_locations": [
+          "components/orders/customer-selector.tsx:335"
+        ],
+        "handler_locations": [
+          "app/api/customers/[id]/route.ts:44"
+        ],
+        "stores": [
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/orders",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "components/command-palette.tsx:119",
+          "GET /api/orders",
+          "app/api/orders/route.ts:101",
+          "Order"
+        ],
+        "caller_locations": [
+          "components/command-palette.tsx:119"
+        ],
+        "handler_locations": [
+          "app/api/orders/route.ts:101"
+        ],
+        "stores": [
+          "Order"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [
+      "API_HANDLER_WITHOUT_STATIC_CALLER"
+    ],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

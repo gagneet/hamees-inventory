@@ -1,9 +1,17 @@
+// @featuretrace:alerts — data access for AccessoryInventory, Alert, ClothInventory and 1 more
+// Layer: service
+// Data flow: API GET /api/dashboard/enhanced-stats, POST /api/alerts/generate → cleanupOldAlerts, generateStockAlerts → AccessoryInventory (reads), Alert (reads, writes), ClothInventory (reads) and 1 more.
+// Related: app/api/alerts/generate/route.ts
+//   app/api/dashboard/enhanced-stats/route.ts
+// Table: AccessoryInventory, Alert, ClothInventory, Order
+
 import { prisma } from '@/lib/db'
 import { AlertType, AlertSeverity } from '@prisma/client'
 import { getAppSettings } from '@/lib/settings'
-import { formatCurrency, formatDate } from '@/lib/locale'
+import { formatCurrency, formatDate, shopDaysUntil } from '@/lib/locale'
 import { runReorderCheck, type ReorderRunResult } from '@/lib/reorder'
 
+// @functionlens:fn-7581ea9a75b7de28
 /**
  * Generate stock alerts for low and critical inventory levels
  * This function scans cloth and accessory inventory and creates alerts
@@ -224,7 +232,7 @@ export async function generateStockAlerts() {
     // Process overdue orders
     for (const order of overdueOrders) {
       if (!overdueAlertsMap.has(order.id)) {
-        const daysOverdue = Math.floor((now.getTime() - order.deliveryDate.getTime()) / (1000 * 60 * 60 * 24))
+        const daysOverdue = shopDaysUntil(now, order.deliveryDate)
         await prisma.alert.create({
           data: {
             type: AlertType.ORDER_DELAYED,
@@ -284,7 +292,7 @@ export async function generateStockAlerts() {
     // Process pending payments (amounts use the configured currency)
     for (const order of pendingPaymentOrders) {
       if (!paymentAlertsMap.has(order.id)) {
-        const daysSinceDelivery = Math.floor((now.getTime() - order.deliveryDate.getTime()) / (1000 * 60 * 60 * 24))
+        const daysSinceDelivery = shopDaysUntil(now, order.deliveryDate)
         await prisma.alert.create({
           data: {
             type: AlertType.PAYMENT_REMINDER,
@@ -336,6 +344,7 @@ export async function generateStockAlerts() {
   }
 }
 
+// @functionlens:fn-cb465c6cdbc31dda
 /**
  * Clean up old resolved/dismissed alerts
  * Removes alerts that have been dismissed or resolved for more than 30 days

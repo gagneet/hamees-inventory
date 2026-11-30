@@ -1,4 +1,10 @@
 'use client'
+// @featuretrace:bulk-upload — page /bulk-upload
+// Layer: frontend
+// Data flow: page /bulk-upload → GET /api/bulk-upload/download-template, POST /api/bulk-upload/preview, POST /api/bulk-upload/process → AccessoryInventory, Alert, BusinessSettings and 18 more.
+// Related: app/api/bulk-upload/download-template/route.ts
+//   app/api/bulk-upload/preview/route.ts
+//   app/api/bulk-upload/process/route.ts
 
 import { useState } from 'react'
 import DashboardLayout from '@/components/DashboardLayout'
@@ -32,6 +38,7 @@ interface UploadResult {
   failureDetails: Array<{ table: string; row: number; error: string; data: Record<string, unknown> }>
 }
 
+// @functionlens:fn-57a640f152426267
 export default function BulkUploadPage() {
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState<PreviewResult | null>(null)

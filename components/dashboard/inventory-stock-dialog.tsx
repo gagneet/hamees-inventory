@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:inventory — API client for GET /api/inventory/low-stock
+// Layer: frontend
+// Data flow: browser → GET /api/inventory/low-stock → AccessoryInventory, ClothInventory.
+// Related: app/api/inventory/low-stock/route.ts
 
 import { formatCurrency } from '@/lib/utils'
 import { useState, useEffect } from 'react'
@@ -38,6 +42,7 @@ interface InventoryStockDialogProps {
   description: string
 }
 
+// @functionlens:fn-beb13727d94a4740
 export function InventoryStockDialog({
   type,
   trigger,

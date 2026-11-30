@@ -1,3 +1,8 @@
+// @featuretrace:production — page /production/tailors
+// Layer: frontend
+// Data flow: page /production/tailors → server loadProductionOverview → BusinessSettings, OrderHistory, OrderItem and 1 more.
+// Related: app/api/production/_lib/workload.ts
+
 /**
  * @featuretrace Tailor Workload page
  * @page /production/tailors
@@ -24,6 +29,7 @@ import { TailorWorkloadBoard } from '@/components/production/tailor-workload-boa
 
 export const dynamic = 'force-dynamic'
 
+// @functionlens:fn-32e7abdcc24e98e9
 export default async function TailorWorkloadPage() {
   const session = await auth()
   const role = session?.user?.role as UserRole

@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:expenses — page /expenses
+// Layer: frontend
+// Data flow: page /expenses → DELETE /api/expenses/{id}, PATCH /api/expenses/{id}, POST /api/expenses → Expense.
+// Related: app/api/expenses/[id]/route.ts
+//   app/api/expenses/route.ts
 
 /**
  * @featuretrace Expenses
@@ -1253,6 +1258,7 @@ function ExpensesContent() {
   )
 }
 
+// @functionlens:fn-dfae65ead2d97f97
 export default function ExpensesPage() {
   return (
     <Suspense fallback={

@@ -1,4 +1,10 @@
 'use client'
+// @featuretrace:enquiries — page /enquiries
+// Layer: frontend
+// Data flow: page /enquiries → GET /api/enquiries, PATCH /api/enquiries/{id}, POST /api/enquiries/{id}/convert → BusinessSettings, Customer, CustomerEnquiry.
+// Related: app/api/enquiries/[id]/convert/route.ts
+//   app/api/enquiries/[id]/route.ts
+//   app/api/enquiries/route.ts
 
 /**
  * @featuretrace Enquiries (staff)
@@ -83,6 +89,7 @@ const FILTERS: Array<{ value: EnquiryStatus | 'ALL'; label: string }> = [
   { value: 'ALL', label: 'All' },
 ]
 
+// @functionlens:fn-c6680ce6adf7528d
 export default function EnquiriesPage() {
   const router = useRouter()
   const { data: session, status: sessionStatus } = useSession()
@@ -93,6 +100,7 @@ export default function EnquiriesPage() {
   const [enquiries, setEnquiries] = useState<Enquiry[]>([])
   const [counts, setCounts] = useState<Partial<Record<EnquiryStatus, number>>>({})
   const [filter, setFilter] = useState<EnquiryStatus | 'ALL'>('NEW')
+  const [kind, setKind] = useState<EnquiryKind | 'ALL'>('ALL')
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(true)
   const [busyId, setBusyId] = useState<string | null>(null)
@@ -104,6 +112,7 @@ export default function EnquiriesPage() {
     try {
       const params = new URLSearchParams()
       if (filter !== 'ALL') params.set('status', filter)
+      if (kind !== 'ALL') params.set('kind', kind)
       if (query.trim()) params.set('q', query.trim())
       const response = await fetch(`/api/enquiries?${params}`)
       const body = await response.json()
@@ -116,10 +125,12 @@ export default function EnquiriesPage() {
     } finally {
       setLoading(false)
     }
-  }, [filter, query])
+  }, [filter, kind, query])
 
+  // Debounced so typing a name doesn't fire (and race) one request per keystroke
   useEffect(() => {
-    load()
+    const timer = setTimeout(load, 250)
+    return () => clearTimeout(timer)
   }, [load])
 
   const setStatus = async (id: string, status: 'CONTACTED' | 'CLOSED') => {
@@ -213,6 +224,19 @@ export default function EnquiriesPage() {
             {option.value !== 'ALL' && counts[option.value] ? ` (${counts[option.value]})` : ''}
           </Button>
         ))}
+        <select
+          aria-label="Enquiry type"
+          value={kind}
+          onChange={(e) => setKind(e.target.value as EnquiryKind | 'ALL')}
+          className="h-9 rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900"
+        >
+          <option value="ALL">All types</option>
+          {(Object.keys(KIND_LABELS) as EnquiryKind[]).map((k) => (
+            <option key={k} value={k}>
+              {KIND_LABELS[k]}
+            </option>
+          ))}
+        </select>
         <div className="relative ml-auto w-full sm:w-64">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <Input
@@ -233,7 +257,8 @@ export default function EnquiriesPage() {
       ) : enquiries.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-slate-500">
-            No enquiries {filter === 'ALL' ? 'yet' : `with status ${filter.toLowerCase()}`}.
+            No {kind === 'FITTING' ? 'fittings' : kind === 'ORDER_ENQUIRY' ? 'order enquiries' : 'enquiries'}{' '}
+            {filter === 'ALL' ? 'yet' : `with status ${filter.toLowerCase()}`}.
           </CardContent>
         </Card>
       ) : (

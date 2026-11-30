@@ -1,4 +1,10 @@
 'use client'
+// @featuretrace:inventory — API client for GET /api/inventory/accessories, GET /api/inventory/barcode, GET /api/inventory/cloth and 2 more
+// Layer: frontend
+// Data flow: browser → GET /api/inventory/accessories, GET /api/inventory/barcode, GET /api/inventory/cloth and 2 more → AccessoryInventory, ClothInventory, StockMovement and 1 more.
+// Related: app/api/inventory/accessories/route.ts
+//   app/api/inventory/cloth/route.ts
+//   app/api/inventory/barcode/route.ts
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
@@ -88,6 +94,7 @@ interface AccessoryInventoryItem {
   supplierRel?: { name: string; id: string }
 }
 
+// @functionlens:fn-72efb29681595e91
 export default function InventoryPageClient() {
   const router = useRouter()
   const { data: session } = useSession()

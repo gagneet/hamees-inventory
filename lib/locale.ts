@@ -1,3 +1,9 @@
+// @featuretrace:settings — currency, locale and time-zone formatting from shop settings
+// Layer: service
+// Data flow: BusinessSettings (lib/settings.ts) → globalThis shop config → formatCurrency/formatDate in server and client code.
+// Related: lib/settings.ts
+//   lib/app-settings.ts
+
 /**
  * FEATURETRACE: Locale & currency formatting (settings-driven)
  *
@@ -407,6 +413,15 @@ export function shopStartOfDay(
   const guess = midnightWall - timeZoneOffsetMs(d, timeZone)
   // Re-evaluate the offset at midnight itself (DST may change between midnight and `date`)
   return new Date(midnightWall - timeZoneOffsetMs(new Date(guess), timeZone))
+}
+
+/**
+ * Shop-local calendar days from `from` to `date` (negative when `date` is earlier): 0 = same day,
+ * 1 = tomorrow. Server (UTC) and browser renders agree, and a time-of-day never adds a day.
+ */
+export function shopDaysUntil(date: Date | string | number, from: Date | string | number = new Date()): number {
+  // Math.round absorbs the 23/25-hour days around DST changes
+  return Math.round((shopStartOfDay(date).getTime() - shopStartOfDay(from).getTime()) / 86_400_000)
 }
 
 /** Last millisecond of the shop-local day containing `date`. */

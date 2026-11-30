@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:settings — API client for PUT /api/settings
+// Layer: frontend
+// Data flow: browser → PUT /api/settings → AccessoryInventory, AuditLog, BusinessSettings and 4 more.
+// Related: app/api/settings/route.ts
 
 /**
  * @featuretrace Admin → Business, Localization, Tax & Production settings
@@ -158,6 +162,7 @@ function useSettingsForm(): SettingsFormContextValue {
   return ctx
 }
 
+// @functionlens:fn-abf0f62ce427c522
 /** Holds the settings form state for every settings tab. */
 export function SettingsFormProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter()
@@ -237,6 +242,7 @@ export function SettingsFormProvider({ children }: { children: React.ReactNode }
   )
 }
 
+// @functionlens:fn-de89eb39c88caf5e
 export function BusinessSettingsForm({ section }: { section: SettingsSection }) {
   const { form, set, saving, save, applyPreset, currencyWarning, dismissCurrencyWarning, showAsSecondary } = useSettingsForm()
   const saved = useAppSettings()

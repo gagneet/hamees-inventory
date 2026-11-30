@@ -1,3 +1,8 @@
+// @featuretrace:reports — page /reports/production
+// Layer: frontend
+// Data flow: page /reports/production → no served API call or server function found.
+// Related: none found
+
 /**
  * @featuretrace Production Report page
  * @route /reports/production
@@ -17,6 +22,7 @@ import {
 } from '@/components/ui/breadcrumb'
 import { ProductionReport } from '@/components/production/production-report'
 
+// @functionlens:fn-76727927fe1d453c
 export default function ProductionReportPage() {
   return (
     <>

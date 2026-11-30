@@ -1,0 +1,49 @@
+{
+  "group": "home",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [
+    {
+      "route": "/",
+      "file": "app/page.tsx"
+    }
+  ],
+  "endpoints": [],
+  "files": [
+    {
+      "path": "app/page.tsx",
+      "layer": "frontend"
+    }
+  ],
+  "stores": [],
+  "calls_to_other_groups": [],
+  "gaps": [],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query home",
+    "traces": [],
+    "diagnostics": [],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

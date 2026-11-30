@@ -1,0 +1,605 @@
+{
+  "tag": "purchase-orders",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 12,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "tag": "purchase-orders",
+      "layer": "frontend",
+      "description": "page /purchase-orders/{id}",
+      "data_flow": "page /purchase-orders/{id} → DELETE /api/purchase-orders/{id}, GET /api/inventory/accessories, GET /api/inventory/cloth and 4 more → AccessoryInventory, AccessoryStockMovement, Alert and 6 more.",
+      "related": [
+        "app/api/purchase-orders/[id]/route.ts",
+        "app/api/purchase-orders/[id]/payment/route.ts",
+        "app/api/purchase-orders/[id]/receive/route.ts",
+        "app/api/inventory/accessories/route.ts",
+        "app/api/inventory/cloth/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/purchase-orders/new/page.tsx",
+      "tag": "purchase-orders",
+      "layer": "frontend",
+      "description": "page /purchase-orders/new",
+      "data_flow": "page /purchase-orders/new → GET /api/suppliers, POST /api/purchase-orders → AccessoryInventory, Alert, AuditLog and 5 more.",
+      "related": [
+        "app/api/purchase-orders/route.ts",
+        "app/api/suppliers/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/purchase-orders/page.tsx",
+      "tag": "purchase-orders",
+      "layer": "frontend",
+      "description": "page /purchase-orders",
+      "data_flow": "page /purchase-orders → no served API call or server function found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/api/purchase-orders/[id]/payment/route.ts",
+      "tag": "purchase-orders",
+      "layer": "router",
+      "description": "API POST /api/purchase-orders/{id}/payment",
+      "data_flow": "page /purchase-orders/{id} → POST /api/purchase-orders/{id}/payment → BusinessSettings, PurchaseOrder.",
+      "related": [
+        "lib/settings.ts",
+        "app/(dashboard)/purchase-orders/[id]/page.tsx",
+        "lib/order-finance.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "PurchaseOrder"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/purchase-orders/[id]/receive/route.ts",
+      "tag": "purchase-orders",
+      "layer": "router",
+      "description": "API POST /api/purchase-orders/{id}/receive",
+      "data_flow": "page /purchase-orders/{id} → POST /api/purchase-orders/{id}/receive → AccessoryInventory, AccessoryStockMovement, ClothInventory and 3 more.",
+      "related": [
+        "lib/stock.ts",
+        "app/(dashboard)/purchase-orders/[id]/page.tsx",
+        "lib/order-finance.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "AccessoryStockMovement",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "StockMovement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/purchase-orders/[id]/route.ts",
+      "tag": "purchase-orders",
+      "layer": "router",
+      "description": "API GET, PATCH, DELETE /api/purchase-orders/{id}",
+      "data_flow": "page /purchase-orders/{id} → GET, PATCH, DELETE /api/purchase-orders/{id} → Alert, AuditLog, BusinessSettings and 2 more.",
+      "related": [
+        "app/(dashboard)/purchase-orders/[id]/page.tsx",
+        "lib/reorder.ts",
+        "lib/settings.ts",
+        "lib/audit.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "POItem",
+        "PurchaseOrder"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/purchase-orders/route.ts",
+      "tag": "purchase-orders",
+      "layer": "router",
+      "description": "API GET, POST /api/purchase-orders",
+      "data_flow": "components/dashboard/pending-pos-dialog.tsx, page /purchase-orders/new, components/dashboard/create-po-dialog.tsx → GET, POST /api/purchase-orders → AccessoryInventory, Alert, AuditLog and 5 more.",
+      "related": [
+        "lib/purchase-order-items.ts",
+        "lib/reorder.ts",
+        "app/(dashboard)/purchase-orders/new/page.tsx",
+        "components/dashboard/create-po-dialog.tsx",
+        "components/dashboard/pending-pos-dialog.tsx",
+        "lib/audit.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "Supplier"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/suppliers/route.ts",
+      "tag": "purchase-orders",
+      "layer": "router",
+      "description": "API GET /api/suppliers",
+      "data_flow": "page /purchase-orders/new, components/dashboard/create-po-dialog.tsx → GET /api/suppliers → Supplier.",
+      "related": [
+        "components/dashboard/create-po-dialog.tsx",
+        "app/(dashboard)/purchase-orders/new/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Supplier"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/dashboard/create-po-dialog.tsx",
+      "tag": "purchase-orders",
+      "layer": "frontend",
+      "description": "API client for GET /api/suppliers, POST /api/purchase-orders",
+      "data_flow": "browser → GET /api/suppliers, POST /api/purchase-orders → AccessoryInventory, Alert, AuditLog and 5 more.",
+      "related": [
+        "app/api/purchase-orders/route.ts",
+        "app/api/suppliers/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/dashboard/pending-pos-dialog.tsx",
+      "tag": "purchase-orders",
+      "layer": "frontend",
+      "description": "API client for GET /api/purchase-orders",
+      "data_flow": "browser → GET /api/purchase-orders → PurchaseOrder.",
+      "related": [
+        "app/api/purchase-orders/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/purchase-orders/po-line-editor.tsx",
+      "tag": "purchase-orders",
+      "layer": "frontend",
+      "description": "API client for GET /api/inventory/reorder",
+      "data_flow": "browser → GET /api/inventory/reorder → AccessoryInventory, BusinessSettings, ClothInventory and 2 more.",
+      "related": [
+        "app/api/inventory/reorder/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "lib/purchase-order-items.ts",
+      "tag": "purchase-orders",
+      "layer": "service",
+      "description": "data access for POItem, PurchaseOrder",
+      "data_flow": "API GET /api/dashboard/enhanced-stats, GET /api/inventory/accessories/{id}, GET /api/inventory/cloth/{id} and 4 more → nextPoNumber, onOrderFor → POItem (reads), PurchaseOrder (reads).",
+      "related": [
+        "app/api/inventory/accessories/[id]/route.ts",
+        "app/api/inventory/cloth/[id]/route.ts",
+        "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+        "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+        "app/api/inventory/reorder/route.ts",
+        "app/api/inventory/reorder/run/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "POItem",
+        "PurchaseOrder"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "to": "DELETE /api/purchase-orders/{id}, GET /api/inventory/accessories, GET /api/inventory/cloth and 4 more",
+      "type": "data_flow",
+      "label": "page /purchase-orders/{id} → DELETE /api/purchase-orders/{id}, GET /api/inventory/accessories, GET /api/inventory/cloth and 4 more"
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "to": "AccessoryInventory, AccessoryStockMovement, Alert and 6 more.",
+      "type": "data_flow",
+      "label": "DELETE /api/purchase-orders/{id}, GET /api/inventory/accessories, GET /api/inventory/cloth and 4 more → AccessoryInventory, AccessoryStockMovement, Alert and 6 more."
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "to": "app/api/purchase-orders/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "to": "app/api/purchase-orders/[id]/payment/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "to": "app/api/purchase-orders/[id]/receive/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "to": "app/api/inventory/accessories/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "to": "app/api/inventory/cloth/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/new/page.tsx",
+      "to": "GET /api/suppliers, POST /api/purchase-orders",
+      "type": "data_flow",
+      "label": "page /purchase-orders/new → GET /api/suppliers, POST /api/purchase-orders"
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/new/page.tsx",
+      "to": "AccessoryInventory, Alert, AuditLog and 5 more.",
+      "type": "data_flow",
+      "label": "GET /api/suppliers, POST /api/purchase-orders → AccessoryInventory, Alert, AuditLog and 5 more."
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/new/page.tsx",
+      "to": "app/api/purchase-orders/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/new/page.tsx",
+      "to": "app/api/suppliers/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/purchase-orders/page.tsx",
+      "to": "no served API call or server function found.",
+      "type": "data_flow",
+      "label": "page /purchase-orders → no served API call or server function found."
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/payment/route.ts",
+      "to": "POST /api/purchase-orders/{id}/payment",
+      "type": "data_flow",
+      "label": "page /purchase-orders/{id} → POST /api/purchase-orders/{id}/payment"
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/payment/route.ts",
+      "to": "BusinessSettings, PurchaseOrder.",
+      "type": "data_flow",
+      "label": "POST /api/purchase-orders/{id}/payment → BusinessSettings, PurchaseOrder."
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/payment/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/payment/route.ts",
+      "to": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/payment/route.ts",
+      "to": "lib/order-finance.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/receive/route.ts",
+      "to": "POST /api/purchase-orders/{id}/receive",
+      "type": "data_flow",
+      "label": "page /purchase-orders/{id} → POST /api/purchase-orders/{id}/receive"
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/receive/route.ts",
+      "to": "AccessoryInventory, AccessoryStockMovement, ClothInventory and 3 more.",
+      "type": "data_flow",
+      "label": "POST /api/purchase-orders/{id}/receive → AccessoryInventory, AccessoryStockMovement, ClothInventory and 3 more."
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/receive/route.ts",
+      "to": "lib/stock.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/receive/route.ts",
+      "to": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/receive/route.ts",
+      "to": "lib/order-finance.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/route.ts",
+      "to": "GET, PATCH, DELETE /api/purchase-orders/{id}",
+      "type": "data_flow",
+      "label": "page /purchase-orders/{id} → GET, PATCH, DELETE /api/purchase-orders/{id}"
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/route.ts",
+      "to": "Alert, AuditLog, BusinessSettings and 2 more.",
+      "type": "data_flow",
+      "label": "GET, PATCH, DELETE /api/purchase-orders/{id} → Alert, AuditLog, BusinessSettings and 2 more."
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/route.ts",
+      "to": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/[id]/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/route.ts",
+      "to": "GET, POST /api/purchase-orders",
+      "type": "data_flow",
+      "label": "components/dashboard/pending-pos-dialog.tsx, page /purchase-orders/new, components/dashboard/create-po-dialog.tsx → GET, POST /api/purchase-orders"
+    },
+    {
+      "from": "app/api/purchase-orders/route.ts",
+      "to": "AccessoryInventory, Alert, AuditLog and 5 more.",
+      "type": "data_flow",
+      "label": "GET, POST /api/purchase-orders → AccessoryInventory, Alert, AuditLog and 5 more."
+    },
+    {
+      "from": "app/api/purchase-orders/route.ts",
+      "to": "lib/purchase-order-items.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/route.ts",
+      "to": "app/(dashboard)/purchase-orders/new/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/route.ts",
+      "to": "components/dashboard/create-po-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/route.ts",
+      "to": "components/dashboard/pending-pos-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/purchase-orders/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/suppliers/route.ts",
+      "to": "GET /api/suppliers",
+      "type": "data_flow",
+      "label": "page /purchase-orders/new, components/dashboard/create-po-dialog.tsx → GET /api/suppliers"
+    },
+    {
+      "from": "app/api/suppliers/route.ts",
+      "to": "Supplier.",
+      "type": "data_flow",
+      "label": "GET /api/suppliers → Supplier."
+    },
+    {
+      "from": "app/api/suppliers/route.ts",
+      "to": "components/dashboard/create-po-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/suppliers/route.ts",
+      "to": "app/(dashboard)/purchase-orders/new/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/dashboard/create-po-dialog.tsx",
+      "to": "GET /api/suppliers, POST /api/purchase-orders",
+      "type": "data_flow",
+      "label": "browser → GET /api/suppliers, POST /api/purchase-orders"
+    },
+    {
+      "from": "components/dashboard/create-po-dialog.tsx",
+      "to": "AccessoryInventory, Alert, AuditLog and 5 more.",
+      "type": "data_flow",
+      "label": "GET /api/suppliers, POST /api/purchase-orders → AccessoryInventory, Alert, AuditLog and 5 more."
+    },
+    {
+      "from": "components/dashboard/create-po-dialog.tsx",
+      "to": "app/api/purchase-orders/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/dashboard/create-po-dialog.tsx",
+      "to": "app/api/suppliers/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/dashboard/pending-pos-dialog.tsx",
+      "to": "GET /api/purchase-orders",
+      "type": "data_flow",
+      "label": "browser → GET /api/purchase-orders"
+    },
+    {
+      "from": "components/dashboard/pending-pos-dialog.tsx",
+      "to": "PurchaseOrder.",
+      "type": "data_flow",
+      "label": "GET /api/purchase-orders → PurchaseOrder."
+    },
+    {
+      "from": "components/dashboard/pending-pos-dialog.tsx",
+      "to": "app/api/purchase-orders/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/purchase-orders/po-line-editor.tsx",
+      "to": "GET /api/inventory/reorder",
+      "type": "data_flow",
+      "label": "browser → GET /api/inventory/reorder"
+    },
+    {
+      "from": "components/purchase-orders/po-line-editor.tsx",
+      "to": "AccessoryInventory, BusinessSettings, ClothInventory and 2 more.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/reorder → AccessoryInventory, BusinessSettings, ClothInventory and 2 more."
+    },
+    {
+      "from": "components/purchase-orders/po-line-editor.tsx",
+      "to": "app/api/inventory/reorder/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/purchase-order-items.ts",
+      "to": "nextPoNumber, onOrderFor",
+      "type": "data_flow",
+      "label": "API GET /api/dashboard/enhanced-stats, GET /api/inventory/accessories/{id}, GET /api/inventory/cloth/{id} and 4 more → nextPoNumber, onOrderFor"
+    },
+    {
+      "from": "lib/purchase-order-items.ts",
+      "to": "POItem (reads), PurchaseOrder (reads).",
+      "type": "data_flow",
+      "label": "nextPoNumber, onOrderFor → POItem (reads), PurchaseOrder (reads)."
+    },
+    {
+      "from": "lib/purchase-order-items.ts",
+      "to": "app/api/inventory/accessories/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/purchase-order-items.ts",
+      "to": "app/api/inventory/cloth/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/purchase-order-items.ts",
+      "to": "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/purchase-order-items.ts",
+      "to": "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/purchase-order-items.ts",
+      "to": "app/api/inventory/reorder/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/purchase-order-items.ts",
+      "to": "app/api/inventory/reorder/run/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AccessoryInventory",
+      "AccessoryStockMovement",
+      "Alert",
+      "AuditLog",
+      "BusinessSettings",
+      "ClothInventory",
+      "POItem",
+      "PurchaseOrder",
+      "StockMovement",
+      "Supplier"
+    ]
+  },
+  "feature_toggles": []
+}

@@ -1,0 +1,406 @@
+{
+  "tag": "auth",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 9,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/layout.tsx",
+      "tag": "auth",
+      "layer": "frontend",
+      "description": "staff area layout: session gate and shop settings provider",
+      "data_flow": "every app/(dashboard) page → auth() (redirect to /login) → getAppSettings → SettingsProvider.",
+      "related": [
+        "lib/auth.ts",
+        "lib/settings.ts",
+        "components/providers/settings-provider.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/auth/[...nextauth]/route.ts",
+      "tag": "auth",
+      "layer": "router",
+      "description": "API GET, POST /api/auth/{nextauth}",
+      "data_flow": "no static caller found → GET, POST /api/auth/{nextauth} → no store found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/login/page.tsx",
+      "tag": "auth",
+      "layer": "frontend",
+      "description": "page /login",
+      "data_flow": "page /login → server getAppSettings → BusinessSettings.",
+      "related": [
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/api-permissions.ts",
+      "tag": "auth",
+      "layer": "service",
+      "description": "API route permission helpers (requirePermission and friends)",
+      "data_flow": "app/api route handler → requirePermission()/requireAnyPermission() → auth() → lib/permissions matrix.",
+      "related": [
+        "lib/auth.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/auth.ts",
+      "tag": "auth",
+      "layer": "service",
+      "description": "NextAuth v5 config, login and session re-check",
+      "data_flow": "/login form → signIn (credentials) → User; auth() → every page guard and API permission helper.",
+      "related": [
+        "lib/password.ts",
+        "lib/rate-limit.ts",
+        "lib/api-permissions.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/authz.ts",
+      "tag": "auth",
+      "layer": "service",
+      "description": "data access for Customer, Order",
+      "data_flow": "API DELETE /api/customers/{id}/measurements/{measurementId}, DELETE /api/design-uploads/{id}, DELETE /api/installments/{id} and 39 more → canAccessCustomer, canAccessOrder → Customer (reads), Order (reads).",
+      "related": [
+        "app/api/orders/[id]/installments/route.ts",
+        "app/api/orders/[id]/route.ts",
+        "app/api/orders/route.ts",
+        "app/api/orders/[id]/items/[itemId]/measurement/route.ts",
+        "app/api/orders/[id]/items/[itemId]/route.ts",
+        "app/api/orders/[id]/items/[itemId]/status/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Customer",
+        "Order"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/page-guard.ts",
+      "tag": "auth",
+      "layer": "service",
+      "description": "server-side page permission guards for app/(dashboard) sections",
+      "data_flow": "section layout.tsx → requirePagePermission() → auth() session role → redirect or render.",
+      "related": [
+        "lib/auth.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/password.ts",
+      "tag": "auth",
+      "layer": "service",
+      "description": "bcrypt hashing, rehash-on-login and password fingerprints",
+      "data_flow": "login (lib/auth.ts) and admin user routes → hashPassword/needsRehash/passwordFingerprint → User.password.",
+      "related": [
+        "lib/auth.ts",
+        "app/api/admin/users/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/rate-limit.ts",
+      "tag": "auth",
+      "layer": "service",
+      "description": "in-memory fixed-window rate limiter",
+      "data_flow": "failed logins (lib/auth.ts) and public enquiry/track-request routes → rateLimit()/isRateLimited() → per-process memory.",
+      "related": [
+        "lib/auth.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/layout.tsx",
+      "to": "auth() (redirect to /login)",
+      "type": "data_flow",
+      "label": "every app/(dashboard) page → auth() (redirect to /login)"
+    },
+    {
+      "from": "app/(dashboard)/layout.tsx",
+      "to": "getAppSettings",
+      "type": "data_flow",
+      "label": "auth() (redirect to /login) → getAppSettings"
+    },
+    {
+      "from": "app/(dashboard)/layout.tsx",
+      "to": "SettingsProvider.",
+      "type": "data_flow",
+      "label": "getAppSettings → SettingsProvider."
+    },
+    {
+      "from": "app/(dashboard)/layout.tsx",
+      "to": "lib/auth.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/layout.tsx",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/layout.tsx",
+      "to": "components/providers/settings-provider.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/auth/[...nextauth]/route.ts",
+      "to": "GET, POST /api/auth/{nextauth}",
+      "type": "data_flow",
+      "label": "no static caller found → GET, POST /api/auth/{nextauth}"
+    },
+    {
+      "from": "app/api/auth/[...nextauth]/route.ts",
+      "to": "no store found.",
+      "type": "data_flow",
+      "label": "GET, POST /api/auth/{nextauth} → no store found."
+    },
+    {
+      "from": "app/login/page.tsx",
+      "to": "server getAppSettings",
+      "type": "data_flow",
+      "label": "page /login → server getAppSettings"
+    },
+    {
+      "from": "app/login/page.tsx",
+      "to": "BusinessSettings.",
+      "type": "data_flow",
+      "label": "server getAppSettings → BusinessSettings."
+    },
+    {
+      "from": "app/login/page.tsx",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/api-permissions.ts",
+      "to": "requirePermission()/requireAnyPermission()",
+      "type": "data_flow",
+      "label": "app/api route handler → requirePermission()/requireAnyPermission()"
+    },
+    {
+      "from": "lib/api-permissions.ts",
+      "to": "auth()",
+      "type": "data_flow",
+      "label": "requirePermission()/requireAnyPermission() → auth()"
+    },
+    {
+      "from": "lib/api-permissions.ts",
+      "to": "lib/permissions matrix.",
+      "type": "data_flow",
+      "label": "auth() → lib/permissions matrix."
+    },
+    {
+      "from": "lib/api-permissions.ts",
+      "to": "lib/auth.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/auth.ts",
+      "to": "signIn (credentials)",
+      "type": "data_flow",
+      "label": "/login form → signIn (credentials)"
+    },
+    {
+      "from": "lib/auth.ts",
+      "to": "User; auth()",
+      "type": "data_flow",
+      "label": "signIn (credentials) → User; auth()"
+    },
+    {
+      "from": "lib/auth.ts",
+      "to": "every page guard and API permission helper.",
+      "type": "data_flow",
+      "label": "User; auth() → every page guard and API permission helper."
+    },
+    {
+      "from": "lib/auth.ts",
+      "to": "lib/password.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/auth.ts",
+      "to": "lib/rate-limit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/auth.ts",
+      "to": "lib/api-permissions.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/authz.ts",
+      "to": "canAccessCustomer, canAccessOrder",
+      "type": "data_flow",
+      "label": "API DELETE /api/customers/{id}/measurements/{measurementId}, DELETE /api/design-uploads/{id}, DELETE /api/installments/{id} and 39 more → canAccessCustomer, canAccessOrder"
+    },
+    {
+      "from": "lib/authz.ts",
+      "to": "Customer (reads), Order (reads).",
+      "type": "data_flow",
+      "label": "canAccessCustomer, canAccessOrder → Customer (reads), Order (reads)."
+    },
+    {
+      "from": "lib/authz.ts",
+      "to": "app/api/orders/[id]/installments/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/authz.ts",
+      "to": "app/api/orders/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/authz.ts",
+      "to": "app/api/orders/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/authz.ts",
+      "to": "app/api/orders/[id]/items/[itemId]/measurement/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/authz.ts",
+      "to": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/authz.ts",
+      "to": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/page-guard.ts",
+      "to": "requirePagePermission()",
+      "type": "data_flow",
+      "label": "section layout.tsx → requirePagePermission()"
+    },
+    {
+      "from": "lib/page-guard.ts",
+      "to": "auth() session role",
+      "type": "data_flow",
+      "label": "requirePagePermission() → auth() session role"
+    },
+    {
+      "from": "lib/page-guard.ts",
+      "to": "redirect or render.",
+      "type": "data_flow",
+      "label": "auth() session role → redirect or render."
+    },
+    {
+      "from": "lib/page-guard.ts",
+      "to": "lib/auth.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/password.ts",
+      "to": "hashPassword/needsRehash/passwordFingerprint",
+      "type": "data_flow",
+      "label": "login (lib/auth.ts) and admin user routes → hashPassword/needsRehash/passwordFingerprint"
+    },
+    {
+      "from": "lib/password.ts",
+      "to": "User.password.",
+      "type": "data_flow",
+      "label": "hashPassword/needsRehash/passwordFingerprint → User.password."
+    },
+    {
+      "from": "lib/password.ts",
+      "to": "lib/auth.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/password.ts",
+      "to": "app/api/admin/users/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/rate-limit.ts",
+      "to": "rateLimit()/isRateLimited()",
+      "type": "data_flow",
+      "label": "failed logins (lib/auth.ts) and public enquiry/track-request routes → rateLimit()/isRateLimited()"
+    },
+    {
+      "from": "lib/rate-limit.ts",
+      "to": "per-process memory.",
+      "type": "data_flow",
+      "label": "rateLimit()/isRateLimited() → per-process memory."
+    },
+    {
+      "from": "lib/rate-limit.ts",
+      "to": "lib/auth.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "Customer",
+      "Order",
+      "User"
+    ]
+  },
+  "feature_toggles": []
+}

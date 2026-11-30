@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:orders — API client for GET /api/inventory/cloth, PATCH /api/orders/{id}/items/{itemId}
+// Layer: frontend
+// Data flow: browser → GET /api/inventory/cloth, PATCH /api/orders/{id}/items/{itemId} → Alert, AuditLog, BusinessSettings and 9 more.
+// Related: app/api/inventory/cloth/route.ts
+//   app/api/orders/[id]/items/[itemId]/route.ts
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -53,6 +58,7 @@ interface ClothInventory {
   reserved: number
 }
 
+// @functionlens:fn-706915c36b475654
 export function OrderItemEdit({
   orderId,
   itemId,

@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:alerts — API client for PATCH /api/alerts/{id}/read, POST /api/alerts/{id}/dismiss
+// Layer: frontend
+// Data flow: browser → PATCH /api/alerts/{id}/read, POST /api/alerts/{id}/dismiss → Alert.
+// Related: app/api/alerts/[id]/read/route.ts
+//   app/api/alerts/[id]/dismiss/route.ts
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -59,6 +64,7 @@ const typeLabels: Record<string, string> = {
   PAYMENT_REMINDER: 'Payment Reminder',
 }
 
+// @functionlens:fn-411d4ae0622f45d9
 export function AlertCard({ alert }: AlertCardProps) {
   const router = useRouter()
   const { data: session } = useSession()

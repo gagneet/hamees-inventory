@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:reports — API client for GET /api/reports/production
+// Layer: frontend
+// Data flow: browser → GET /api/reports/production → Order, OrderHistory, OrderItem and 1 more.
+// Related: app/api/reports/production/route.ts
 
 /**
  * @featuretrace Production Report (client)
@@ -49,6 +53,7 @@ function Kpi({ label, value, hint, icon: Icon, tone = 'text-slate-900' }: { labe
   )
 }
 
+// @functionlens:fn-6636569418d4f84f
 export function ProductionReport() {
   const today = new Date()
   const [from, setFrom] = useState(ymd(subDays(today, 29)))

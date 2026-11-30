@@ -1,3 +1,8 @@
+// @featuretrace:whatsapp — WhatsApp notification service
+// Layer: service
+// Data flow: order/alert routes → whatsappService → getAppSettings, queries in this file → BusinessSettings, ClothInventory, Order and 3 more.
+// Related: lib/settings.ts
+
 import { prisma } from '@/lib/db'
 import { getAppSettings } from '@/lib/settings'
 import { whatsappDigits } from '@/lib/phone'
@@ -13,6 +18,7 @@ export interface WhatsAppMessagePayload {
   orderId?: string
 }
 
+// @functionlens:fn-0d5a12c9f5eb8ffa
 export class WhatsAppService {
   private apiKey: string
   private phoneNumberId: string

@@ -1,6 +1,21 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "eslint-config-next's plugins (react, import, jsx-a11y) declare eslint ^9 peers; eslint 10 would need --legacy-peer-deps-style overrides",
+      "matchPackageNames": ["eslint"],
+      "allowedVersions": "<10"
+    },
+    {
+      "description": "typescript-eslint supports typescript <6.1",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1"
+    },
+    {
+      "description": "Types follow the Node major the server runs (24 LTS)",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<25"
+    }
   ]
 }

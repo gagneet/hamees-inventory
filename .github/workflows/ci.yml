@@ -12,31 +12,38 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Build/test placeholders only — no real credentials in CI
+  NEXTAUTH_SECRET: ci-only-secret-not-used-in-production
+  NEXTAUTH_URL: http://localhost:3009
+  AUTH_TRUST_HOST: 'true'
+  NEXT_TELEMETRY_DISABLED: '1'
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
     env:
-      # Build/test placeholders only — no real credentials in CI
       DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
-      NEXTAUTH_SECRET: ci-only-secret-not-used-in-production
-      NEXTAUTH_URL: http://localhost:3009
-      AUTH_TRUST_HOST: 'true'
-      NEXT_TELEMETRY_DISABLED: '1'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      # Same major as the production server (Node 24 LTS)
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      # Fails on critical advisories in runtime dependencies (e.g. a Next.js RCE)
+      - name: Audit runtime dependencies
+        run: pnpm audit --prod --audit-level=critical
 
       - name: Generate Prisma client
         run: pnpm exec prisma generate
@@ -55,3 +62,48 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci" --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      # A disposable database created for this job only
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci_test
+      TEST_DATABASE_URL: postgresql://ci:ci@localhost:5432/ci_test
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm exec prisma generate
+
+      - name: Apply migrations
+        run: pnpm exec prisma migrate deploy
+
+      - name: Seed
+        run: pnpm db:seed
+
+      - name: Integration tests
+        run: pnpm test:integration

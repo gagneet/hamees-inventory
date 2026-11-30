@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:measurements — API client for DELETE /api/measurements/{id}, POST /api/measurements/compare
+// Layer: frontend
+// Data flow: browser → DELETE /api/measurements/{id}, POST /api/measurements/compare → Measurement.
+// Related: app/api/measurements/[id]/route.ts
+//   app/api/measurements/compare/route.ts
 
 import { useState } from 'react'
 import Link from 'next/link'
@@ -12,6 +17,7 @@ interface MeasurementHistoryProps {
   customerId: string
 }
 
+// @functionlens:fn-94b7e5599ab3b51a
 export function MeasurementHistory({ measurements, customerId }: MeasurementHistoryProps) {
   const [selectedIds, setSelectedIds] = useState<[string, string] | null>(null)
 

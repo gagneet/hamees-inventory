@@ -1,0 +1,196 @@
+{
+  "tag": "whatsapp",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 5,
+  "nodes": [
+    {
+      "file": "app/api/whatsapp/history/route.ts",
+      "tag": "whatsapp",
+      "layer": "router",
+      "description": "API GET /api/whatsapp/history",
+      "data_flow": "no static caller found → GET /api/whatsapp/history → WhatsAppMessage.",
+      "related": [
+        "lib/authz.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "WhatsAppMessage"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/whatsapp/send/route.ts",
+      "tag": "whatsapp",
+      "layer": "router",
+      "description": "API POST /api/whatsapp/send",
+      "data_flow": "components/orders/send-whatsapp-button.tsx → POST /api/whatsapp/send → Customer, Order.",
+      "related": [
+        "lib/authz.ts",
+        "components/orders/send-whatsapp-button.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Customer",
+        "Order"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/whatsapp/templates/route.ts",
+      "tag": "whatsapp",
+      "layer": "router",
+      "description": "API GET, POST /api/whatsapp/templates",
+      "data_flow": "no static caller found → GET, POST /api/whatsapp/templates → WhatsAppTemplate.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "WhatsAppTemplate"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/orders/send-whatsapp-button.tsx",
+      "tag": "whatsapp",
+      "layer": "frontend",
+      "description": "API client for POST /api/whatsapp/send",
+      "data_flow": "browser → POST /api/whatsapp/send → Customer, Order.",
+      "related": [
+        "app/api/whatsapp/send/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "lib/whatsapp/whatsapp-service.ts",
+      "tag": "whatsapp",
+      "layer": "service",
+      "description": "WhatsApp notification service",
+      "data_flow": "order/alert routes → whatsappService → getAppSettings, queries in this file → BusinessSettings, ClothInventory, Order and 3 more.",
+      "related": [
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/api/whatsapp/history/route.ts",
+      "to": "GET /api/whatsapp/history",
+      "type": "data_flow",
+      "label": "no static caller found → GET /api/whatsapp/history"
+    },
+    {
+      "from": "app/api/whatsapp/history/route.ts",
+      "to": "WhatsAppMessage.",
+      "type": "data_flow",
+      "label": "GET /api/whatsapp/history → WhatsAppMessage."
+    },
+    {
+      "from": "app/api/whatsapp/history/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/whatsapp/send/route.ts",
+      "to": "POST /api/whatsapp/send",
+      "type": "data_flow",
+      "label": "components/orders/send-whatsapp-button.tsx → POST /api/whatsapp/send"
+    },
+    {
+      "from": "app/api/whatsapp/send/route.ts",
+      "to": "Customer, Order.",
+      "type": "data_flow",
+      "label": "POST /api/whatsapp/send → Customer, Order."
+    },
+    {
+      "from": "app/api/whatsapp/send/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/whatsapp/send/route.ts",
+      "to": "components/orders/send-whatsapp-button.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/whatsapp/templates/route.ts",
+      "to": "GET, POST /api/whatsapp/templates",
+      "type": "data_flow",
+      "label": "no static caller found → GET, POST /api/whatsapp/templates"
+    },
+    {
+      "from": "app/api/whatsapp/templates/route.ts",
+      "to": "WhatsAppTemplate.",
+      "type": "data_flow",
+      "label": "GET, POST /api/whatsapp/templates → WhatsAppTemplate."
+    },
+    {
+      "from": "components/orders/send-whatsapp-button.tsx",
+      "to": "POST /api/whatsapp/send",
+      "type": "data_flow",
+      "label": "browser → POST /api/whatsapp/send"
+    },
+    {
+      "from": "components/orders/send-whatsapp-button.tsx",
+      "to": "Customer, Order.",
+      "type": "data_flow",
+      "label": "POST /api/whatsapp/send → Customer, Order."
+    },
+    {
+      "from": "components/orders/send-whatsapp-button.tsx",
+      "to": "app/api/whatsapp/send/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/whatsapp/whatsapp-service.ts",
+      "to": "whatsappService",
+      "type": "data_flow",
+      "label": "order/alert routes → whatsappService"
+    },
+    {
+      "from": "lib/whatsapp/whatsapp-service.ts",
+      "to": "getAppSettings, queries in this file",
+      "type": "data_flow",
+      "label": "whatsappService → getAppSettings, queries in this file"
+    },
+    {
+      "from": "lib/whatsapp/whatsapp-service.ts",
+      "to": "BusinessSettings, ClothInventory, Order and 3 more.",
+      "type": "data_flow",
+      "label": "getAppSettings, queries in this file → BusinessSettings, ClothInventory, Order and 3 more."
+    },
+    {
+      "from": "lib/whatsapp/whatsapp-service.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "Customer",
+      "Order",
+      "WhatsAppMessage",
+      "WhatsAppTemplate"
+    ]
+  },
+  "feature_toggles": []
+}

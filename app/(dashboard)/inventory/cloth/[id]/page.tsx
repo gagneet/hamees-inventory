@@ -1,3 +1,9 @@
+// @featuretrace:inventory — page /inventory/cloth/{id}
+// Layer: frontend
+// Data flow: page /inventory/cloth/{id} → server getAppSettings, server onOrderFor, queries in this file → BusinessSettings, ClothInventory, POItem.
+// Related: lib/purchase-order-items.ts
+//   lib/settings.ts
+
 import { auth } from '@/lib/auth'
 import { notFound, redirect } from 'next/navigation'
 import { prisma } from '@/lib/db'
@@ -76,6 +82,7 @@ async function getClothDetails(id: string, actor: Actor) {
   }
 }
 
+// @functionlens:fn-05fa044916c646a8
 export default async function ClothDetailPage({
   params,
 }: {

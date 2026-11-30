@@ -1,0 +1,88 @@
+# repolens profile for this repository (Next.js 16 App Router + Prisma 7 / PostgreSQL 16).
+#
+# Repository Lens (https://github.com/gagneet/repository-lens) knows nothing about this
+# app except what this file says. It reads source only: it never imports the app, runs a
+# build or connects to the database, so every committed artefact below comes out the same
+# on any machine with the pinned repolens commit (see .github/workflows/repolens.yml).
+#
+# How to keep the markers, lens and generated docs current: CLAUDE.md, "Repository Lens".
+
+# ── Scanner (analyze, docs generate, featuretrace propose) ───────────────────────
+[impact]
+# Prose, static assets and frozen history are not application code. `scripts/archived`
+# is a retired Flask prototype; prisma/manual-sql holds one-off data fixes run by hand.
+exclude_paths = ["docs", "user-guides", "public", "scripts/archived", "prisma/manual-sql",
+                 ".repolens", ".repolens-tool", ".next", "coverage",
+                 "tests/unit/api/purchase-orders.test.ts"]
+respect_gitignore = true
+# The scanner's Tree-sitter grammar rejects `importOriginal<typeof import('…')>()` (valid
+# TypeScript) in this one test; a parse error marks the whole analysis incomplete, which
+# blocks `docs generate` and `featuretrace propose --apply`. Test code is never a caller.
+#   tests/unit/api/purchase-orders.test.ts:28 and :34
+# A file naming a role literal is GUARDED_BY it (advisory). lib/permissions.ts owns them.
+roles = ["OWNER", "ADMIN", "INVENTORY_MANAGER", "SALES_MANAGER", "MASTER_TAILOR", "TAILOR",
+         "VIEWER"]
+
+# ── FeatureTrace: what makes up a feature ────────────────────────────────────────
+[featuretrace]
+scan_dirs = ["app", "components", "lib", "hooks", "prisma", "scripts", "tests"]
+skip_parts = [".git", ".next", "node_modules", "__pycache__", "coverage", "archived",
+              "manual-sql", "migrations"]
+map_dir = "docs/featuretrace"
+flow_order = ["frontend", "router", "service", "model", "config", "seed", "script", "test"]
+
+[featuretrace.layer_descriptions]
+frontend = "App Router pages, layouts and React components (app/, components/, hooks/)"
+router = "App Router route handlers (app/api/**/route.ts)"
+service = "Server-side libraries in lib/ (Prisma access, money, stock, authz)"
+model = "Prisma schema (prisma/schema.prisma)"
+seed = "Prisma seed scripts (prisma/seed*.ts)"
+script = "Operator CLI scripts in scripts/"
+test = "Vitest unit and integration tests"
+
+[featuretrace.stores.Table]
+short = "PG"
+long = "PostgreSQL tables (Prisma models)"
+json_key = "postgres_tables"
+
+[featuretrace.audit]
+# One instance and database per shop: there is no tenant scope to qualify.
+scope_values = []
+ref_prefixes = ["app/", "components/", "lib/", "hooks/", "prisma/", "scripts/", "tests/",
+                "docs/", "types/"]
+near_top_lines = 10
+# Ratchet, not --strict: a file may never gain an issue, a new file must have none.
+baseline = ".repolens/featuretrace_baseline.json"
+
+# ── Function Lens: one page per function ─────────────────────────────────────────
+[lens]
+python_roots = []
+frontend_roots = ["app", "components", "lib", "hooks", "prisma", "scripts", "proxy.ts",
+                  "instrumentation.ts"]
+# Declarations only, needs nothing installed; the digest records the parser.
+javascript_parser = "regex"
+tests_dir = "tests"
+skip_parts = ["node_modules", ".next", ".git", "coverage", "archived", "manual-sql",
+              "migrations"]
+# Calls that establish a trust boundary (lib/api-permissions.ts, lib/page-guard.ts, lib/authz.ts).
+guard_calls = ["auth", "requirePermission", "requireAnyPermission", "requireAuth",
+               "requirePagePermission", "requireOrderAccess", "checkStatusTransition"]
+title = "Hamees Function Lens"
+# The full index is a gitignored cache; the digest is committed and gated by `lens --check`.
+out_full = ".repolens/function_lens.json"
+out_digest = ".repolens/function_lens_digest.json"
+extra_limits = [
+    "scripts/archived (retired Python prototype), prisma/migrations and prisma/manual-sql are excluded.",
+]
+
+# ── Docstring (JSDoc) coverage ratchet ───────────────────────────────────────────
+[docs]
+python_roots = []
+javascript_roots = ["app", "components", "lib", "hooks", "proxy.ts", "instrumentation.ts"]
+skip_parts = [".git", "node_modules", ".next", "coverage", "dist", "build"]
+placeholder_patterns = []
+baseline = ".repolens/docstring_baseline.json"
+
+[docs.typescript]
+entry_points = ["lib"]
+tsconfig = "tsconfig.json"

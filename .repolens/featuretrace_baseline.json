@@ -1,0 +1,5 @@
+{
+ "_comment": "FeatureTrace ratchet baseline. Per-file count of individual marker issues. A file may never INCREASE; a new file must have none. Regenerate with repolens featuretrace audit --update-baseline and commit alongside the change.",
+ "files": {},
+ "total_issues": 0
+}

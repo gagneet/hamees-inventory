@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:alerts — page /alerts/{id}
+// Layer: frontend
+// Data flow: page /alerts/{id} → GET /api/alerts/{id}, POST /api/alerts/{id}/dismiss → AccessoryInventory, Alert, ClothInventory.
+// Related: app/api/alerts/[id]/dismiss/route.ts
+//   app/api/alerts/[id]/route.ts
 
 import { useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -64,6 +69,7 @@ function formatQuantity(item: RelatedItem, value: number) {
   return item.kind === 'cloth' ? `${value.toFixed(2)}m` : `${Math.round(value)} pcs`
 }
 
+// @functionlens:fn-a6e284859c2abe72
 export default function AlertDetailPage({
   params,
 }: {

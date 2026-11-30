@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:dashboard — API client for GET /api/dashboard/enhanced-stats
+// Layer: frontend
+// Data flow: browser → GET /api/dashboard/enhanced-stats → AccessoryInventory, Alert, AuditLog and 14 more.
+// Related: app/api/dashboard/enhanced-stats/route.ts
 
 /**
  * @featuretrace Dashboard Client
@@ -22,6 +26,7 @@ interface DashboardClientProps {
   userRole: string
 }
 
+// @functionlens:fn-f49854187f9a92e2
 export function DashboardClient({ userRole }: DashboardClientProps) {
   const [dashboardData, setDashboardData] = useState<any>(null)
   const [loading, setLoading] = useState(true)

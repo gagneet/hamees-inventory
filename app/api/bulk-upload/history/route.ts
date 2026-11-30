@@ -1,7 +1,14 @@
+// @featuretrace:bulk-upload — API GET /api/bulk-upload/history
+// Layer: router
+// Data flow: no static caller found → GET /api/bulk-upload/history → UploadHistory.
+// Related: none found
+// Table: UploadHistory
+
 import { NextRequest, NextResponse } from 'next/server'
 import { requirePermission } from '@/lib/api-permissions'
 import { prisma } from '@/lib/db'
 
+// @functionlens:fn-b2b1b6efa3db2f82
 /**
  * GET /api/bulk-upload/history
  * Get upload history for current user (or all if admin)

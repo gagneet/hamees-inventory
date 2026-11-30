@@ -1,0 +1,550 @@
+{
+  "tag": "measurements",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 14,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/customers/[id]/measurements/new/page.tsx",
+      "tag": "measurements",
+      "layer": "frontend",
+      "description": "page /customers/{id}/measurements/new",
+      "data_flow": "page /customers/{id}/measurements/new → queries in this file → Customer.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/(dashboard)/customers/[id]/visual-measurements/page.tsx",
+      "tag": "measurements",
+      "layer": "frontend",
+      "description": "page /customers/{id}/visual-measurements",
+      "data_flow": "page /customers/{id}/visual-measurements → queries in this file → Customer.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/customers/[id]/measurements/[measurementId]/history/route.ts",
+      "tag": "measurements",
+      "layer": "router",
+      "description": "API GET /api/customers/{id}/measurements/{measurementId}/history",
+      "data_flow": "components/measurement-history-dialog.tsx → GET /api/customers/{id}/measurements/{measurementId}/history → Customer, Measurement.",
+      "related": [
+        "lib/authz.ts",
+        "components/measurement-history-dialog.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Customer",
+        "Measurement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+      "tag": "measurements",
+      "layer": "router",
+      "description": "API GET, PATCH, DELETE /api/customers/{id}/measurements/{measurementId}",
+      "data_flow": "components/orders/edit-measurement-dialog.tsx, components/customer-measurements-section.tsx → GET, PATCH, DELETE /api/customers/{id}/measurements/{measurementId} → Customer, Measurement.",
+      "related": [
+        "lib/authz.ts",
+        "components/customer-measurements-section.tsx",
+        "components/orders/edit-measurement-dialog.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Customer",
+        "Measurement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/customers/[id]/measurements/route.ts",
+      "tag": "measurements",
+      "layer": "router",
+      "description": "API GET, POST /api/customers/{id}/measurements",
+      "data_flow": "components/measurements/visual-measurement-tool.tsx, components/orders/add-order-item-measurement-dialog.tsx → GET, POST /api/customers/{id}/measurements → Customer, Measurement.",
+      "related": [
+        "lib/authz.ts",
+        "components/measurements/visual-measurement-tool.tsx",
+        "components/orders/add-order-item-measurement-dialog.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Customer",
+        "Measurement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/measurements/[id]/route.ts",
+      "tag": "measurements",
+      "layer": "router",
+      "description": "API GET, PATCH, DELETE /api/measurements/{id}",
+      "data_flow": "components/measurements/measurement-history.tsx → GET, PATCH, DELETE /api/measurements/{id} → Measurement.",
+      "related": [
+        "components/measurements/measurement-history.tsx",
+        "lib/authz.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Measurement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/measurements/compare/route.ts",
+      "tag": "measurements",
+      "layer": "router",
+      "description": "API POST /api/measurements/compare",
+      "data_flow": "components/measurements/measurement-history.tsx → POST /api/measurements/compare → Measurement.",
+      "related": [
+        "components/measurements/measurement-history.tsx",
+        "lib/authz.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Measurement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/[id]/items/[itemId]/measurement/route.ts",
+      "tag": "measurements",
+      "layer": "router",
+      "description": "API POST /api/orders/{id}/items/{itemId}/measurement",
+      "data_flow": "components/orders/add-order-item-measurement-dialog.tsx → POST /api/orders/{id}/items/{itemId}/measurement → Measurement, OrderItem.",
+      "related": [
+        "lib/authz.ts",
+        "components/orders/add-order-item-measurement-dialog.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Measurement",
+        "OrderItem"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/customer-measurements-section.tsx",
+      "tag": "measurements",
+      "layer": "frontend",
+      "description": "API client for DELETE /api/customers/{id}/measurements/{measurementId}",
+      "data_flow": "browser → DELETE /api/customers/{id}/measurements/{measurementId} → Customer, Measurement.",
+      "related": [
+        "app/api/customers/[id]/measurements/[measurementId]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/measurement-history-dialog.tsx",
+      "tag": "measurements",
+      "layer": "frontend",
+      "description": "API client for GET /api/customers/{id}/measurements/{measurementId}/history",
+      "data_flow": "browser → GET /api/customers/{id}/measurements/{measurementId}/history → Customer, Measurement.",
+      "related": [
+        "app/api/customers/[id]/measurements/[measurementId]/history/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/measurements/measurement-history.tsx",
+      "tag": "measurements",
+      "layer": "frontend",
+      "description": "API client for DELETE /api/measurements/{id}, POST /api/measurements/compare",
+      "data_flow": "browser → DELETE /api/measurements/{id}, POST /api/measurements/compare → Measurement.",
+      "related": [
+        "app/api/measurements/[id]/route.ts",
+        "app/api/measurements/compare/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/measurements/visual-measurement-tool.tsx",
+      "tag": "measurements",
+      "layer": "frontend",
+      "description": "API client for GET /api/customers/{id}/measurements, POST /api/customers/{id}/measurements",
+      "data_flow": "browser → GET /api/customers/{id}/measurements, POST /api/customers/{id}/measurements → Customer, Measurement.",
+      "related": [
+        "app/api/customers/[id]/measurements/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/orders/add-order-item-measurement-dialog.tsx",
+      "tag": "measurements",
+      "layer": "frontend",
+      "description": "API client for GET /api/customers/{id}/measurements, POST /api/orders/{id}/items/{itemId}/measurement",
+      "data_flow": "browser → GET /api/customers/{id}/measurements, POST /api/orders/{id}/items/{itemId}/measurement → Customer, Measurement, OrderItem.",
+      "related": [
+        "app/api/customers/[id]/measurements/route.ts",
+        "app/api/orders/[id]/items/[itemId]/measurement/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/orders/edit-measurement-dialog.tsx",
+      "tag": "measurements",
+      "layer": "frontend",
+      "description": "API client for PATCH /api/customers/{id}/measurements/{measurementId}",
+      "data_flow": "browser → PATCH /api/customers/{id}/measurements/{measurementId} → Customer, Measurement.",
+      "related": [
+        "app/api/customers/[id]/measurements/[measurementId]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/customers/[id]/measurements/new/page.tsx",
+      "to": "queries in this file",
+      "type": "data_flow",
+      "label": "page /customers/{id}/measurements/new → queries in this file"
+    },
+    {
+      "from": "app/(dashboard)/customers/[id]/measurements/new/page.tsx",
+      "to": "Customer.",
+      "type": "data_flow",
+      "label": "queries in this file → Customer."
+    },
+    {
+      "from": "app/(dashboard)/customers/[id]/visual-measurements/page.tsx",
+      "to": "queries in this file",
+      "type": "data_flow",
+      "label": "page /customers/{id}/visual-measurements → queries in this file"
+    },
+    {
+      "from": "app/(dashboard)/customers/[id]/visual-measurements/page.tsx",
+      "to": "Customer.",
+      "type": "data_flow",
+      "label": "queries in this file → Customer."
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/[measurementId]/history/route.ts",
+      "to": "GET /api/customers/{id}/measurements/{measurementId}/history",
+      "type": "data_flow",
+      "label": "components/measurement-history-dialog.tsx → GET /api/customers/{id}/measurements/{measurementId}/history"
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/[measurementId]/history/route.ts",
+      "to": "Customer, Measurement.",
+      "type": "data_flow",
+      "label": "GET /api/customers/{id}/measurements/{measurementId}/history → Customer, Measurement."
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/[measurementId]/history/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/[measurementId]/history/route.ts",
+      "to": "components/measurement-history-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+      "to": "GET, PATCH, DELETE /api/customers/{id}/measurements/{measurementId}",
+      "type": "data_flow",
+      "label": "components/orders/edit-measurement-dialog.tsx, components/customer-measurements-section.tsx → GET, PATCH, DELETE /api/customers/{id}/measurements/{measurementId}"
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+      "to": "Customer, Measurement.",
+      "type": "data_flow",
+      "label": "GET, PATCH, DELETE /api/customers/{id}/measurements/{measurementId} → Customer, Measurement."
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+      "to": "components/customer-measurements-section.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+      "to": "components/orders/edit-measurement-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/route.ts",
+      "to": "GET, POST /api/customers/{id}/measurements",
+      "type": "data_flow",
+      "label": "components/measurements/visual-measurement-tool.tsx, components/orders/add-order-item-measurement-dialog.tsx → GET, POST /api/customers/{id}/measurements"
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/route.ts",
+      "to": "Customer, Measurement.",
+      "type": "data_flow",
+      "label": "GET, POST /api/customers/{id}/measurements → Customer, Measurement."
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/route.ts",
+      "to": "components/measurements/visual-measurement-tool.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/measurements/route.ts",
+      "to": "components/orders/add-order-item-measurement-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/measurements/[id]/route.ts",
+      "to": "GET, PATCH, DELETE /api/measurements/{id}",
+      "type": "data_flow",
+      "label": "components/measurements/measurement-history.tsx → GET, PATCH, DELETE /api/measurements/{id}"
+    },
+    {
+      "from": "app/api/measurements/[id]/route.ts",
+      "to": "Measurement.",
+      "type": "data_flow",
+      "label": "GET, PATCH, DELETE /api/measurements/{id} → Measurement."
+    },
+    {
+      "from": "app/api/measurements/[id]/route.ts",
+      "to": "components/measurements/measurement-history.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/measurements/[id]/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/measurements/compare/route.ts",
+      "to": "POST /api/measurements/compare",
+      "type": "data_flow",
+      "label": "components/measurements/measurement-history.tsx → POST /api/measurements/compare"
+    },
+    {
+      "from": "app/api/measurements/compare/route.ts",
+      "to": "Measurement.",
+      "type": "data_flow",
+      "label": "POST /api/measurements/compare → Measurement."
+    },
+    {
+      "from": "app/api/measurements/compare/route.ts",
+      "to": "components/measurements/measurement-history.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/measurements/compare/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/measurement/route.ts",
+      "to": "POST /api/orders/{id}/items/{itemId}/measurement",
+      "type": "data_flow",
+      "label": "components/orders/add-order-item-measurement-dialog.tsx → POST /api/orders/{id}/items/{itemId}/measurement"
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/measurement/route.ts",
+      "to": "Measurement, OrderItem.",
+      "type": "data_flow",
+      "label": "POST /api/orders/{id}/items/{itemId}/measurement → Measurement, OrderItem."
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/measurement/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/measurement/route.ts",
+      "to": "components/orders/add-order-item-measurement-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/customer-measurements-section.tsx",
+      "to": "DELETE /api/customers/{id}/measurements/{measurementId}",
+      "type": "data_flow",
+      "label": "browser → DELETE /api/customers/{id}/measurements/{measurementId}"
+    },
+    {
+      "from": "components/customer-measurements-section.tsx",
+      "to": "Customer, Measurement.",
+      "type": "data_flow",
+      "label": "DELETE /api/customers/{id}/measurements/{measurementId} → Customer, Measurement."
+    },
+    {
+      "from": "components/customer-measurements-section.tsx",
+      "to": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/measurement-history-dialog.tsx",
+      "to": "GET /api/customers/{id}/measurements/{measurementId}/history",
+      "type": "data_flow",
+      "label": "browser → GET /api/customers/{id}/measurements/{measurementId}/history"
+    },
+    {
+      "from": "components/measurement-history-dialog.tsx",
+      "to": "Customer, Measurement.",
+      "type": "data_flow",
+      "label": "GET /api/customers/{id}/measurements/{measurementId}/history → Customer, Measurement."
+    },
+    {
+      "from": "components/measurement-history-dialog.tsx",
+      "to": "app/api/customers/[id]/measurements/[measurementId]/history/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/measurements/measurement-history.tsx",
+      "to": "DELETE /api/measurements/{id}, POST /api/measurements/compare",
+      "type": "data_flow",
+      "label": "browser → DELETE /api/measurements/{id}, POST /api/measurements/compare"
+    },
+    {
+      "from": "components/measurements/measurement-history.tsx",
+      "to": "Measurement.",
+      "type": "data_flow",
+      "label": "DELETE /api/measurements/{id}, POST /api/measurements/compare → Measurement."
+    },
+    {
+      "from": "components/measurements/measurement-history.tsx",
+      "to": "app/api/measurements/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/measurements/measurement-history.tsx",
+      "to": "app/api/measurements/compare/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/measurements/visual-measurement-tool.tsx",
+      "to": "GET /api/customers/{id}/measurements, POST /api/customers/{id}/measurements",
+      "type": "data_flow",
+      "label": "browser → GET /api/customers/{id}/measurements, POST /api/customers/{id}/measurements"
+    },
+    {
+      "from": "components/measurements/visual-measurement-tool.tsx",
+      "to": "Customer, Measurement.",
+      "type": "data_flow",
+      "label": "GET /api/customers/{id}/measurements, POST /api/customers/{id}/measurements → Customer, Measurement."
+    },
+    {
+      "from": "components/measurements/visual-measurement-tool.tsx",
+      "to": "app/api/customers/[id]/measurements/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/add-order-item-measurement-dialog.tsx",
+      "to": "GET /api/customers/{id}/measurements, POST /api/orders/{id}/items/{itemId}/measurement",
+      "type": "data_flow",
+      "label": "browser → GET /api/customers/{id}/measurements, POST /api/orders/{id}/items/{itemId}/measurement"
+    },
+    {
+      "from": "components/orders/add-order-item-measurement-dialog.tsx",
+      "to": "Customer, Measurement, OrderItem.",
+      "type": "data_flow",
+      "label": "GET /api/customers/{id}/measurements, POST /api/orders/{id}/items/{itemId}/measurement → Customer, Measurement, OrderItem."
+    },
+    {
+      "from": "components/orders/add-order-item-measurement-dialog.tsx",
+      "to": "app/api/customers/[id]/measurements/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/add-order-item-measurement-dialog.tsx",
+      "to": "app/api/orders/[id]/items/[itemId]/measurement/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/edit-measurement-dialog.tsx",
+      "to": "PATCH /api/customers/{id}/measurements/{measurementId}",
+      "type": "data_flow",
+      "label": "browser → PATCH /api/customers/{id}/measurements/{measurementId}"
+    },
+    {
+      "from": "components/orders/edit-measurement-dialog.tsx",
+      "to": "Customer, Measurement.",
+      "type": "data_flow",
+      "label": "PATCH /api/customers/{id}/measurements/{measurementId} → Customer, Measurement."
+    },
+    {
+      "from": "components/orders/edit-measurement-dialog.tsx",
+      "to": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "Customer",
+      "Measurement",
+      "OrderItem"
+    ]
+  },
+  "feature_toggles": []
+}

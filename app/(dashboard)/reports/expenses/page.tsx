@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:reports — page /reports/expenses
+// Layer: frontend
+// Data flow: page /reports/expenses → GET /api/reports/expenses → Expense.
+// Related: app/api/reports/expenses/route.ts
 
 /**
  * @featuretrace Expense Report
@@ -43,6 +47,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   MISCELLANEOUS: '#6B7280',
 }
 
+// @functionlens:fn-09efe3d3cde2f433
 export default function ExpenseReportPage() {
   const [data, setData] = useState<any>(null)
   const [loading, setLoading] = useState(true)

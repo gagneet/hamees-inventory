@@ -1,3 +1,9 @@
+// @featuretrace:production — API client for POST /api/production/assign
+// Layer: frontend
+// Data flow: browser → POST /api/production/assign → AuditLog, OrderHistory, OrderItem and 1 more.
+// Related: app/api/production/assign/route.ts
+
+// @functionlens:fn-89963ec4e2952c3f
 /**
  * Client helper for POST /api/production/assign (bulk tailor assignment).
  */

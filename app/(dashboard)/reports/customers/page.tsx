@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:reports — page /reports/customers
+// Layer: frontend
+// Data flow: page /reports/customers → GET /api/reports/customers → Customer.
+// Related: app/api/reports/customers/route.ts
 
 /**
  * @featuretrace Customer Report
@@ -81,6 +85,7 @@ function formatDate(dateStr: string | null) {
 
 // ── Page component ────────────────────────────────────────────────
 
+// @functionlens:fn-dd394cab717568e4
 export default function CustomerReportPage() {
   const [data, setData] = useState<CustomerReportData | null>(null)
   const [loading, setLoading] = useState(true)

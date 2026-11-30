@@ -1,3 +1,14 @@
+// @featuretrace:settings — data access for BusinessSettings
+// Layer: service
+// Data flow: API DELETE /api/purchase-orders/{id}, GET /api/customers, GET /api/dashboard/enhanced-stats and 28 more → getAppSettings → BusinessSettings (reads).
+// Related: app/api/inventory/reorder/route.ts
+//   app/(dashboard)/inventory/accessories/[id]/page.tsx
+//   app/(dashboard)/inventory/cloth/[id]/page.tsx
+//   app/api/inventory/accessories/[id]/route.ts
+//   app/api/inventory/cloth/[id]/adjust-stock/route.ts
+//   app/api/inventory/cloth/[id]/route.ts
+// Table: BusinessSettings
+
 /**
  * FEATURETRACE: Business settings (shop identity, localization, tax, production)
  *
@@ -43,6 +54,7 @@ function prime(value: AppSettings): AppSettings {
   return value
 }
 
+// @functionlens:fn-eaa24e845b41c35c
 /** Load the shop settings (cached). Never throws — falls back to defaults. */
 export async function getAppSettings(): Promise<AppSettings> {
   const g = globalThis as GlobalWithSettings

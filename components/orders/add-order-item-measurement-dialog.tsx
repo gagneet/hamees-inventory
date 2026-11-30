@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:measurements — API client for GET /api/customers/{id}/measurements, POST /api/orders/{id}/items/{itemId}/measurement
+// Layer: frontend
+// Data flow: browser → GET /api/customers/{id}/measurements, POST /api/orders/{id}/items/{itemId}/measurement → Customer, Measurement, OrderItem.
+// Related: app/api/customers/[id]/measurements/route.ts
+//   app/api/orders/[id]/items/[itemId]/measurement/route.ts
 
 /**
  * @featuretrace Order Item Measurement Add/Link
@@ -119,6 +124,7 @@ interface AddOrderItemMeasurementDialogProps {
   triggerButton?: React.ReactNode
 }
 
+// @functionlens:fn-71a065f7ec0a0ef9
 export function AddOrderItemMeasurementDialog({
   orderId,
   orderItemId,

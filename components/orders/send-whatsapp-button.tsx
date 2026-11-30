@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:whatsapp — API client for POST /api/whatsapp/send
+// Layer: frontend
+// Data flow: browser → POST /api/whatsapp/send → Customer, Order.
+// Related: app/api/whatsapp/send/route.ts
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -13,6 +17,7 @@ interface SendWhatsAppButtonProps {
   orderStatus: string
 }
 
+// @functionlens:fn-b973ef1d942b92e8
 export function SendWhatsAppButton({
   orderId,
   orderNumber,

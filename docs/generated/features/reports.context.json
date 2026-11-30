@@ -1,0 +1,370 @@
+{
+  "group": "reports",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [
+    {
+      "route": "/reports/financial",
+      "file": "app/(dashboard)/reports/financial/page.tsx"
+    },
+    {
+      "route": "/reports/customers",
+      "file": "app/(dashboard)/reports/customers/page.tsx"
+    },
+    {
+      "route": "/reports/expenses",
+      "file": "app/(dashboard)/reports/expenses/page.tsx"
+    },
+    {
+      "route": "/reports/production",
+      "file": "app/(dashboard)/reports/production/page.tsx"
+    },
+    {
+      "route": "/reports",
+      "file": "app/(dashboard)/reports/page.tsx"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/reports/production",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/reports/production/route.ts",
+          "line": 28
+        }
+      ],
+      "callers": [
+        "components/production/production-report.tsx:69"
+      ],
+      "stores": [
+        "Order",
+        "OrderHistory",
+        "OrderItem",
+        "User"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/expenses",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/reports/expenses/route.ts",
+          "line": 23
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/reports/expenses/page.tsx:65"
+      ],
+      "stores": [
+        "Expense"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/financial",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/reports/financial/route.ts",
+          "line": 60
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/reports/financial/page.tsx:56"
+      ],
+      "stores": [
+        "ClothInventory",
+        "Expense",
+        "Order",
+        "PaymentInstallment"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/customers",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/reports/customers/route.ts",
+          "line": 36
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/reports/customers/page.tsx:101"
+      ],
+      "stores": [
+        "Customer"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/(dashboard)/reports/customers/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/reports/expenses/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/reports/financial/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/reports/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/reports/production/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/api/reports/customers/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/reports/expenses/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/reports/financial/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/reports/production/_lib/report.ts",
+      "layer": "service"
+    },
+    {
+      "path": "app/api/reports/production/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "components/production/production-report.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "lib/settings.ts",
+      "layer": "service"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260911000000_release_hardening/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000000_money_minor_units/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000100_item_status_po_links_settings/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "BusinessSettings",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "OrderHistory",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Order",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "OrderItem",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "User",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Expense",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "ClothInventory",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "PaymentInstallment",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Customer",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [],
+  "gaps": [],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query reports",
+    "traces": [
+      {
+        "request": "GET /api/reports/production",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/production/production-report.tsx:69",
+          "GET /api/reports/production",
+          "app/api/reports/production/route.ts:28",
+          "Order",
+          "OrderHistory",
+          "OrderItem",
+          "User"
+        ],
+        "caller_locations": [
+          "components/production/production-report.tsx:69"
+        ],
+        "handler_locations": [
+          "app/api/reports/production/route.ts:28"
+        ],
+        "stores": [
+          "Order",
+          "OrderHistory",
+          "OrderItem",
+          "User"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/reports/expenses",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/reports/expenses/page.tsx:65",
+          "GET /api/reports/expenses",
+          "app/api/reports/expenses/route.ts:23",
+          "Expense"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/reports/expenses/page.tsx:65"
+        ],
+        "handler_locations": [
+          "app/api/reports/expenses/route.ts:23"
+        ],
+        "stores": [
+          "Expense"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/reports/financial",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/reports/financial/page.tsx:56",
+          "GET /api/reports/financial",
+          "app/api/reports/financial/route.ts:60",
+          "ClothInventory",
+          "Expense",
+          "Order",
+          "PaymentInstallment"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/reports/financial/page.tsx:56"
+        ],
+        "handler_locations": [
+          "app/api/reports/financial/route.ts:60"
+        ],
+        "stores": [
+          "ClothInventory",
+          "Expense",
+          "Order",
+          "PaymentInstallment"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/reports/customers",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/reports/customers/page.tsx:101",
+          "GET /api/reports/customers",
+          "app/api/reports/customers/route.ts:36",
+          "Customer"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/reports/customers/page.tsx:101"
+        ],
+        "handler_locations": [
+          "app/api/reports/customers/route.ts:36"
+        ],
+        "stores": [
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

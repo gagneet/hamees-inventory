@@ -5,7 +5,7 @@
  * supplier (linked lines, whole-meter quantities) and raises reorder alerts; a second run adds nothing.
  * A run while another session holds the advisory lock is skipped.
  *
- * Runs only when TEST_DATABASE_URL names a disposable database (vitest.config.ts). Test rows use the
+ * Runs only when TEST_DATABASE_URL names a disposable database (vitest.config.mts). Test rows use the
  * prefix "TEST_REORDER_"; anything the runs create for pre-existing rows (POs, alerts, audit logs) and
  * the settings row are restored afterwards.
  *

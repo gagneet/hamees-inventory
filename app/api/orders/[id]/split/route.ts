@@ -1,3 +1,13 @@
+// @featuretrace:orders — API POST /api/orders/{id}/split
+// Layer: router
+// Data flow: components/orders/split-order-dialog.tsx → POST /api/orders/{id}/split → AccessoryStockMovement, BusinessSettings, Order and 3 more.
+// Related: lib/authz.ts
+//   lib/item-status.ts
+//   lib/settings.ts
+//   components/orders/split-order-dialog.tsx
+//   lib/order-finance.ts
+// Table: AccessoryStockMovement, BusinessSettings, Order, OrderHistory, OrderItem, PaymentInstallment
+
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { requireAnyPermission } from '@/lib/api-permissions'
@@ -64,6 +74,7 @@ class SplitRejected extends Error {
   }
 }
 
+// @functionlens:fn-4f4dda9381dfaec3
 /**
  * POST /api/orders/[id]/split
  * Moves some items to a new order.

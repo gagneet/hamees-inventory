@@ -1,8 +1,18 @@
+// @featuretrace:bulk-upload — API POST /api/bulk-upload/preview
+// Layer: router
+// Data flow: page /bulk-upload → POST /api/bulk-upload/preview → BusinessSettings, ClothInventory, Customer and 3 more.
+// Related: lib/excel-upload.ts
+//   lib/phone-lookup.ts
+//   lib/settings.ts
+//   app/(dashboard)/bulk-upload/page.tsx
+// Table: BusinessSettings, ClothInventory, Customer, GarmentPattern, Supplier, User
+
 import { NextRequest, NextResponse } from 'next/server'
 import { requirePermission } from '@/lib/api-permissions'
 import { parseExcelFile, detectDuplicates, validateRelations } from '@/lib/excel-upload'
 import { checkSpreadsheetUpload } from '@/lib/upload-limits'
 
+// @functionlens:fn-18492cb462c68d00
 /**
  * POST /api/bulk-upload/preview
  * Preview upload without actually inserting data

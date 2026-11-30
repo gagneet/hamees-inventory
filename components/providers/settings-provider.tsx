@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:settings — client provider for shop settings (useAppSettings)
+// Layer: frontend
+// Data flow: dashboard layout → SettingsProvider(settings) → useAppSettings() in client components.
+// Related: lib/app-settings.ts
+//   lib/locale.ts
 
 /**
  * @featuretrace Settings Provider

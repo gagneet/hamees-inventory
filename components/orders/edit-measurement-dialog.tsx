@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:measurements — API client for PATCH /api/customers/{id}/measurements/{measurementId}
+// Layer: frontend
+// Data flow: browser → PATCH /api/customers/{id}/measurements/{measurementId} → Customer, Measurement.
+// Related: app/api/customers/[id]/measurements/[measurementId]/route.ts
 
 /**
  * @featuretrace Edit Measurement Dialog
@@ -141,6 +145,7 @@ interface EditMeasurementDialogProps {
 
 // ── Component ─────────────────────────────────────────────────────
 
+// @functionlens:fn-134a78f1cb14c391
 export function EditMeasurementDialog({
   customerId,
   measurement,

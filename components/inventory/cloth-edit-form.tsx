@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:inventory — API client for GET /api/inventory/cloth/{id}, PATCH /api/inventory/cloth/{id}
+// Layer: frontend
+// Data flow: browser → GET /api/inventory/cloth/{id}, PATCH /api/inventory/cloth/{id} → Alert, AuditLog, BusinessSettings and 4 more.
+// Related: app/api/inventory/cloth/[id]/route.ts
 
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
@@ -23,6 +27,7 @@ interface ClothEditFormProps {
   onCancel?: () => void
 }
 
+// @functionlens:fn-d2f3819d33e2ee7a
 export function ClothEditForm({ clothId, onSuccess, onCancel }: ClothEditFormProps) {
   const [loading, setLoading] = useState(false)
   const [fetching, setFetching] = useState(true)

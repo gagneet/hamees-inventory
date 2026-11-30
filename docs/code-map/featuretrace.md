@@ -16,7 +16,7 @@ Before changing code, build a CodeSee-style impact map for the target file/funct
 6. Summarise the impact map before editing.
 7. Make the smallest safe change.
 8. Update tests/docs when behaviour changes.
-9. Add or update nearby `@featuretrace`/`FEATURETRACE` metadata for touched cross-file workflows.
+9. Add or update the `// @featuretrace:<tag>` marker at the top of touched files and run `repolens featuretrace audit --check` (CLAUDE.md, "Repository Lens"; generated maps in `docs/featuretrace/` and `docs/generated/`).
 10. Update this file when the dependency map changes.
 
 Preferred local metadata format for primary files:

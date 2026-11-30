@@ -1,0 +1,401 @@
+{
+  "group": "expenses",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [
+    {
+      "route": "/expenses",
+      "file": "app/(dashboard)/expenses/page.tsx"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "DELETE",
+      "path": "/api/expenses/{id}",
+      "handlers": [
+        {
+          "symbol": "DELETE",
+          "file": "app/api/expenses/[id]/route.ts",
+          "line": 162
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/expenses/page.tsx:311"
+      ],
+      "stores": [
+        "Expense"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/expenses",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/expenses/route.ts",
+          "line": 345
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/expenses/page.tsx:238"
+      ],
+      "stores": [
+        "Expense"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/expenses/{id}",
+      "handlers": [
+        {
+          "symbol": "PATCH",
+          "file": "app/api/expenses/[id]/route.ts",
+          "line": 83
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/expenses/page.tsx:281"
+      ],
+      "stores": [
+        "Expense"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/expenses/{id}",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/expenses/[id]/route.ts",
+          "line": 36
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "Expense"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/expenses",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/expenses/route.ts",
+          "line": 120
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "BusinessSettings",
+        "Expense",
+        "Order",
+        "StockMovement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/(dashboard)/expenses/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/api/expenses/[id]/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/expenses/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "lib/settings.ts",
+      "layer": "service"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260911000000_release_hardening/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000000_money_minor_units/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000100_item_status_po_links_settings/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "Expense",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "StockMovement",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "BusinessSettings",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Order",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [
+    "GET /api/customers",
+    "GET /api/orders"
+  ],
+  "gaps": [
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for GET /api/expenses/{dynamic}.",
+      "evidence": "app/api/expenses/[id]/route.ts"
+    },
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for GET /api/expenses.",
+      "evidence": "app/api/expenses/route.ts"
+    },
+    {
+      "code": "DYNAMIC_HTTP_REQUEST",
+      "severity": "info",
+      "message": "HTTP URL or method requires runtime values.",
+      "evidence": "app/(dashboard)/expenses/page.tsx:211"
+    }
+  ],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query expenses",
+    "traces": [
+      {
+        "request": "DELETE /api/expenses/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/expenses/page.tsx:311",
+          "DELETE /api/expenses/{id}",
+          "app/api/expenses/[id]/route.ts:162",
+          "Expense"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/expenses/page.tsx:311"
+        ],
+        "handler_locations": [
+          "app/api/expenses/[id]/route.ts:162"
+        ],
+        "stores": [
+          "Expense"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/expenses",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/expenses/page.tsx:238",
+          "POST /api/expenses",
+          "app/api/expenses/route.ts:345",
+          "Expense"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/expenses/page.tsx:238"
+        ],
+        "handler_locations": [
+          "app/api/expenses/route.ts:345"
+        ],
+        "stores": [
+          "Expense"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "PATCH /api/expenses/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/expenses/page.tsx:281",
+          "PATCH /api/expenses/{id}",
+          "app/api/expenses/[id]/route.ts:83",
+          "Expense"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/expenses/page.tsx:281"
+        ],
+        "handler_locations": [
+          "app/api/expenses/[id]/route.ts:83"
+        ],
+        "stores": [
+          "Expense"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/expenses/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/expenses/{id}",
+          "app/api/expenses/[id]/route.ts:36",
+          "Expense"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/expenses/[id]/route.ts:36"
+        ],
+        "stores": [
+          "Expense"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/expenses",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/expenses",
+          "app/api/expenses/route.ts:120",
+          "BusinessSettings",
+          "Expense",
+          "Order",
+          "StockMovement"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/expenses/route.ts:120"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Expense",
+          "Order",
+          "StockMovement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/customers",
+          "app/api/customers/route.ts:50",
+          "BusinessSettings",
+          "Customer"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/customers/route.ts:50"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/orders",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/orders",
+          "app/api/orders/route.ts:101",
+          "Order"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/orders/route.ts:101"
+        ],
+        "stores": [
+          "Order"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [
+      "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "DYNAMIC_HTTP_REQUEST"
+    ],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

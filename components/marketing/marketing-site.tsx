@@ -289,8 +289,8 @@ export function MarketingSite() {
                 position: 'relative', aspectRatio: '4 / 5', overflow: 'hidden', background: '#E4D8C4',
                 borderRadius: '46% 46% 4px 4px / 26% 26% 3px 3px',
               }}>
-                <img src="/marketing/cafe.png" alt="Two men in Hamees Attire tailoring, seated in an Amritsar café"
-                  style={{ ...cover, objectPosition: '50% 30%' }} />
+                <img src="/marketing/cafe.webp" alt="Two men in Hamees Attire tailoring, seated in an Amritsar café"
+                  fetchPriority="high" style={{ ...cover, objectPosition: '50% 30%' }} />
               </div>
             </div>
           </section>
@@ -452,7 +452,7 @@ export function MarketingSite() {
             </div>
             <div style={{ padding: 14, border: '1px solid #D3C4AC' }}>
               <div style={{ aspectRatio: '3 / 4', overflow: 'hidden', background: '#E4D8C4' }}>
-                <img src="/marketing/doors.png" alt="The atelier doorway" loading="lazy" style={cover} />
+                <img src="/marketing/doors.webp" alt="The atelier doorway" loading="lazy" style={cover} />
               </div>
             </div>
           </div>

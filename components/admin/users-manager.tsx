@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:users — API client for GET /api/admin/users, PATCH /api/admin/users/{id}, POST /api/admin/users
+// Layer: frontend
+// Data flow: browser → GET /api/admin/users, PATCH /api/admin/users/{id}, POST /api/admin/users → AuditLog, User.
+// Related: app/api/admin/users/[id]/route.ts
+//   app/api/admin/users/route.ts
 
 /**
  * @featuretrace Admin → Users
@@ -70,6 +75,7 @@ function RoleSelect({ id, value, onChange }: { id: string; value: UserRole; onCh
   )
 }
 
+// @functionlens:fn-b7969cbb68c757c1
 export function UsersManager() {
   const { data: session } = useSession()
   const currentUserId = session?.user?.id

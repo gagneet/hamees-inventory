@@ -1,53 +1,38 @@
-import { NextRequest, NextResponse } from 'next/server'
+// @featuretrace:bulk-upload — API GET /api/bulk-upload/download-template
+// Layer: router
+// Data flow: page /bulk-upload → GET /api/bulk-upload/download-template → AccessoryInventory, Alert, ClothInventory and 16 more.
+// Related: lib/excel-export.ts
+//   app/(dashboard)/bulk-upload/page.tsx
+// Table: AccessoryInventory, Alert, ClothInventory, Customer, DesignUpload, Expense, GarmentAccessory, GarmentPattern, Measurement, Order, OrderHistory, OrderItem, POItem, PaymentInstallment, PurchaseOrder, StockMovement, Supplier, SupplierPrice, User
+
+import { NextResponse } from 'next/server'
 import { requirePermission } from '@/lib/api-permissions'
-import { exec } from 'child_process'
-import { promisify } from 'util'
-import * as fs from 'fs/promises'
-import * as path from 'path'
+import { prisma } from '@/lib/db'
+import { buildExportWorkbook } from '@/lib/excel-export'
 
-const execAsync = promisify(exec)
-
+// @functionlens:fn-255bafa2dfcbee9b
 /**
  * GET /api/bulk-upload/download-template
- * Generate and download Excel template with current data
+ * Generate and download Excel template with current data.
+ * Built in memory per request — nothing is written to disk, so no export file with
+ * customer data is left behind and concurrent downloads can't serve each other's file.
  */
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     const { error } = await requirePermission('bulk_upload')
     if (error) return error
 
-    // Run export script
-    console.log('Generating Excel export...')
-    await execAsync('pnpm tsx scripts/export-to-excel.ts', {
-      cwd: process.cwd()
-    })
+    const buffer = await buildExportWorkbook(prisma)
+    const filename = `hamees-inventory-export-${new Date().toISOString().split('T')[0]}.xlsx`
 
-    // Find the generated file
-    const exportsDir = path.join(process.cwd(), 'exports')
-    const files = await fs.readdir(exportsDir)
-    const latestFile = files
-      .filter(f => f.startsWith('hamees-inventory-export-') && f.endsWith('.xlsx'))
-      .sort()
-      .reverse()[0]
-
-    if (!latestFile) {
-      return NextResponse.json({ error: 'Export file not found' }, { status: 404 })
-    }
-
-    const filePath = path.join(exportsDir, latestFile)
-    const fileBuffer = await fs.readFile(filePath)
-
-    return new NextResponse(fileBuffer, {
+    return new NextResponse(new Uint8Array(buffer), {
       headers: {
         'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        'Content-Disposition': `attachment; filename="${latestFile}"`
-      }
+        'Content-Disposition': `attachment; filename="${filename}"`,
+      },
     })
   } catch (error) {
     console.error('Template download error:', error)
-    return NextResponse.json(
-      { error: 'Failed to generate template', details: String(error) },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to generate template' }, { status: 500 })
   }
 }

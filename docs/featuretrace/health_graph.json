@@ -1,0 +1,39 @@
+{
+  "tag": "health",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 1,
+  "nodes": [
+    {
+      "file": "app/api/health/route.ts",
+      "tag": "health",
+      "layer": "router",
+      "description": "API GET /api/health",
+      "data_flow": "no static caller found → GET /api/health → no store found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/api/health/route.ts",
+      "to": "GET /api/health",
+      "type": "data_flow",
+      "label": "no static caller found → GET /api/health"
+    },
+    {
+      "from": "app/api/health/route.ts",
+      "to": "no store found.",
+      "type": "data_flow",
+      "label": "GET /api/health → no store found."
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": []
+  },
+  "feature_toggles": []
+}

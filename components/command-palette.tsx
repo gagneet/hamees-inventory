@@ -1,4 +1,9 @@
 'use client';
+// @featuretrace:customers — API client for GET /api/customers, GET /api/orders
+// Layer: frontend
+// Data flow: browser → GET /api/customers, GET /api/orders → BusinessSettings, Customer, Order.
+// Related: app/api/customers/route.ts
+//   app/api/orders/route.ts
 
 /**
  * @featuretrace Global Cmd+K Command Palette
@@ -67,6 +72,7 @@ interface CommandPaletteProps {
   userRole?: UserRole;
 }
 
+// @functionlens:fn-abd3da615e05c647
 export function CommandPalette({ open, onOpenChange, userRole }: CommandPaletteProps) {
   const router = useRouter();
   const [query, setQuery] = useState('');

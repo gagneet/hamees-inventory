@@ -1,3 +1,11 @@
+// @featuretrace:enquiries — API POST /api/enquiries/{id}/convert
+// Layer: router
+// Data flow: page /enquiries → POST /api/enquiries/{id}/convert → BusinessSettings, Customer, CustomerEnquiry.
+// Related: lib/phone-lookup.ts
+//   lib/settings.ts
+//   app/(dashboard)/enquiries/page.tsx
+// Table: BusinessSettings, Customer, CustomerEnquiry
+
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { requireAllPermissions } from '@/lib/api-permissions'
@@ -5,6 +13,7 @@ import { actorFromSession } from '@/lib/authz'
 import { getAppSettings } from '@/lib/settings'
 import { findCustomersByPhone } from '@/lib/phone-lookup'
 
+// @functionlens:fn-c1ad0ece4d24b6fc
 /**
  * @featuretrace Convert an enquiry into a customer, ready for an order
  * @route POST /api/enquiries/[id]/convert

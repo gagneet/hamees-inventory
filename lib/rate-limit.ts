@@ -1,3 +1,8 @@
+// @featuretrace:auth — in-memory fixed-window rate limiter
+// Layer: service
+// Data flow: failed logins (lib/auth.ts) and public enquiry/track-request routes → rateLimit()/isRateLimited() → per-process memory.
+// Related: lib/auth.ts
+
 /**
  * Minimal in-memory fixed-window rate limiter.
  *

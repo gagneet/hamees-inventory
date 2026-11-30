@@ -1,0 +1,291 @@
+{
+  "group": "whatsapp",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/whatsapp/templates",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/whatsapp/templates/route.ts",
+          "line": 59
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "WhatsAppTemplate"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/whatsapp/history",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/whatsapp/history/route.ts",
+          "line": 25
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "WhatsAppMessage"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/whatsapp/send",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/whatsapp/send/route.ts",
+          "line": 32
+        }
+      ],
+      "callers": [
+        "components/orders/send-whatsapp-button.tsx:50"
+      ],
+      "stores": [
+        "Customer",
+        "Order"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/whatsapp/templates",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/whatsapp/templates/route.ts",
+          "line": 29
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "WhatsAppTemplate"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/api/whatsapp/history/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/whatsapp/send/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/whatsapp/templates/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "components/orders/send-whatsapp-button.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "lib/authz.ts",
+      "layer": "service"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260911000000_release_hardening/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000000_money_minor_units/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "WhatsAppTemplate",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "WhatsAppMessage",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Order",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Customer",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [],
+  "gaps": [
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for GET /api/whatsapp/history.",
+      "evidence": "app/api/whatsapp/history/route.ts"
+    },
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for GET /api/whatsapp/templates.",
+      "evidence": "app/api/whatsapp/templates/route.ts"
+    },
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for POST /api/whatsapp/templates.",
+      "evidence": "app/api/whatsapp/templates/route.ts"
+    }
+  ],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query whatsapp",
+    "traces": [
+      {
+        "request": "POST /api/whatsapp/templates",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "POST /api/whatsapp/templates",
+          "app/api/whatsapp/templates/route.ts:59",
+          "WhatsAppTemplate"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/whatsapp/templates/route.ts:59"
+        ],
+        "stores": [
+          "WhatsAppTemplate"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/whatsapp/history",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/whatsapp/history",
+          "app/api/whatsapp/history/route.ts:25",
+          "WhatsAppMessage"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/whatsapp/history/route.ts:25"
+        ],
+        "stores": [
+          "WhatsAppMessage"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/whatsapp/send",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/orders/send-whatsapp-button.tsx:50",
+          "POST /api/whatsapp/send",
+          "app/api/whatsapp/send/route.ts:32",
+          "Customer",
+          "Order"
+        ],
+        "caller_locations": [
+          "components/orders/send-whatsapp-button.tsx:50"
+        ],
+        "handler_locations": [
+          "app/api/whatsapp/send/route.ts:32"
+        ],
+        "stores": [
+          "Customer",
+          "Order"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/whatsapp/templates",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/whatsapp/templates",
+          "app/api/whatsapp/templates/route.ts:29",
+          "WhatsAppTemplate"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/whatsapp/templates/route.ts:29"
+        ],
+        "stores": [
+          "WhatsAppTemplate"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [
+      "API_HANDLER_WITHOUT_STATIC_CALLER"
+    ],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

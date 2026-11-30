@@ -1,6 +1,6 @@
 'use client'
 
-import { formatDate, shopStartOfDay } from '@/lib/locale'
+import { formatDate, shopDaysUntil } from '@/lib/locale'
 import { Calendar, AlertCircle, Clock } from 'lucide-react'
 import Link from 'next/link'
 
@@ -55,9 +55,7 @@ export function DeadlineList({ orders }: DeadlineListProps) {
       ) : (
         orders.map((order) => {
           // Shop-local calendar days (not 24h periods), so "Due today" matches the shop's date
-          const daysRemaining = Math.round(
-            (shopStartOfDay(order.deliveryDate).getTime() - shopStartOfDay(new Date()).getTime()) / 86_400_000
-          )
+          const daysRemaining = shopDaysUntil(order.deliveryDate)
           const garments = order.items?.map((item) => item.garmentPattern.name).join(', ') || 'N/A'
 
           return (

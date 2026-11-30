@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:enquiries — API client for POST /api/public/enquiries
+// Layer: frontend
+// Data flow: browser → POST /api/public/enquiries → BusinessSettings, CustomerEnquiry.
+// Related: app/api/public/enquiries/route.ts
 
 /**
  * @featuretrace Public order enquiry form
@@ -38,6 +42,7 @@ const EMPTY = {
   company: '', // honeypot
 }
 
+// @functionlens:fn-07fbe706da06ada5
 export function EnquiryForm({ garmentTypes, phoneRegion }: EnquiryFormProps) {
   const [form, setForm] = useState(EMPTY)
   const [sending, setSending] = useState(false)

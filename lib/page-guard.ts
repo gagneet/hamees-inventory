@@ -1,3 +1,8 @@
+// @featuretrace:auth — server-side page permission guards for app/(dashboard) sections
+// Layer: service
+// Data flow: section layout.tsx → requirePagePermission() → auth() session role → redirect or render.
+// Related: lib/auth.ts
+
 /**
  * Server-side page guards for app/(dashboard) route segments.
  *

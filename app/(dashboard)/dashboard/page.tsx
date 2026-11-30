@@ -1,3 +1,8 @@
+// @featuretrace:dashboard — page /dashboard
+// Layer: frontend
+// Data flow: page /dashboard → no served API call or server function found.
+// Related: none found
+
 import {
   Home,
 } from "lucide-react"
@@ -16,6 +21,7 @@ import { DashboardClient } from "@/components/dashboard/dashboard-client"
 // Data fetching and session
 import { auth } from "@/lib/auth"
 
+// @functionlens:fn-ab7bc3f7b8fd9454
 export default async function Dashboard() {
   const session = await auth()
   if (!session?.user) {

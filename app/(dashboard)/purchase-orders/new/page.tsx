@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:purchase-orders — page /purchase-orders/new
+// Layer: frontend
+// Data flow: page /purchase-orders/new → GET /api/suppliers, POST /api/purchase-orders → AccessoryInventory, Alert, AuditLog and 5 more.
+// Related: app/api/purchase-orders/route.ts
+//   app/api/suppliers/route.ts
 
 /**
  * @featuretrace Purchase Orders → New
@@ -302,6 +307,7 @@ function NewPurchaseOrderContent() {
   )
 }
 
+// @functionlens:fn-bc0608ff1c33b02f
 export default function NewPurchaseOrderPage() {
   return (
     <Suspense

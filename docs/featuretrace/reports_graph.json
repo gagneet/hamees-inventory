@@ -1,0 +1,431 @@
+{
+  "tag": "reports",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 12,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/reports/customers/page.tsx",
+      "tag": "reports",
+      "layer": "frontend",
+      "description": "page /reports/customers",
+      "data_flow": "page /reports/customers → GET /api/reports/customers → Customer.",
+      "related": [
+        "app/api/reports/customers/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/reports/expenses/page.tsx",
+      "tag": "reports",
+      "layer": "frontend",
+      "description": "page /reports/expenses",
+      "data_flow": "page /reports/expenses → GET /api/reports/expenses → Expense.",
+      "related": [
+        "app/api/reports/expenses/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/reports/financial/page.tsx",
+      "tag": "reports",
+      "layer": "frontend",
+      "description": "page /reports/financial",
+      "data_flow": "page /reports/financial → GET /api/reports/financial → ClothInventory, Expense, Order and 1 more.",
+      "related": [
+        "app/api/reports/financial/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/reports/layout.tsx",
+      "tag": "reports",
+      "layer": "frontend",
+      "description": "reports section layout and page guard",
+      "data_flow": "/reports/* → requirePagePermission() → DashboardLayout.",
+      "related": [
+        "lib/page-guard.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/(dashboard)/reports/page.tsx",
+      "tag": "reports",
+      "layer": "frontend",
+      "description": "page /reports",
+      "data_flow": "page /reports → server getAppSettings → BusinessSettings.",
+      "related": [
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/(dashboard)/reports/production/page.tsx",
+      "tag": "reports",
+      "layer": "frontend",
+      "description": "page /reports/production",
+      "data_flow": "page /reports/production → no served API call or server function found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/reports/customers/route.ts",
+      "tag": "reports",
+      "layer": "router",
+      "description": "API GET /api/reports/customers",
+      "data_flow": "page /reports/customers → GET /api/reports/customers → Customer.",
+      "related": [
+        "app/(dashboard)/reports/customers/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Customer"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/reports/expenses/route.ts",
+      "tag": "reports",
+      "layer": "router",
+      "description": "API GET /api/reports/expenses",
+      "data_flow": "page /reports/expenses → GET /api/reports/expenses → Expense.",
+      "related": [
+        "app/(dashboard)/reports/expenses/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Expense"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/reports/financial/route.ts",
+      "tag": "reports",
+      "layer": "router",
+      "description": "API GET /api/reports/financial",
+      "data_flow": "page /reports/financial → GET /api/reports/financial → ClothInventory, Expense, Order and 1 more.",
+      "related": [
+        "app/(dashboard)/reports/financial/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "ClothInventory",
+        "Expense",
+        "Order",
+        "PaymentInstallment"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/reports/production/_lib/report.ts",
+      "tag": "reports",
+      "layer": "service",
+      "description": "data access for Order, OrderHistory, OrderItem and 1 more",
+      "data_flow": "API GET /api/reports/production → loadProductionReport → Order (reads), OrderHistory (reads), OrderItem (reads) and 1 more.",
+      "related": [
+        "app/api/reports/production/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Order",
+        "OrderHistory",
+        "OrderItem",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/reports/production/route.ts",
+      "tag": "reports",
+      "layer": "router",
+      "description": "API GET /api/reports/production",
+      "data_flow": "components/production/production-report.tsx → GET /api/reports/production → Order, OrderHistory, OrderItem and 1 more.",
+      "related": [
+        "app/api/reports/production/_lib/report.ts",
+        "components/production/production-report.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Order",
+        "OrderHistory",
+        "OrderItem",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/production/production-report.tsx",
+      "tag": "reports",
+      "layer": "frontend",
+      "description": "API client for GET /api/reports/production",
+      "data_flow": "browser → GET /api/reports/production → Order, OrderHistory, OrderItem and 1 more.",
+      "related": [
+        "app/api/reports/production/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/reports/customers/page.tsx",
+      "to": "GET /api/reports/customers",
+      "type": "data_flow",
+      "label": "page /reports/customers → GET /api/reports/customers"
+    },
+    {
+      "from": "app/(dashboard)/reports/customers/page.tsx",
+      "to": "Customer.",
+      "type": "data_flow",
+      "label": "GET /api/reports/customers → Customer."
+    },
+    {
+      "from": "app/(dashboard)/reports/customers/page.tsx",
+      "to": "app/api/reports/customers/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/reports/expenses/page.tsx",
+      "to": "GET /api/reports/expenses",
+      "type": "data_flow",
+      "label": "page /reports/expenses → GET /api/reports/expenses"
+    },
+    {
+      "from": "app/(dashboard)/reports/expenses/page.tsx",
+      "to": "Expense.",
+      "type": "data_flow",
+      "label": "GET /api/reports/expenses → Expense."
+    },
+    {
+      "from": "app/(dashboard)/reports/expenses/page.tsx",
+      "to": "app/api/reports/expenses/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/reports/financial/page.tsx",
+      "to": "GET /api/reports/financial",
+      "type": "data_flow",
+      "label": "page /reports/financial → GET /api/reports/financial"
+    },
+    {
+      "from": "app/(dashboard)/reports/financial/page.tsx",
+      "to": "ClothInventory, Expense, Order and 1 more.",
+      "type": "data_flow",
+      "label": "GET /api/reports/financial → ClothInventory, Expense, Order and 1 more."
+    },
+    {
+      "from": "app/(dashboard)/reports/financial/page.tsx",
+      "to": "app/api/reports/financial/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/reports/layout.tsx",
+      "to": "requirePagePermission()",
+      "type": "data_flow",
+      "label": "/reports/* → requirePagePermission()"
+    },
+    {
+      "from": "app/(dashboard)/reports/layout.tsx",
+      "to": "DashboardLayout.",
+      "type": "data_flow",
+      "label": "requirePagePermission() → DashboardLayout."
+    },
+    {
+      "from": "app/(dashboard)/reports/layout.tsx",
+      "to": "lib/page-guard.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/reports/page.tsx",
+      "to": "server getAppSettings",
+      "type": "data_flow",
+      "label": "page /reports → server getAppSettings"
+    },
+    {
+      "from": "app/(dashboard)/reports/page.tsx",
+      "to": "BusinessSettings.",
+      "type": "data_flow",
+      "label": "server getAppSettings → BusinessSettings."
+    },
+    {
+      "from": "app/(dashboard)/reports/page.tsx",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/reports/production/page.tsx",
+      "to": "no served API call or server function found.",
+      "type": "data_flow",
+      "label": "page /reports/production → no served API call or server function found."
+    },
+    {
+      "from": "app/api/reports/customers/route.ts",
+      "to": "GET /api/reports/customers",
+      "type": "data_flow",
+      "label": "page /reports/customers → GET /api/reports/customers"
+    },
+    {
+      "from": "app/api/reports/customers/route.ts",
+      "to": "Customer.",
+      "type": "data_flow",
+      "label": "GET /api/reports/customers → Customer."
+    },
+    {
+      "from": "app/api/reports/customers/route.ts",
+      "to": "app/(dashboard)/reports/customers/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/reports/expenses/route.ts",
+      "to": "GET /api/reports/expenses",
+      "type": "data_flow",
+      "label": "page /reports/expenses → GET /api/reports/expenses"
+    },
+    {
+      "from": "app/api/reports/expenses/route.ts",
+      "to": "Expense.",
+      "type": "data_flow",
+      "label": "GET /api/reports/expenses → Expense."
+    },
+    {
+      "from": "app/api/reports/expenses/route.ts",
+      "to": "app/(dashboard)/reports/expenses/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/reports/financial/route.ts",
+      "to": "GET /api/reports/financial",
+      "type": "data_flow",
+      "label": "page /reports/financial → GET /api/reports/financial"
+    },
+    {
+      "from": "app/api/reports/financial/route.ts",
+      "to": "ClothInventory, Expense, Order and 1 more.",
+      "type": "data_flow",
+      "label": "GET /api/reports/financial → ClothInventory, Expense, Order and 1 more."
+    },
+    {
+      "from": "app/api/reports/financial/route.ts",
+      "to": "app/(dashboard)/reports/financial/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/reports/production/_lib/report.ts",
+      "to": "loadProductionReport",
+      "type": "data_flow",
+      "label": "API GET /api/reports/production → loadProductionReport"
+    },
+    {
+      "from": "app/api/reports/production/_lib/report.ts",
+      "to": "Order (reads), OrderHistory (reads), OrderItem (reads) and 1 more.",
+      "type": "data_flow",
+      "label": "loadProductionReport → Order (reads), OrderHistory (reads), OrderItem (reads) and 1 more."
+    },
+    {
+      "from": "app/api/reports/production/_lib/report.ts",
+      "to": "app/api/reports/production/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/reports/production/route.ts",
+      "to": "GET /api/reports/production",
+      "type": "data_flow",
+      "label": "components/production/production-report.tsx → GET /api/reports/production"
+    },
+    {
+      "from": "app/api/reports/production/route.ts",
+      "to": "Order, OrderHistory, OrderItem and 1 more.",
+      "type": "data_flow",
+      "label": "GET /api/reports/production → Order, OrderHistory, OrderItem and 1 more."
+    },
+    {
+      "from": "app/api/reports/production/route.ts",
+      "to": "app/api/reports/production/_lib/report.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/reports/production/route.ts",
+      "to": "components/production/production-report.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/production/production-report.tsx",
+      "to": "GET /api/reports/production",
+      "type": "data_flow",
+      "label": "browser → GET /api/reports/production"
+    },
+    {
+      "from": "components/production/production-report.tsx",
+      "to": "Order, OrderHistory, OrderItem and 1 more.",
+      "type": "data_flow",
+      "label": "GET /api/reports/production → Order, OrderHistory, OrderItem and 1 more."
+    },
+    {
+      "from": "components/production/production-report.tsx",
+      "to": "app/api/reports/production/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "ClothInventory",
+      "Customer",
+      "Expense",
+      "Order",
+      "OrderHistory",
+      "OrderItem",
+      "PaymentInstallment",
+      "User"
+    ]
+  },
+  "feature_toggles": []
+}

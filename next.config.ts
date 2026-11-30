@@ -45,8 +45,9 @@ const nextConfig: NextConfig = {
         source: '/:path((?!api/design-uploads/).*)',
         headers: [{ key: 'Content-Security-Policy', value: contentSecurityPolicy }],
       },
-      // Authenticated API responses must never be cached by browsers or the CDN
-      { source: '/api/:path*', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
+      // Authenticated API responses must never be cached by browsers or the CDN. Stored design files
+      // (/api/design-uploads/<id>) set their own private, immutable caching in the route handler.
+      { source: '/api/:path((?!design-uploads/).*)', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
     ];
   },
 };

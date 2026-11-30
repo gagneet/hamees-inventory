@@ -1,3 +1,10 @@
+// @featuretrace:auth — staff area layout: session gate and shop settings provider
+// Layer: frontend
+// Data flow: every app/(dashboard) page → auth() (redirect to /login) → getAppSettings → SettingsProvider.
+// Related: lib/auth.ts
+//   lib/settings.ts
+//   components/providers/settings-provider.tsx
+
 /**
  * @featuretrace Dashboard route-group layout
  * @description Server gate for every page under app/(dashboard): requires a session, loads the

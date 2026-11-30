@@ -1,0 +1,454 @@
+{
+  "tag": "alerts",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 11,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/alerts/[id]/page.tsx",
+      "tag": "alerts",
+      "layer": "frontend",
+      "description": "page /alerts/{id}",
+      "data_flow": "page /alerts/{id} → GET /api/alerts/{id}, POST /api/alerts/{id}/dismiss → AccessoryInventory, Alert, ClothInventory.",
+      "related": [
+        "app/api/alerts/[id]/dismiss/route.ts",
+        "app/api/alerts/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/alerts/page.tsx",
+      "tag": "alerts",
+      "layer": "frontend",
+      "description": "page /alerts",
+      "data_flow": "page /alerts → queries in this file → Alert.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/alerts/[id]/dismiss/route.ts",
+      "tag": "alerts",
+      "layer": "router",
+      "description": "API POST /api/alerts/{id}/dismiss",
+      "data_flow": "page /alerts/{id}, components/alerts/alert-card.tsx → POST /api/alerts/{id}/dismiss → Alert.",
+      "related": [
+        "app/(dashboard)/alerts/[id]/page.tsx",
+        "components/alerts/alert-card.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Alert"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/alerts/[id]/read/route.ts",
+      "tag": "alerts",
+      "layer": "router",
+      "description": "API PATCH /api/alerts/{id}/read",
+      "data_flow": "components/alerts/alert-card.tsx → PATCH /api/alerts/{id}/read → Alert.",
+      "related": [
+        "components/alerts/alert-card.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Alert"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/alerts/[id]/route.ts",
+      "tag": "alerts",
+      "layer": "router",
+      "description": "API GET /api/alerts/{id}",
+      "data_flow": "page /alerts/{id} → GET /api/alerts/{id} → AccessoryInventory, Alert, ClothInventory.",
+      "related": [
+        "app/(dashboard)/alerts/[id]/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "ClothInventory"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/alerts/generate/route.ts",
+      "tag": "alerts",
+      "layer": "router",
+      "description": "API POST /api/alerts/generate",
+      "data_flow": "no static caller found → POST /api/alerts/generate → AccessoryInventory, Alert, AuditLog and 6 more.",
+      "related": [
+        "lib/reorder.ts",
+        "lib/generate-alerts.ts",
+        "lib/settings.ts",
+        "lib/audit.ts",
+        "lib/purchase-order-items.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "Order",
+        "POItem",
+        "PurchaseOrder",
+        "SupplierPrice"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/alerts/mark-all-read/route.ts",
+      "tag": "alerts",
+      "layer": "router",
+      "description": "API POST /api/alerts/mark-all-read",
+      "data_flow": "components/alerts/mark-all-read-button.tsx → POST /api/alerts/mark-all-read → Alert.",
+      "related": [
+        "components/alerts/mark-all-read-button.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Alert"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/alerts/route.ts",
+      "tag": "alerts",
+      "layer": "router",
+      "description": "API GET, PATCH /api/alerts",
+      "data_flow": "no static caller found → GET, PATCH /api/alerts → Alert.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Alert"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/alerts/alert-card.tsx",
+      "tag": "alerts",
+      "layer": "frontend",
+      "description": "API client for PATCH /api/alerts/{id}/read, POST /api/alerts/{id}/dismiss",
+      "data_flow": "browser → PATCH /api/alerts/{id}/read, POST /api/alerts/{id}/dismiss → Alert.",
+      "related": [
+        "app/api/alerts/[id]/read/route.ts",
+        "app/api/alerts/[id]/dismiss/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/alerts/mark-all-read-button.tsx",
+      "tag": "alerts",
+      "layer": "frontend",
+      "description": "API client for POST /api/alerts/mark-all-read",
+      "data_flow": "browser → POST /api/alerts/mark-all-read → Alert.",
+      "related": [
+        "app/api/alerts/mark-all-read/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "lib/generate-alerts.ts",
+      "tag": "alerts",
+      "layer": "service",
+      "description": "data access for AccessoryInventory, Alert, ClothInventory and 1 more",
+      "data_flow": "API GET /api/dashboard/enhanced-stats, POST /api/alerts/generate → cleanupOldAlerts, generateStockAlerts → AccessoryInventory (reads), Alert (reads, writes), ClothInventory (reads) and 1 more.",
+      "related": [
+        "app/api/alerts/generate/route.ts",
+        "app/api/dashboard/enhanced-stats/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "ClothInventory",
+        "Order"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/alerts/[id]/page.tsx",
+      "to": "GET /api/alerts/{id}, POST /api/alerts/{id}/dismiss",
+      "type": "data_flow",
+      "label": "page /alerts/{id} → GET /api/alerts/{id}, POST /api/alerts/{id}/dismiss"
+    },
+    {
+      "from": "app/(dashboard)/alerts/[id]/page.tsx",
+      "to": "AccessoryInventory, Alert, ClothInventory.",
+      "type": "data_flow",
+      "label": "GET /api/alerts/{id}, POST /api/alerts/{id}/dismiss → AccessoryInventory, Alert, ClothInventory."
+    },
+    {
+      "from": "app/(dashboard)/alerts/[id]/page.tsx",
+      "to": "app/api/alerts/[id]/dismiss/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/alerts/[id]/page.tsx",
+      "to": "app/api/alerts/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/alerts/page.tsx",
+      "to": "queries in this file",
+      "type": "data_flow",
+      "label": "page /alerts → queries in this file"
+    },
+    {
+      "from": "app/(dashboard)/alerts/page.tsx",
+      "to": "Alert.",
+      "type": "data_flow",
+      "label": "queries in this file → Alert."
+    },
+    {
+      "from": "app/api/alerts/[id]/dismiss/route.ts",
+      "to": "POST /api/alerts/{id}/dismiss",
+      "type": "data_flow",
+      "label": "page /alerts/{id}, components/alerts/alert-card.tsx → POST /api/alerts/{id}/dismiss"
+    },
+    {
+      "from": "app/api/alerts/[id]/dismiss/route.ts",
+      "to": "Alert.",
+      "type": "data_flow",
+      "label": "POST /api/alerts/{id}/dismiss → Alert."
+    },
+    {
+      "from": "app/api/alerts/[id]/dismiss/route.ts",
+      "to": "app/(dashboard)/alerts/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/[id]/dismiss/route.ts",
+      "to": "components/alerts/alert-card.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/[id]/read/route.ts",
+      "to": "PATCH /api/alerts/{id}/read",
+      "type": "data_flow",
+      "label": "components/alerts/alert-card.tsx → PATCH /api/alerts/{id}/read"
+    },
+    {
+      "from": "app/api/alerts/[id]/read/route.ts",
+      "to": "Alert.",
+      "type": "data_flow",
+      "label": "PATCH /api/alerts/{id}/read → Alert."
+    },
+    {
+      "from": "app/api/alerts/[id]/read/route.ts",
+      "to": "components/alerts/alert-card.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/[id]/route.ts",
+      "to": "GET /api/alerts/{id}",
+      "type": "data_flow",
+      "label": "page /alerts/{id} → GET /api/alerts/{id}"
+    },
+    {
+      "from": "app/api/alerts/[id]/route.ts",
+      "to": "AccessoryInventory, Alert, ClothInventory.",
+      "type": "data_flow",
+      "label": "GET /api/alerts/{id} → AccessoryInventory, Alert, ClothInventory."
+    },
+    {
+      "from": "app/api/alerts/[id]/route.ts",
+      "to": "app/(dashboard)/alerts/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/generate/route.ts",
+      "to": "POST /api/alerts/generate",
+      "type": "data_flow",
+      "label": "no static caller found → POST /api/alerts/generate"
+    },
+    {
+      "from": "app/api/alerts/generate/route.ts",
+      "to": "AccessoryInventory, Alert, AuditLog and 6 more.",
+      "type": "data_flow",
+      "label": "POST /api/alerts/generate → AccessoryInventory, Alert, AuditLog and 6 more."
+    },
+    {
+      "from": "app/api/alerts/generate/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/generate/route.ts",
+      "to": "lib/generate-alerts.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/generate/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/generate/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/generate/route.ts",
+      "to": "lib/purchase-order-items.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/mark-all-read/route.ts",
+      "to": "POST /api/alerts/mark-all-read",
+      "type": "data_flow",
+      "label": "components/alerts/mark-all-read-button.tsx → POST /api/alerts/mark-all-read"
+    },
+    {
+      "from": "app/api/alerts/mark-all-read/route.ts",
+      "to": "Alert.",
+      "type": "data_flow",
+      "label": "POST /api/alerts/mark-all-read → Alert."
+    },
+    {
+      "from": "app/api/alerts/mark-all-read/route.ts",
+      "to": "components/alerts/mark-all-read-button.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/alerts/route.ts",
+      "to": "GET, PATCH /api/alerts",
+      "type": "data_flow",
+      "label": "no static caller found → GET, PATCH /api/alerts"
+    },
+    {
+      "from": "app/api/alerts/route.ts",
+      "to": "Alert.",
+      "type": "data_flow",
+      "label": "GET, PATCH /api/alerts → Alert."
+    },
+    {
+      "from": "components/alerts/alert-card.tsx",
+      "to": "PATCH /api/alerts/{id}/read, POST /api/alerts/{id}/dismiss",
+      "type": "data_flow",
+      "label": "browser → PATCH /api/alerts/{id}/read, POST /api/alerts/{id}/dismiss"
+    },
+    {
+      "from": "components/alerts/alert-card.tsx",
+      "to": "Alert.",
+      "type": "data_flow",
+      "label": "PATCH /api/alerts/{id}/read, POST /api/alerts/{id}/dismiss → Alert."
+    },
+    {
+      "from": "components/alerts/alert-card.tsx",
+      "to": "app/api/alerts/[id]/read/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/alerts/alert-card.tsx",
+      "to": "app/api/alerts/[id]/dismiss/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/alerts/mark-all-read-button.tsx",
+      "to": "POST /api/alerts/mark-all-read",
+      "type": "data_flow",
+      "label": "browser → POST /api/alerts/mark-all-read"
+    },
+    {
+      "from": "components/alerts/mark-all-read-button.tsx",
+      "to": "Alert.",
+      "type": "data_flow",
+      "label": "POST /api/alerts/mark-all-read → Alert."
+    },
+    {
+      "from": "components/alerts/mark-all-read-button.tsx",
+      "to": "app/api/alerts/mark-all-read/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/generate-alerts.ts",
+      "to": "cleanupOldAlerts, generateStockAlerts",
+      "type": "data_flow",
+      "label": "API GET /api/dashboard/enhanced-stats, POST /api/alerts/generate → cleanupOldAlerts, generateStockAlerts"
+    },
+    {
+      "from": "lib/generate-alerts.ts",
+      "to": "AccessoryInventory (reads), Alert (reads, writes), ClothInventory (reads) and 1 more.",
+      "type": "data_flow",
+      "label": "cleanupOldAlerts, generateStockAlerts → AccessoryInventory (reads), Alert (reads, writes), ClothInventory (reads) and 1 more."
+    },
+    {
+      "from": "lib/generate-alerts.ts",
+      "to": "app/api/alerts/generate/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/generate-alerts.ts",
+      "to": "app/api/dashboard/enhanced-stats/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AccessoryInventory",
+      "Alert",
+      "AuditLog",
+      "BusinessSettings",
+      "ClothInventory",
+      "Order",
+      "POItem",
+      "PurchaseOrder",
+      "SupplierPrice"
+    ]
+  },
+  "feature_toggles": []
+}

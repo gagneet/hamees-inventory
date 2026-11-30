@@ -1,3 +1,9 @@
+// @featuretrace:settings — configurable sales tax (SPLIT / SINGLE / NONE)
+// Layer: service
+// Data flow: BusinessSettings tax config → computeTax/recomputeOrderTax → order create and re-price routes.
+// Related: lib/settings.ts
+//   app/api/orders/route.ts
+
 /**
  * FEATURETRACE: Configurable sales tax
  *

@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:orders — page /orders
+// Layer: frontend
+// Data flow: page /orders → GET /api/inventory/cloth, GET /api/orders → ClothInventory, Order.
+// Related: app/api/orders/route.ts
+//   app/api/inventory/cloth/route.ts
 
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
@@ -676,6 +681,7 @@ function OrdersContent() {
   )
 }
 
+// @functionlens:fn-d166b245889109d0
 export default function OrdersPage() {
   return (
     <Suspense fallback={

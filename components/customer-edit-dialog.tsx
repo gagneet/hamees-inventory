@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:customers — API client for PATCH /api/customers/{id}
+// Layer: frontend
+// Data flow: browser → PATCH /api/customers/{id} → BusinessSettings, Customer.
+// Related: app/api/customers/[id]/route.ts
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -36,6 +40,7 @@ interface CustomerEditDialogProps {
   customer: CustomerData
 }
 
+// @functionlens:fn-dff05f590338eded
 export function CustomerEditDialog({
   open,
   onOpenChange,

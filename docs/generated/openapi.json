@@ -1,0 +1,5732 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "hamees-inventory",
+    "version": "1.0.1",
+    "description": "Drafted by repolens from static evidence in the source. Gaps are listed per operation in x-repolens-gaps; nothing that the source does not declare is filled in."
+  },
+  "paths": {
+    "/api/admin/users": {
+      "get": {
+        "operationId": "get_api_admin_users",
+        "summary": "Handled by GET (app/api/admin/users/route.ts)",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/admin/users/route.ts",
+          "line": 33
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/admin/users-manager.tsx:92"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "admin",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_admin_users",
+        "summary": "Handled by POST (app/api/admin/users/route.ts)",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/admin/users/route.ts",
+          "line": 61
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/admin/users-manager.tsx:117"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "admin",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/admin/users/{id}": {
+      "get": {
+        "operationId": "get_api_admin_users_id",
+        "summary": "Handled by GET (app/api/admin/users/[id]/route.ts)",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/admin/users/[id]/route.ts",
+          "line": 38
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "admin",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_admin_users_id",
+        "summary": "Handled by PATCH (app/api/admin/users/[id]/route.ts)",
+        "tags": [
+          "admin"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/admin/users/[id]/route.ts",
+          "line": 73
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/admin/users-manager.tsx:145",
+          "components/admin/users-manager.tsx:172"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "admin",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/alerts": {
+      "get": {
+        "operationId": "get_api_alerts",
+        "summary": "Handled by GET (app/api/alerts/route.ts)",
+        "tags": [
+          "alerts"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/alerts/route.ts",
+          "line": 21
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "alerts",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_alerts",
+        "summary": "Handled by PATCH (app/api/alerts/route.ts)",
+        "tags": [
+          "alerts"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/alerts/route.ts",
+          "line": 63
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "alerts",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/alerts/generate": {
+      "post": {
+        "operationId": "post_api_alerts_generate",
+        "summary": "Handled by POST (app/api/alerts/generate/route.ts)",
+        "tags": [
+          "alerts"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/alerts/generate/route.ts",
+          "line": 21
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "SupplierPrice",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "alerts",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/alerts/mark-all-read": {
+      "post": {
+        "operationId": "post_api_alerts_mark_all_read",
+        "summary": "Handled by POST (app/api/alerts/mark-all-read/route.ts)",
+        "tags": [
+          "alerts"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/alerts/mark-all-read/route.ts",
+          "line": 21
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/alerts/mark-all-read-button.tsx:27"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "alerts",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/alerts/{id}": {
+      "get": {
+        "operationId": "get_api_alerts_id",
+        "summary": "Handled by GET (app/api/alerts/[id]/route.ts)",
+        "tags": [
+          "alerts"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/alerts/[id]/route.ts",
+          "line": 26
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/alerts/[id]/page.tsx:103"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "alerts",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      }
+    },
+    "/api/alerts/{id}/dismiss": {
+      "post": {
+        "operationId": "post_api_alerts_id_dismiss",
+        "summary": "Handled by POST (app/api/alerts/[id]/dismiss/route.ts)",
+        "tags": [
+          "alerts"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/alerts/[id]/dismiss/route.ts",
+          "line": 24
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/alerts/[id]/page.tsx:130",
+          "components/alerts/alert-card.tsx:100"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "alerts",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/alerts/{id}/read": {
+      "patch": {
+        "operationId": "patch_api_alerts_id_read",
+        "summary": "Handled by PATCH (app/api/alerts/[id]/read/route.ts)",
+        "tags": [
+          "alerts"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/alerts/[id]/read/route.ts",
+          "line": 22
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/alerts/alert-card.tsx:114",
+          "components/alerts/alert-card.tsx:80"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "alerts",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/auth/{nextauth}": {
+      "get": {
+        "operationId": "get_api_auth_nextauth",
+        "summary": "Handled by app/api/auth/[...nextauth]/route.ts (app/api/auth/[...nextauth]/route.ts)",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [
+          {
+            "name": "nextauth",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "app/api/auth/[...nextauth]/route.ts",
+          "file": "app/api/auth/[...nextauth]/route.ts",
+          "line": null
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [],
+        "x-repolens-feature": "auth",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema",
+          "catch-all route: the last parameter spans several segments"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_auth_nextauth",
+        "summary": "Handled by app/api/auth/[...nextauth]/route.ts (app/api/auth/[...nextauth]/route.ts)",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [
+          {
+            "name": "nextauth",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "app/api/auth/[...nextauth]/route.ts",
+          "file": "app/api/auth/[...nextauth]/route.ts",
+          "line": null
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "lib/whatsapp/whatsapp-service.ts:115"
+        ],
+        "x-repolens-stores": [],
+        "x-repolens-feature": "auth",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema",
+          "catch-all route: the last parameter spans several segments"
+        ]
+      }
+    },
+    "/api/barcode/generate": {
+      "get": {
+        "operationId": "get_api_barcode_generate",
+        "summary": "Handled by GET (app/api/barcode/generate/route.ts)",
+        "tags": [
+          "barcode"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/barcode/generate/route.ts",
+          "line": 74
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [],
+        "x-repolens-feature": "barcode",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_barcode_generate",
+        "summary": "Handled by POST (app/api/barcode/generate/route.ts)",
+        "tags": [
+          "barcode"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/barcode/generate/route.ts",
+          "line": 25
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [],
+        "x-repolens-feature": "barcode",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/barcode/label": {
+      "post": {
+        "operationId": "post_api_barcode_label",
+        "summary": "Handled by POST (app/api/barcode/label/route.ts)",
+        "tags": [
+          "barcode"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/barcode/label/route.ts",
+          "line": 30
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "barcode",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/bulk-upload/download-template": {
+      "get": {
+        "operationId": "get_api_bulk_upload_download_template",
+        "summary": "Handled by GET (app/api/bulk-upload/download-template/route.ts)",
+        "tags": [
+          "bulk-upload"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/bulk-upload/download-template/route.ts",
+          "line": 20
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/bulk-upload/page.tsx:132"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "DesignUpload",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentAccessory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Supplier",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "SupplierPrice",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "bulk-upload",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/bulk-upload/history": {
+      "get": {
+        "operationId": "get_api_bulk_upload_history",
+        "summary": "Handled by GET (app/api/bulk-upload/history/route.ts)",
+        "tags": [
+          "bulk-upload"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/bulk-upload/history/route.ts",
+          "line": 16
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "UploadHistory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "bulk-upload",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/bulk-upload/preview": {
+      "post": {
+        "operationId": "post_api_bulk_upload_preview",
+        "summary": "Handled by POST (app/api/bulk-upload/preview/route.ts)",
+        "tags": [
+          "bulk-upload"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/bulk-upload/preview/route.ts",
+          "line": 21
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/bulk-upload/page.tsx:72"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Supplier",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "bulk-upload",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/bulk-upload/process": {
+      "post": {
+        "operationId": "post_api_bulk_upload_process",
+        "summary": "Handled by POST (app/api/bulk-upload/process/route.ts)",
+        "tags": [
+          "bulk-upload"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/bulk-upload/process/route.ts",
+          "line": 22
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/bulk-upload/page.tsx:110"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Supplier",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "UploadHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "bulk-upload",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/customers": {
+      "get": {
+        "operationId": "get_api_customers",
+        "summary": "Handled by GET (app/api/customers/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/customers/route.ts",
+          "line": 50
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/customers/page.tsx:106",
+          "app/(dashboard)/orders/new/page.tsx:207",
+          "components/command-palette.tsx:116"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_customers",
+        "summary": "Handled by POST (app/api/customers/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/customers/route.ts",
+          "line": 151
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/customers/new/page.tsx:62",
+          "components/orders/customer-selector.tsx:110"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/customers/returning": {
+      "get": {
+        "operationId": "get_api_customers_returning",
+        "summary": "Handled by GET (app/api/customers/returning/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/customers/returning/route.ts",
+          "line": 23
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/dashboard/customer-retention-chart.tsx:61"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/customers/{id}": {
+      "delete": {
+        "operationId": "delete_api_customers_id",
+        "summary": "Handled by DELETE (app/api/customers/[id]/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/customers/[id]/route.ts",
+          "line": 171
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_customers_id",
+        "summary": "Handled by GET (app/api/customers/[id]/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/customers/[id]/route.ts",
+          "line": 44
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/customer-selector.tsx:335"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_customers_id",
+        "summary": "Handled by PATCH (app/api/customers/[id]/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/customers/[id]/route.ts",
+          "line": 105
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/customer-edit-dialog.tsx:73"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/customers/{id}/measurements": {
+      "get": {
+        "operationId": "get_api_customers_id_measurements",
+        "summary": "Handled by GET (app/api/customers/[id]/measurements/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/customers/[id]/measurements/route.ts",
+          "line": 56
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/measurements/visual-measurement-tool.tsx:167",
+          "components/orders/add-order-item-measurement-dialog.tsx:171"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_customers_id_measurements",
+        "summary": "Handled by POST (app/api/customers/[id]/measurements/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/customers/[id]/measurements/route.ts",
+          "line": 110
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/measurements/visual-measurement-tool.tsx:139"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/customers/{id}/measurements/{measurementId}": {
+      "delete": {
+        "operationId": "delete_api_customers_id_measurements_measurementId",
+        "summary": "Handled by DELETE (app/api/customers/[id]/measurements/[measurementId]/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          },
+          {
+            "name": "measurementId",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+          "line": 236
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/customer-measurements-section.tsx:112"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_customers_id_measurements_measurementId",
+        "summary": "Handled by GET (app/api/customers/[id]/measurements/[measurementId]/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          },
+          {
+            "name": "measurementId",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+          "line": 57
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_customers_id_measurements_measurementId",
+        "summary": "Handled by PATCH (app/api/customers/[id]/measurements/[measurementId]/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          },
+          {
+            "name": "measurementId",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/customers/[id]/measurements/[measurementId]/route.ts",
+          "line": 121
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/edit-measurement-dialog.tsx:192"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/customers/{id}/measurements/{measurementId}/history": {
+      "get": {
+        "operationId": "get_api_customers_id_measurements_measurementId_history",
+        "summary": "Handled by GET (app/api/customers/[id]/measurements/[measurementId]/history/route.ts)",
+        "tags": [
+          "customers"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          },
+          {
+            "name": "measurementId",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/customers/[id]/measurements/[measurementId]/history/route.ts",
+          "line": 23
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/measurement-history-dialog.tsx:77"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "customers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      }
+    },
+    "/api/dashboard/enhanced-stats": {
+      "get": {
+        "operationId": "get_api_dashboard_enhanced_stats",
+        "summary": "Handled by GET (app/api/dashboard/enhanced-stats/route.ts)",
+        "tags": [
+          "dashboard"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/dashboard/enhanced-stats/route.ts",
+          "line": 57
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/dashboard/dashboard-client.tsx:37"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "SupplierPrice",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "dashboard",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/design-uploads": {
+      "get": {
+        "operationId": "get_api_design_uploads",
+        "summary": "Handled by GET (app/api/design-uploads/route.ts)",
+        "tags": [
+          "design-uploads"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/design-uploads/route.ts",
+          "line": 71
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/order-item-detail-dialog.tsx:260"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "DesignUpload",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "design-uploads",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_design_uploads",
+        "summary": "Handled by POST (app/api/design-uploads/route.ts)",
+        "tags": [
+          "design-uploads"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/design-uploads/route.ts",
+          "line": 125
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/order-item-detail-dialog.tsx:370"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "DesignUpload",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "design-uploads",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/design-uploads/{id}": {
+      "delete": {
+        "operationId": "delete_api_design_uploads_id",
+        "summary": "Handled by DELETE (app/api/design-uploads/[id]/route.ts)",
+        "tags": [
+          "design-uploads"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/design-uploads/[id]/route.ts",
+          "line": 108
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/order-item-detail-dialog.tsx:401"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "DesignUpload",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "design-uploads",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_design_uploads_id",
+        "summary": "Handled by GET (app/api/design-uploads/[id]/route.ts)",
+        "tags": [
+          "design-uploads"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/design-uploads/[id]/route.ts",
+          "line": 45
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/order-item-detail-dialog.tsx:1023"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "DesignUpload",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "design-uploads",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      }
+    },
+    "/api/enquiries": {
+      "get": {
+        "operationId": "get_api_enquiries",
+        "summary": "Handled by GET (app/api/enquiries/route.ts)",
+        "tags": [
+          "enquiries"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/enquiries/route.ts",
+          "line": 38
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/enquiries/page.tsx:117"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "CustomerEnquiry",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "enquiries",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/enquiries/{id}": {
+      "patch": {
+        "operationId": "patch_api_enquiries_id",
+        "summary": "Handled by PATCH (app/api/enquiries/[id]/route.ts)",
+        "tags": [
+          "enquiries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/enquiries/[id]/route.ts",
+          "line": 40
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/enquiries/page.tsx:139"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "CustomerEnquiry",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "enquiries",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/enquiries/{id}/convert": {
+      "post": {
+        "operationId": "post_api_enquiries_id_convert",
+        "summary": "Handled by POST (app/api/enquiries/[id]/convert/route.ts)",
+        "tags": [
+          "enquiries"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/enquiries/[id]/convert/route.ts",
+          "line": 32
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/enquiries/page.tsx:160"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "CustomerEnquiry",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "enquiries",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/excel/submit-order": {
+      "get": {
+        "operationId": "get_api_excel_submit_order",
+        "summary": "Handled by GET (app/api/excel/submit-order/route.ts)",
+        "tags": [
+          "excel"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/excel/submit-order/route.ts",
+          "line": 410
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "excel",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_excel_submit_order",
+        "summary": "Handled by POST (app/api/excel/submit-order/route.ts)",
+        "tags": [
+          "excel"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/excel/submit-order/route.ts",
+          "line": 125
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "excel",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/expenses": {
+      "get": {
+        "operationId": "get_api_expenses",
+        "summary": "Handled by GET (app/api/expenses/route.ts)",
+        "tags": [
+          "expenses"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/expenses/route.ts",
+          "line": 120
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "expenses",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_expenses",
+        "summary": "Handled by POST (app/api/expenses/route.ts)",
+        "tags": [
+          "expenses"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/expenses/route.ts",
+          "line": 345
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/expenses/page.tsx:238"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "expenses",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/expenses/{id}": {
+      "delete": {
+        "operationId": "delete_api_expenses_id",
+        "summary": "Handled by DELETE (app/api/expenses/[id]/route.ts)",
+        "tags": [
+          "expenses"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/expenses/[id]/route.ts",
+          "line": 162
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/expenses/page.tsx:311"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "expenses",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_expenses_id",
+        "summary": "Handled by GET (app/api/expenses/[id]/route.ts)",
+        "tags": [
+          "expenses"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/expenses/[id]/route.ts",
+          "line": 36
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "expenses",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_expenses_id",
+        "summary": "Handled by PATCH (app/api/expenses/[id]/route.ts)",
+        "tags": [
+          "expenses"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/expenses/[id]/route.ts",
+          "line": 83
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/expenses/page.tsx:281"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "expenses",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/garment-patterns": {
+      "get": {
+        "operationId": "get_api_garment_patterns",
+        "summary": "Handled by GET (app/api/garment-patterns/route.ts)",
+        "tags": [
+          "garment-patterns"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/garment-patterns/route.ts",
+          "line": 52
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/garment-types/page.tsx:67",
+          "app/(dashboard)/orders/new/page.tsx:225"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "garment-patterns",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_garment_patterns",
+        "summary": "Handled by POST (app/api/garment-patterns/route.ts)",
+        "tags": [
+          "garment-patterns"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/garment-patterns/route.ts",
+          "line": 88
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/garment-types/new/page.tsx:90"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "garment-patterns",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/garment-patterns/{id}": {
+      "delete": {
+        "operationId": "delete_api_garment_patterns_id",
+        "summary": "Handled by DELETE (app/api/garment-patterns/[id]/route.ts)",
+        "tags": [
+          "garment-patterns"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/garment-patterns/[id]/route.ts",
+          "line": 183
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/garment-types/[id]/page.tsx:108"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "garment-patterns",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_garment_patterns_id",
+        "summary": "Handled by GET (app/api/garment-patterns/[id]/route.ts)",
+        "tags": [
+          "garment-patterns"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/garment-patterns/[id]/route.ts",
+          "line": 53
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/garment-types/[id]/edit/page.tsx:96",
+          "app/(dashboard)/garment-types/[id]/page.tsx:82"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "garment-patterns",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_garment_patterns_id",
+        "summary": "Handled by PATCH (app/api/garment-patterns/[id]/route.ts)",
+        "tags": [
+          "garment-patterns"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/garment-patterns/[id]/route.ts",
+          "line": 100
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/garment-types/[id]/edit/page.tsx:138"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "GarmentAccessory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "garment-patterns",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/garment-patterns/{id}/accessories": {
+      "get": {
+        "operationId": "get_api_garment_patterns_id_accessories",
+        "summary": "Handled by GET (app/api/garment-patterns/[id]/accessories/route.ts)",
+        "tags": [
+          "garment-patterns"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/garment-patterns/[id]/accessories/route.ts",
+          "line": 22
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/order-item-detail-dialog.tsx:272"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "GarmentAccessory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "garment-patterns",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "get_api_health",
+        "summary": "Handled by GET (app/api/health/route.ts)",
+        "tags": [
+          "health"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/health/route.ts",
+          "line": 23
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [],
+        "x-repolens-feature": "health",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/installments/{id}": {
+      "delete": {
+        "operationId": "delete_api_installments_id",
+        "summary": "Handled by DELETE (app/api/installments/[id]/route.ts)",
+        "tags": [
+          "installments"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/installments/[id]/route.ts",
+          "line": 237
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "installments",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_installments_id",
+        "summary": "Handled by GET (app/api/installments/[id]/route.ts)",
+        "tags": [
+          "installments"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/installments/[id]/route.ts",
+          "line": 63
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "installments",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_installments_id",
+        "summary": "Handled by PATCH (app/api/installments/[id]/route.ts)",
+        "tags": [
+          "installments"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/installments/[id]/route.ts",
+          "line": 122
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/payment-installments.tsx:69"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "installments",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/accessories": {
+      "get": {
+        "operationId": "get_api_inventory_accessories",
+        "summary": "Handled by GET (app/api/inventory/accessories/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/inventory/accessories/route.ts",
+          "line": 41
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/garment-types/[id]/edit/page.tsx:83",
+          "app/(dashboard)/garment-types/new/page.tsx:77",
+          "app/(dashboard)/orders/new/page.tsx:261",
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:234",
+          "components/InventoryPageClient.tsx:255"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_inventory_accessories",
+        "summary": "Handled by POST (app/api/inventory/accessories/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/inventory/accessories/route.ts",
+          "line": 124
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/InventoryPageClient.tsx:405"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/accessories/{id}": {
+      "delete": {
+        "operationId": "delete_api_inventory_accessories_id",
+        "summary": "Handled by DELETE (app/api/inventory/accessories/[id]/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/inventory/accessories/[id]/route.ts",
+          "line": 213
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_inventory_accessories_id",
+        "summary": "Handled by GET (app/api/inventory/accessories/[id]/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/inventory/accessories/[id]/route.ts",
+          "line": 58
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/inventory/accessory-edit-form.tsx:43"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_inventory_accessories_id",
+        "summary": "Handled by PATCH (app/api/inventory/accessories/[id]/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/inventory/accessories/[id]/route.ts",
+          "line": 100
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/inventory/accessory-edit-form.tsx:81"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AccessoryStockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/barcode": {
+      "get": {
+        "operationId": "get_api_inventory_barcode",
+        "summary": "Handled by GET (app/api/inventory/barcode/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/inventory/barcode/route.ts",
+          "line": 23
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/InventoryPageClient.tsx:312"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/cloth": {
+      "get": {
+        "operationId": "get_api_inventory_cloth",
+        "summary": "Handled by GET (app/api/inventory/cloth/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/inventory/cloth/route.ts",
+          "line": 52
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/orders/new/page.tsx:243",
+          "app/(dashboard)/orders/page.tsx:148",
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:224",
+          "components/InventoryPageClient.tsx:243",
+          "components/orders/order-item-edit.tsx:89"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_inventory_cloth",
+        "summary": "Handled by POST (app/api/inventory/cloth/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/inventory/cloth/route.ts",
+          "line": 133
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/InventoryPageClient.tsx:362"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/cloth/{id}": {
+      "delete": {
+        "operationId": "delete_api_inventory_cloth_id",
+        "summary": "Handled by DELETE (app/api/inventory/cloth/[id]/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/inventory/cloth/[id]/route.ts",
+          "line": 223
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_inventory_cloth_id",
+        "summary": "Handled by GET (app/api/inventory/cloth/[id]/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/inventory/cloth/[id]/route.ts",
+          "line": 68
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/inventory/cloth-edit-form.tsx:39"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_inventory_cloth_id",
+        "summary": "Handled by PATCH (app/api/inventory/cloth/[id]/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/inventory/cloth/[id]/route.ts",
+          "line": 114
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/inventory/cloth-edit-form.tsx:84"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/cloth/{id}/adjust-stock": {
+      "post": {
+        "operationId": "post_api_inventory_cloth_id_adjust_stock",
+        "summary": "Handled by POST (app/api/inventory/cloth/[id]/adjust-stock/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+          "line": 38
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/cloth/{id}/history": {
+      "get": {
+        "operationId": "get_api_inventory_cloth_id_history",
+        "summary": "Handled by GET (app/api/inventory/cloth/[id]/history/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/inventory/cloth/[id]/history/route.ts",
+          "line": 24
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/inventory/stock-movement-history.tsx:41"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/low-stock": {
+      "get": {
+        "operationId": "get_api_inventory_low_stock",
+        "summary": "Handled by GET (app/api/inventory/low-stock/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/inventory/low-stock/route.ts",
+          "line": 55
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/dashboard/inventory-stock-dialog.tsx:70",
+          "components/dashboard/inventory-summary.tsx:61"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/reorder": {
+      "get": {
+        "operationId": "get_api_inventory_reorder",
+        "summary": "Handled by GET (app/api/inventory/reorder/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/inventory/reorder/route.ts",
+          "line": 44
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/purchase-orders/po-line-editor.tsx:76",
+          "components/purchase-orders/reorder-suggestions.tsx:83"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "SupplierPrice",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/inventory/reorder/run": {
+      "post": {
+        "operationId": "post_api_inventory_reorder_run",
+        "summary": "Handled by POST (app/api/inventory/reorder/run/route.ts)",
+        "tags": [
+          "inventory"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/inventory/reorder/run/route.ts",
+          "line": 35
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/purchase-orders/reorder-suggestions.tsx:103"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "SupplierPrice",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "inventory",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/measurements/compare": {
+      "post": {
+        "operationId": "post_api_measurements_compare",
+        "summary": "Handled by POST (app/api/measurements/compare/route.ts)",
+        "tags": [
+          "measurements"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/measurements/compare/route.ts",
+          "line": 28
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/measurements/measurement-history.tsx:27"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "measurements",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/measurements/{id}": {
+      "delete": {
+        "operationId": "delete_api_measurements_id",
+        "summary": "Handled by DELETE (app/api/measurements/[id]/route.ts)",
+        "tags": [
+          "measurements"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/measurements/[id]/route.ts",
+          "line": 138
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/measurements/measurement-history.tsx:46"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "measurements",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_measurements_id",
+        "summary": "Handled by GET (app/api/measurements/[id]/route.ts)",
+        "tags": [
+          "measurements"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/measurements/[id]/route.ts",
+          "line": 42
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "measurements",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_measurements_id",
+        "summary": "Handled by PATCH (app/api/measurements/[id]/route.ts)",
+        "tags": [
+          "measurements"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/measurements/[id]/route.ts",
+          "line": 89
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "measurements",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders": {
+      "get": {
+        "operationId": "get_api_orders",
+        "summary": "Handled by GET (app/api/orders/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/orders/route.ts",
+          "line": 101
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/orders/page.tsx:181",
+          "components/command-palette.tsx:119",
+          "components/orders/order-item-detail-dialog.tsx:284"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_orders",
+        "summary": "Handled by POST (app/api/orders/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/orders/route.ts",
+          "line": 335
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/orders/new/page.tsx:615"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AccessoryStockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "CustomerEnquiry",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "GarmentPattern",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "operationId": "get_api_orders_id",
+        "summary": "Handled by GET (app/api/orders/[id]/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/orders/[id]/route.ts",
+          "line": 54
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/customer-selector.tsx:369"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_orders_id",
+        "summary": "Handled by PATCH (app/api/orders/[id]/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/orders/[id]/route.ts",
+          "line": 103
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/order-actions.tsx:216",
+          "components/orders/order-actions.tsx:253"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders/{id}/installments": {
+      "get": {
+        "operationId": "get_api_orders_id_installments",
+        "summary": "Handled by GET (app/api/orders/[id]/installments/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/orders/[id]/installments/route.ts",
+          "line": 35
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/payment-installments.tsx:51"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_orders_id_installments",
+        "summary": "Handled by POST (app/api/orders/[id]/installments/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/orders/[id]/installments/route.ts",
+          "line": 126
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders/{id}/items/{itemId}": {
+      "patch": {
+        "operationId": "patch_api_orders_id_items_itemId",
+        "summary": "Handled by PATCH (app/api/orders/[id]/items/[itemId]/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/orders/[id]/items/[itemId]/route.ts",
+          "line": 50
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/order-item-edit.tsx:129"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders/{id}/items/{itemId}/measurement": {
+      "post": {
+        "operationId": "post_api_orders_id_items_itemId_measurement",
+        "summary": "Handled by POST (app/api/orders/[id]/items/[itemId]/measurement/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/orders/[id]/items/[itemId]/measurement/route.ts",
+          "line": 88
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/add-order-item-measurement-dialog.tsx:224",
+          "components/orders/add-order-item-measurement-dialog.tsx:261"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Measurement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders/{id}/items/{itemId}/status": {
+      "patch": {
+        "operationId": "patch_api_orders_id_items_itemId_status",
+        "summary": "Handled by PATCH (app/api/orders/[id]/items/[itemId]/status/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+          "line": 45
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/item-status-control.tsx:73",
+          "components/orders/order-item-detail-dialog.tsx:311",
+          "components/orders/tailor-kanban.tsx:326"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders/{id}/payments": {
+      "post": {
+        "operationId": "post_api_orders_id_payments",
+        "summary": "Handled by POST (app/api/orders/[id]/payments/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/orders/[id]/payments/route.ts",
+          "line": 41
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/record-payment-dialog.tsx:83"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders/{id}/split": {
+      "post": {
+        "operationId": "post_api_orders_id_split",
+        "summary": "Handled by POST (app/api/orders/[id]/split/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/orders/[id]/split/route.ts",
+          "line": 89
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/split-order-dialog.tsx:129"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryStockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders/{id}/status": {
+      "patch": {
+        "operationId": "patch_api_orders_id_status",
+        "summary": "Handled by PATCH (app/api/orders/[id]/status/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/orders/[id]/status/route.ts",
+          "line": 61
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/order-actions.tsx:191"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AccessoryStockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/orders/{id}/tailor-notes": {
+      "post": {
+        "operationId": "post_api_orders_id_tailor_notes",
+        "summary": "Handled by POST (app/api/orders/[id]/tailor-notes/route.ts)",
+        "tags": [
+          "orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/orders/[id]/tailor-notes/route.ts",
+          "line": 24
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/order-item-detail-dialog.tsx:337"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/production/assign": {
+      "post": {
+        "operationId": "post_api_production_assign",
+        "summary": "Handled by POST (app/api/production/assign/route.ts)",
+        "tags": [
+          "production"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/production/assign/route.ts",
+          "line": 34
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/production/assign.ts:12"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "production",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/production/workload": {
+      "get": {
+        "operationId": "get_api_production_workload",
+        "summary": "Handled by GET (app/api/production/workload/route.ts)",
+        "tags": [
+          "production"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/production/workload/route.ts",
+          "line": 27
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "production",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/public/enquiries": {
+      "post": {
+        "operationId": "post_api_public_enquiries",
+        "summary": "Handled by POST (app/api/public/enquiries/route.ts)",
+        "tags": [
+          "public"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/public/enquiries/route.ts",
+          "line": 85
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/public/enquiry-form.tsx:65"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "CustomerEnquiry",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "public",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/public/track-request": {
+      "post": {
+        "operationId": "post_api_public_track_request",
+        "summary": "Handled by POST (app/api/public/track-request/route.ts)",
+        "tags": [
+          "public"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/public/track-request/route.ts",
+          "line": 72
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "public",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/purchase-orders": {
+      "get": {
+        "operationId": "get_api_purchase_orders",
+        "summary": "Handled by GET (app/api/purchase-orders/route.ts)",
+        "tags": [
+          "purchase-orders"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/purchase-orders/route.ts",
+          "line": 106
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/dashboard/pending-pos-dialog.tsx:76"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "purchase-orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_purchase_orders",
+        "summary": "Handled by POST (app/api/purchase-orders/route.ts)",
+        "tags": [
+          "purchase-orders"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/purchase-orders/route.ts",
+          "line": 168
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/purchase-orders/new/page.tsx:118",
+          "components/dashboard/create-po-dialog.tsx:142"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Supplier",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "purchase-orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/purchase-orders/{id}": {
+      "delete": {
+        "operationId": "delete_api_purchase_orders_id",
+        "summary": "Handled by DELETE (app/api/purchase-orders/[id]/route.ts)",
+        "tags": [
+          "purchase-orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "DELETE",
+          "file": "app/api/purchase-orders/[id]/route.ts",
+          "line": 232
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:368"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Alert",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "purchase-orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "get": {
+        "operationId": "get_api_purchase_orders_id",
+        "summary": "Handled by GET (app/api/purchase-orders/[id]/route.ts)",
+        "tags": [
+          "purchase-orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/purchase-orders/[id]/route.ts",
+          "line": 67
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:192"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "purchase-orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "response schema"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_api_purchase_orders_id",
+        "summary": "Handled by PATCH (app/api/purchase-orders/[id]/route.ts)",
+        "tags": [
+          "purchase-orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PATCH",
+          "file": "app/api/purchase-orders/[id]/route.ts",
+          "line": 113
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:335"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "purchase-orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/purchase-orders/{id}/payment": {
+      "post": {
+        "operationId": "post_api_purchase_orders_id_payment",
+        "summary": "Handled by POST (app/api/purchase-orders/[id]/payment/route.ts)",
+        "tags": [
+          "purchase-orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/purchase-orders/[id]/payment/route.ts",
+          "line": 47
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:294"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "purchase-orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/purchase-orders/{id}/receive": {
+      "post": {
+        "operationId": "post_api_purchase_orders_id_receive",
+        "summary": "Handled by POST (app/api/purchase-orders/[id]/receive/route.ts)",
+        "tags": [
+          "purchase-orders"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {},
+            "description": "Type not inferred from source"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/purchase-orders/[id]/receive/route.ts",
+          "line": 59
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:256"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AccessoryStockMovement",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "POItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "StockMovement",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "purchase-orders",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "path parameter types",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/reports/customers": {
+      "get": {
+        "operationId": "get_api_reports_customers",
+        "summary": "Handled by GET (app/api/reports/customers/route.ts)",
+        "tags": [
+          "reports"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/reports/customers/route.ts",
+          "line": 36
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/reports/customers/page.tsx:101"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "reports",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/reports/expenses": {
+      "get": {
+        "operationId": "get_api_reports_expenses",
+        "summary": "Handled by GET (app/api/reports/expenses/route.ts)",
+        "tags": [
+          "reports"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/reports/expenses/route.ts",
+          "line": 23
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/reports/expenses/page.tsx:65"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "reports",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/reports/financial": {
+      "get": {
+        "operationId": "get_api_reports_financial",
+        "summary": "Handled by GET (app/api/reports/financial/route.ts)",
+        "tags": [
+          "reports"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/reports/financial/route.ts",
+          "line": 60
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/reports/financial/page.tsx:56"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PaymentInstallment",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "reports",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/reports/production": {
+      "get": {
+        "operationId": "get_api_reports_production",
+        "summary": "Handled by GET (app/api/reports/production/route.ts)",
+        "tags": [
+          "reports"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/reports/production/route.ts",
+          "line": 28
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/production/production-report.tsx:69"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderHistory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "OrderItem",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "reports",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "operationId": "get_api_settings",
+        "summary": "Handled by GET (app/api/settings/route.ts)",
+        "tags": [
+          "settings"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/settings/route.ts",
+          "line": 106
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "settings",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "put": {
+        "operationId": "put_api_settings",
+        "summary": "Handled by PUT (app/api/settings/route.ts)",
+        "tags": [
+          "settings"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "PUT",
+          "file": "app/api/settings/route.ts",
+          "line": 138
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/admin/business-settings-form.tsx:211"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "AccessoryInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "AuditLog",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "BusinessSettings",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "ClothInventory",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Expense",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "PurchaseOrder",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "settings",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/suppliers": {
+      "get": {
+        "operationId": "get_api_suppliers",
+        "summary": "Handled by GET (app/api/suppliers/route.ts)",
+        "tags": [
+          "suppliers"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/suppliers/route.ts",
+          "line": 23
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "app/(dashboard)/purchase-orders/new/page.tsx:99",
+          "components/dashboard/create-po-dialog.tsx:97"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Supplier",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "suppliers",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/users": {
+      "get": {
+        "operationId": "get_api_users",
+        "summary": "Handled by GET (app/api/users/route.ts)",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/users/route.ts",
+          "line": 40
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/assign-tailor-dialog.tsx:74"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "User",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "users",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/whatsapp/history": {
+      "get": {
+        "operationId": "get_api_whatsapp_history",
+        "summary": "Handled by GET (app/api/whatsapp/history/route.ts)",
+        "tags": [
+          "whatsapp"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/whatsapp/history/route.ts",
+          "line": 25
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "WhatsAppMessage",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "whatsapp",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      }
+    },
+    "/api/whatsapp/send": {
+      "post": {
+        "operationId": "post_api_whatsapp_send",
+        "summary": "Handled by POST (app/api/whatsapp/send/route.ts)",
+        "tags": [
+          "whatsapp"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/whatsapp/send/route.ts",
+          "line": 32
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [
+          "components/orders/send-whatsapp-button.tsx:50"
+        ],
+        "x-repolens-stores": [
+          {
+            "name": "Customer",
+            "kind": "postgres_table"
+          },
+          {
+            "name": "Order",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "whatsapp",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    },
+    "/api/whatsapp/templates": {
+      "get": {
+        "operationId": "get_api_whatsapp_templates",
+        "summary": "Handled by GET (app/api/whatsapp/templates/route.ts)",
+        "tags": [
+          "whatsapp"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "GET",
+          "file": "app/api/whatsapp/templates/route.ts",
+          "line": 29
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "WhatsAppTemplate",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "whatsapp",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "response schema"
+        ]
+      },
+      "post": {
+        "operationId": "post_api_whatsapp_templates",
+        "summary": "Handled by POST (app/api/whatsapp/templates/route.ts)",
+        "tags": [
+          "whatsapp"
+        ],
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Response not inferred from source"
+          }
+        },
+        "x-repolens-handler": {
+          "symbol": "POST",
+          "file": "app/api/whatsapp/templates/route.ts",
+          "line": 59
+        },
+        "x-repolens-resolution": [
+          "exact"
+        ],
+        "x-repolens-callers": [],
+        "x-repolens-stores": [
+          {
+            "name": "WhatsAppTemplate",
+            "kind": "postgres_table"
+          }
+        ],
+        "x-repolens-feature": "whatsapp",
+        "x-repolens-gaps": [
+          "authentication",
+          "query parameters",
+          "request body",
+          "response schema"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "admin"
+    },
+    {
+      "name": "alerts"
+    },
+    {
+      "name": "auth"
+    },
+    {
+      "name": "barcode"
+    },
+    {
+      "name": "bulk-upload"
+    },
+    {
+      "name": "customers"
+    },
+    {
+      "name": "dashboard"
+    },
+    {
+      "name": "design-uploads"
+    },
+    {
+      "name": "enquiries"
+    },
+    {
+      "name": "excel"
+    },
+    {
+      "name": "expenses"
+    },
+    {
+      "name": "garment-patterns"
+    },
+    {
+      "name": "health"
+    },
+    {
+      "name": "installments"
+    },
+    {
+      "name": "inventory"
+    },
+    {
+      "name": "measurements"
+    },
+    {
+      "name": "orders"
+    },
+    {
+      "name": "production"
+    },
+    {
+      "name": "public"
+    },
+    {
+      "name": "purchase-orders"
+    },
+    {
+      "name": "reports"
+    },
+    {
+      "name": "settings"
+    },
+    {
+      "name": "suppliers"
+    },
+    {
+      "name": "users"
+    },
+    {
+      "name": "whatsapp"
+    }
+  ],
+  "x-repolens-build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "x-repolens-complete": true,
+  "x-repolens-incomplete-reasons": [],
+  "x-repolens-unserved-calls": []
+}

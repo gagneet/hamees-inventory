@@ -1,3 +1,10 @@
+// @featuretrace:orders — API POST /api/orders/{id}/tailor-notes
+// Layer: router
+// Data flow: components/orders/order-item-detail-dialog.tsx → POST /api/orders/{id}/tailor-notes → Order, OrderHistory.
+// Related: lib/authz.ts
+//   components/orders/order-item-detail-dialog.tsx
+// Table: Order, OrderHistory
+
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { z } from 'zod'
@@ -8,6 +15,7 @@ const tailorNoteSchema = z.object({
   note: z.string().trim().min(1, 'Note cannot be empty').max(1000, 'Note is too long'),
 })
 
+// @functionlens:fn-7a1353d2315d5d2d
 /**
  * POST /api/orders/[id]/tailor-notes
  * Add a tailor work note to order history

@@ -1,3 +1,8 @@
+// @featuretrace:production — page /orders/production
+// Layer: frontend
+// Data flow: page /orders/production → queries in this file → OrderItem.
+// Related: none found
+
 /**
  * @featuretrace Production Board (Tailor Kanban)
  * @page /orders/production
@@ -90,6 +95,7 @@ async function getActiveItems(actor: Actor): Promise<KanbanItem[]> {
   })
 }
 
+// @functionlens:fn-a6e3706fc88ef6fd
 export default async function ProductionBoardPage() {
   const session = await auth()
   const actor = actorFromSession(session)

@@ -1,0 +1,359 @@
+{
+  "tag": "settings",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 8,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/admin/settings/page.tsx",
+      "tag": "settings",
+      "layer": "frontend",
+      "description": "page /admin/settings",
+      "data_flow": "page /admin/settings → no served API call or server function found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/api/settings/route.ts",
+      "tag": "settings",
+      "layer": "router",
+      "description": "API GET, PUT /api/settings",
+      "data_flow": "components/admin/business-settings-form.tsx → GET, PUT /api/settings → AccessoryInventory, AuditLog, BusinessSettings and 4 more.",
+      "related": [
+        "lib/settings.ts",
+        "components/admin/business-settings-form.tsx",
+        "lib/audit.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "Expense",
+        "Order",
+        "PurchaseOrder"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/admin/business-settings-form.tsx",
+      "tag": "settings",
+      "layer": "frontend",
+      "description": "API client for PUT /api/settings",
+      "data_flow": "browser → PUT /api/settings → AccessoryInventory, AuditLog, BusinessSettings and 4 more.",
+      "related": [
+        "app/api/settings/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/providers/settings-provider.tsx",
+      "tag": "settings",
+      "layer": "frontend",
+      "description": "client provider for shop settings (useAppSettings)",
+      "data_flow": "dashboard layout → SettingsProvider(settings) → useAppSettings() in client components.",
+      "related": [
+        "lib/app-settings.ts",
+        "lib/locale.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "lib/app-settings.ts",
+      "tag": "settings",
+      "layer": "service",
+      "description": "isomorphic shop-settings types and defaults",
+      "data_flow": "lib/settings.ts (server load) → AppSettings → SettingsProvider / lib/locale.ts.",
+      "related": [
+        "lib/settings.ts",
+        "lib/locale.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/locale.ts",
+      "tag": "settings",
+      "layer": "service",
+      "description": "currency, locale and time-zone formatting from shop settings",
+      "data_flow": "BusinessSettings (lib/settings.ts) → globalThis shop config → formatCurrency/formatDate in server and client code.",
+      "related": [
+        "lib/settings.ts",
+        "lib/app-settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/settings.ts",
+      "tag": "settings",
+      "layer": "service",
+      "description": "data access for BusinessSettings",
+      "data_flow": "API DELETE /api/purchase-orders/{id}, GET /api/customers, GET /api/dashboard/enhanced-stats and 28 more → getAppSettings → BusinessSettings (reads).",
+      "related": [
+        "app/api/inventory/reorder/route.ts",
+        "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+        "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+        "app/api/inventory/accessories/[id]/route.ts",
+        "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+        "app/api/inventory/cloth/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/tax.ts",
+      "tag": "settings",
+      "layer": "service",
+      "description": "configurable sales tax (SPLIT / SINGLE / NONE)",
+      "data_flow": "BusinessSettings tax config → computeTax/recomputeOrderTax → order create and re-price routes.",
+      "related": [
+        "lib/settings.ts",
+        "app/api/orders/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/admin/settings/page.tsx",
+      "to": "no served API call or server function found.",
+      "type": "data_flow",
+      "label": "page /admin/settings → no served API call or server function found."
+    },
+    {
+      "from": "app/api/settings/route.ts",
+      "to": "GET, PUT /api/settings",
+      "type": "data_flow",
+      "label": "components/admin/business-settings-form.tsx → GET, PUT /api/settings"
+    },
+    {
+      "from": "app/api/settings/route.ts",
+      "to": "AccessoryInventory, AuditLog, BusinessSettings and 4 more.",
+      "type": "data_flow",
+      "label": "GET, PUT /api/settings → AccessoryInventory, AuditLog, BusinessSettings and 4 more."
+    },
+    {
+      "from": "app/api/settings/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/settings/route.ts",
+      "to": "components/admin/business-settings-form.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/settings/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/admin/business-settings-form.tsx",
+      "to": "PUT /api/settings",
+      "type": "data_flow",
+      "label": "browser → PUT /api/settings"
+    },
+    {
+      "from": "components/admin/business-settings-form.tsx",
+      "to": "AccessoryInventory, AuditLog, BusinessSettings and 4 more.",
+      "type": "data_flow",
+      "label": "PUT /api/settings → AccessoryInventory, AuditLog, BusinessSettings and 4 more."
+    },
+    {
+      "from": "components/admin/business-settings-form.tsx",
+      "to": "app/api/settings/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/providers/settings-provider.tsx",
+      "to": "SettingsProvider(settings)",
+      "type": "data_flow",
+      "label": "dashboard layout → SettingsProvider(settings)"
+    },
+    {
+      "from": "components/providers/settings-provider.tsx",
+      "to": "useAppSettings() in client components.",
+      "type": "data_flow",
+      "label": "SettingsProvider(settings) → useAppSettings() in client components."
+    },
+    {
+      "from": "components/providers/settings-provider.tsx",
+      "to": "lib/app-settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/providers/settings-provider.tsx",
+      "to": "lib/locale.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/app-settings.ts",
+      "to": "AppSettings",
+      "type": "data_flow",
+      "label": "lib/settings.ts (server load) → AppSettings"
+    },
+    {
+      "from": "lib/app-settings.ts",
+      "to": "SettingsProvider / lib/locale.ts.",
+      "type": "data_flow",
+      "label": "AppSettings → SettingsProvider / lib/locale.ts."
+    },
+    {
+      "from": "lib/app-settings.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/app-settings.ts",
+      "to": "lib/locale.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/locale.ts",
+      "to": "globalThis shop config",
+      "type": "data_flow",
+      "label": "BusinessSettings (lib/settings.ts) → globalThis shop config"
+    },
+    {
+      "from": "lib/locale.ts",
+      "to": "formatCurrency/formatDate in server and client code.",
+      "type": "data_flow",
+      "label": "globalThis shop config → formatCurrency/formatDate in server and client code."
+    },
+    {
+      "from": "lib/locale.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/locale.ts",
+      "to": "lib/app-settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/settings.ts",
+      "to": "getAppSettings",
+      "type": "data_flow",
+      "label": "API DELETE /api/purchase-orders/{id}, GET /api/customers, GET /api/dashboard/enhanced-stats and 28 more → getAppSettings"
+    },
+    {
+      "from": "lib/settings.ts",
+      "to": "BusinessSettings (reads).",
+      "type": "data_flow",
+      "label": "getAppSettings → BusinessSettings (reads)."
+    },
+    {
+      "from": "lib/settings.ts",
+      "to": "app/api/inventory/reorder/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/settings.ts",
+      "to": "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/settings.ts",
+      "to": "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/settings.ts",
+      "to": "app/api/inventory/accessories/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/settings.ts",
+      "to": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/settings.ts",
+      "to": "app/api/inventory/cloth/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/tax.ts",
+      "to": "computeTax/recomputeOrderTax",
+      "type": "data_flow",
+      "label": "BusinessSettings tax config → computeTax/recomputeOrderTax"
+    },
+    {
+      "from": "lib/tax.ts",
+      "to": "order create and re-price routes.",
+      "type": "data_flow",
+      "label": "computeTax/recomputeOrderTax → order create and re-price routes."
+    },
+    {
+      "from": "lib/tax.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/tax.ts",
+      "to": "app/api/orders/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AccessoryInventory",
+      "AuditLog",
+      "BusinessSettings",
+      "ClothInventory",
+      "Expense",
+      "Order",
+      "PurchaseOrder"
+    ]
+  },
+  "feature_toggles": []
+}

@@ -1,3 +1,9 @@
+// @featuretrace:auth — bcrypt hashing, rehash-on-login and password fingerprints
+// Layer: service
+// Data flow: login (lib/auth.ts) and admin user routes → hashPassword/needsRehash/passwordFingerprint → User.password.
+// Related: lib/auth.ts
+//   app/api/admin/users/route.ts
+
 /**
  * FEATURETRACE: Password hashing
  *

@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:payments — API client for POST /api/orders/{id}/payments
+// Layer: frontend
+// Data flow: browser → POST /api/orders/{id}/payments → BusinessSettings, Order, OrderHistory and 1 more.
+// Related: app/api/orders/[id]/payments/route.ts
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -32,6 +36,7 @@ const PAYMENT_METHODS = [
   { value: 'CHEQUE', label: 'Cheque', icon: Banknote },
 ]
 
+// @functionlens:fn-e2525cad54ac42c5
 export function RecordPaymentDialog({
   orderId,
   orderNumber,

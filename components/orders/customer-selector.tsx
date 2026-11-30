@@ -1,4 +1,10 @@
 'use client'
+// @featuretrace:customers — API client for GET /api/customers/{id}, GET /api/orders/{id}, POST /api/customers
+// Layer: frontend
+// Data flow: browser → GET /api/customers/{id}, GET /api/orders/{id}, POST /api/customers → BusinessSettings, Customer, Order.
+// Related: app/api/customers/[id]/route.ts
+//   app/api/customers/route.ts
+//   app/api/orders/[id]/route.ts
 
 /**
  * @featuretrace Order Creation — Customer Selection
@@ -290,6 +296,7 @@ function CustomerCard({
 
 // ── Main CustomerSelector component ──────────────────────────────
 
+// @functionlens:fn-fec2240ed3cf21a7
 export function CustomerSelector({
   customers,
   value,

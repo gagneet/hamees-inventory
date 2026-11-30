@@ -1,0 +1,1139 @@
+{
+  "tag": "inventory",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 24,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "page /inventory/accessories/{id}",
+      "data_flow": "page /inventory/accessories/{id} → server getAppSettings, server onOrderFor, queries in this file → AccessoryInventory, BusinessSettings, POItem.",
+      "related": [
+        "lib/purchase-order-items.ts",
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "page /inventory/cloth/{id}",
+      "data_flow": "page /inventory/cloth/{id} → server getAppSettings, server onOrderFor, queries in this file → BusinessSettings, ClothInventory, POItem.",
+      "related": [
+        "lib/purchase-order-items.ts",
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/(dashboard)/inventory/page.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "page /inventory",
+      "data_flow": "page /inventory → no served API call or server function found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/barcode/generate/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API GET, POST /api/barcode/generate",
+      "data_flow": "no static caller found → GET, POST /api/barcode/generate → no store found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/barcode/label/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API POST /api/barcode/label",
+      "data_flow": "no static caller found → POST /api/barcode/label → AccessoryInventory, BusinessSettings, ClothInventory.",
+      "related": [
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "BusinessSettings",
+        "ClothInventory"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/accessories/[id]/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API GET, PATCH, DELETE /api/inventory/accessories/{id}",
+      "data_flow": "components/inventory/accessory-edit-form.tsx → GET, PATCH, DELETE /api/inventory/accessories/{id} → AccessoryInventory, AccessoryStockMovement, Alert and 4 more.",
+      "related": [
+        "lib/purchase-order-items.ts",
+        "lib/reorder.ts",
+        "lib/stock.ts",
+        "components/inventory/accessory-edit-form.tsx",
+        "lib/audit.ts",
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "AccessoryStockMovement",
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "POItem",
+        "PurchaseOrder"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/accessories/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API GET, POST /api/inventory/accessories",
+      "data_flow": "components/InventoryPageClient.tsx, page /garment-types/{id}/edit, page /garment-types/new and 2 more → GET, POST /api/inventory/accessories → AccessoryInventory.",
+      "related": [
+        "components/InventoryPageClient.tsx",
+        "app/(dashboard)/garment-types/[id]/edit/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/barcode/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API GET /api/inventory/barcode",
+      "data_flow": "components/InventoryPageClient.tsx → GET /api/inventory/barcode → AccessoryInventory, ClothInventory.",
+      "related": [
+        "components/InventoryPageClient.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "ClothInventory"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API POST /api/inventory/cloth/{id}/adjust-stock",
+      "data_flow": "no static caller found → POST /api/inventory/cloth/{id}/adjust-stock → Alert, AuditLog, BusinessSettings and 4 more.",
+      "related": [
+        "lib/stock.ts",
+        "lib/reorder.ts",
+        "lib/audit.ts",
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "StockMovement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/cloth/[id]/history/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API GET /api/inventory/cloth/{id}/history",
+      "data_flow": "components/inventory/stock-movement-history.tsx → GET /api/inventory/cloth/{id}/history → ClothInventory, Order, StockMovement.",
+      "related": [
+        "components/inventory/stock-movement-history.tsx",
+        "lib/authz.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "ClothInventory",
+        "Order",
+        "StockMovement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/cloth/[id]/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API GET, PATCH, DELETE /api/inventory/cloth/{id}",
+      "data_flow": "components/inventory/cloth-edit-form.tsx → GET, PATCH, DELETE /api/inventory/cloth/{id} → Alert, AuditLog, BusinessSettings and 4 more.",
+      "related": [
+        "lib/purchase-order-items.ts",
+        "lib/stock.ts",
+        "lib/reorder.ts",
+        "components/inventory/cloth-edit-form.tsx",
+        "lib/audit.ts",
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "StockMovement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/cloth/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API GET, POST /api/inventory/cloth",
+      "data_flow": "page /orders, page /orders/new, page /purchase-orders/{id} and 2 more → GET, POST /api/inventory/cloth → ClothInventory, StockMovement, User.",
+      "related": [
+        "components/InventoryPageClient.tsx",
+        "components/orders/order-item-edit.tsx",
+        "lib/stock.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "ClothInventory",
+        "StockMovement",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/low-stock/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API GET /api/inventory/low-stock",
+      "data_flow": "components/dashboard/inventory-stock-dialog.tsx, components/dashboard/inventory-summary.tsx → GET /api/inventory/low-stock → AccessoryInventory, ClothInventory.",
+      "related": [
+        "components/dashboard/inventory-stock-dialog.tsx",
+        "components/dashboard/inventory-summary.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "ClothInventory"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/reorder/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API GET /api/inventory/reorder",
+      "data_flow": "components/purchase-orders/po-line-editor.tsx, components/purchase-orders/reorder-suggestions.tsx → GET /api/inventory/reorder → AccessoryInventory, BusinessSettings, ClothInventory and 2 more.",
+      "related": [
+        "lib/reorder.ts",
+        "lib/purchase-order-items.ts",
+        "lib/settings.ts",
+        "components/purchase-orders/po-line-editor.tsx",
+        "components/purchase-orders/reorder-suggestions.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "SupplierPrice"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/inventory/reorder/run/route.ts",
+      "tag": "inventory",
+      "layer": "router",
+      "description": "API POST /api/inventory/reorder/run",
+      "data_flow": "components/purchase-orders/reorder-suggestions.tsx → POST /api/inventory/reorder/run → AccessoryInventory, Alert, AuditLog and 5 more.",
+      "related": [
+        "lib/reorder.ts",
+        "lib/settings.ts",
+        "components/purchase-orders/reorder-suggestions.tsx",
+        "lib/audit.ts",
+        "lib/purchase-order-items.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "SupplierPrice"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/InventoryPageClient.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "API client for GET /api/inventory/accessories, GET /api/inventory/barcode, GET /api/inventory/cloth and 2 more",
+      "data_flow": "browser → GET /api/inventory/accessories, GET /api/inventory/barcode, GET /api/inventory/cloth and 2 more → AccessoryInventory, ClothInventory, StockMovement and 1 more.",
+      "related": [
+        "app/api/inventory/accessories/route.ts",
+        "app/api/inventory/cloth/route.ts",
+        "app/api/inventory/barcode/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/dashboard/inventory-stock-dialog.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "API client for GET /api/inventory/low-stock",
+      "data_flow": "browser → GET /api/inventory/low-stock → AccessoryInventory, ClothInventory.",
+      "related": [
+        "app/api/inventory/low-stock/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/dashboard/inventory-summary.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "API client for GET /api/inventory/low-stock",
+      "data_flow": "browser → GET /api/inventory/low-stock → AccessoryInventory, ClothInventory.",
+      "related": [
+        "app/api/inventory/low-stock/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/inventory/accessory-edit-form.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "API client for GET /api/inventory/accessories/{id}, PATCH /api/inventory/accessories/{id}",
+      "data_flow": "browser → GET /api/inventory/accessories/{id}, PATCH /api/inventory/accessories/{id} → AccessoryInventory, AccessoryStockMovement, Alert and 4 more.",
+      "related": [
+        "app/api/inventory/accessories/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/inventory/cloth-edit-form.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "API client for GET /api/inventory/cloth/{id}, PATCH /api/inventory/cloth/{id}",
+      "data_flow": "browser → GET /api/inventory/cloth/{id}, PATCH /api/inventory/cloth/{id} → Alert, AuditLog, BusinessSettings and 4 more.",
+      "related": [
+        "app/api/inventory/cloth/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/inventory/stock-movement-history.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "API client for GET /api/inventory/cloth/{id}/history",
+      "data_flow": "browser → GET /api/inventory/cloth/{id}/history → ClothInventory, Order, StockMovement.",
+      "related": [
+        "app/api/inventory/cloth/[id]/history/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/purchase-orders/reorder-suggestions.tsx",
+      "tag": "inventory",
+      "layer": "frontend",
+      "description": "API client for GET /api/inventory/reorder, POST /api/inventory/reorder/run",
+      "data_flow": "browser → GET /api/inventory/reorder, POST /api/inventory/reorder/run → AccessoryInventory, Alert, AuditLog and 5 more.",
+      "related": [
+        "app/api/inventory/reorder/route.ts",
+        "app/api/inventory/reorder/run/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "lib/reorder.ts",
+      "tag": "inventory",
+      "layer": "service",
+      "description": "data access for AccessoryInventory, Alert, ClothInventory and 3 more",
+      "data_flow": "API DELETE /api/purchase-orders/{id}, GET /api/dashboard/enhanced-stats, GET /api/inventory/reorder and 8 more → loadReorderInput, runReorderCheck.anonymous@473:4 → AccessoryInventory (reads), Alert (reads, writes), ClothInventory (reads) and 3 more.",
+      "related": [
+        "app/api/inventory/accessories/[id]/route.ts",
+        "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+        "app/api/inventory/cloth/[id]/route.ts",
+        "app/api/inventory/reorder/route.ts",
+        "app/api/inventory/reorder/run/route.ts",
+        "app/(dashboard)/inventory/accessories/[id]/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "SupplierPrice"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/stock.ts",
+      "tag": "inventory",
+      "layer": "service",
+      "description": "data access for AccessoryInventory, ClothInventory",
+      "data_flow": "API PATCH /api/inventory/accessories/{id}, PATCH /api/inventory/cloth/{id}, PATCH /api/orders/{id}/items/{itemId} and 8 more → addAccessoryStock, changeClothStock, consumeAccessoryStock and 6 more → AccessoryInventory (reads, writes), ClothInventory (writes).",
+      "related": [
+        "app/api/inventory/accessories/[id]/route.ts",
+        "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+        "app/api/inventory/cloth/[id]/route.ts",
+        "app/api/inventory/cloth/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "ClothInventory"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+      "to": "server getAppSettings, server onOrderFor, queries in this file",
+      "type": "data_flow",
+      "label": "page /inventory/accessories/{id} → server getAppSettings, server onOrderFor, queries in this file"
+    },
+    {
+      "from": "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+      "to": "AccessoryInventory, BusinessSettings, POItem.",
+      "type": "data_flow",
+      "label": "server getAppSettings, server onOrderFor, queries in this file → AccessoryInventory, BusinessSettings, POItem."
+    },
+    {
+      "from": "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+      "to": "lib/purchase-order-items.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+      "to": "server getAppSettings, server onOrderFor, queries in this file",
+      "type": "data_flow",
+      "label": "page /inventory/cloth/{id} → server getAppSettings, server onOrderFor, queries in this file"
+    },
+    {
+      "from": "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+      "to": "BusinessSettings, ClothInventory, POItem.",
+      "type": "data_flow",
+      "label": "server getAppSettings, server onOrderFor, queries in this file → BusinessSettings, ClothInventory, POItem."
+    },
+    {
+      "from": "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+      "to": "lib/purchase-order-items.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/inventory/page.tsx",
+      "to": "no served API call or server function found.",
+      "type": "data_flow",
+      "label": "page /inventory → no served API call or server function found."
+    },
+    {
+      "from": "app/api/barcode/generate/route.ts",
+      "to": "GET, POST /api/barcode/generate",
+      "type": "data_flow",
+      "label": "no static caller found → GET, POST /api/barcode/generate"
+    },
+    {
+      "from": "app/api/barcode/generate/route.ts",
+      "to": "no store found.",
+      "type": "data_flow",
+      "label": "GET, POST /api/barcode/generate → no store found."
+    },
+    {
+      "from": "app/api/barcode/label/route.ts",
+      "to": "POST /api/barcode/label",
+      "type": "data_flow",
+      "label": "no static caller found → POST /api/barcode/label"
+    },
+    {
+      "from": "app/api/barcode/label/route.ts",
+      "to": "AccessoryInventory, BusinessSettings, ClothInventory.",
+      "type": "data_flow",
+      "label": "POST /api/barcode/label → AccessoryInventory, BusinessSettings, ClothInventory."
+    },
+    {
+      "from": "app/api/barcode/label/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/accessories/[id]/route.ts",
+      "to": "GET, PATCH, DELETE /api/inventory/accessories/{id}",
+      "type": "data_flow",
+      "label": "components/inventory/accessory-edit-form.tsx → GET, PATCH, DELETE /api/inventory/accessories/{id}"
+    },
+    {
+      "from": "app/api/inventory/accessories/[id]/route.ts",
+      "to": "AccessoryInventory, AccessoryStockMovement, Alert and 4 more.",
+      "type": "data_flow",
+      "label": "GET, PATCH, DELETE /api/inventory/accessories/{id} → AccessoryInventory, AccessoryStockMovement, Alert and 4 more."
+    },
+    {
+      "from": "app/api/inventory/accessories/[id]/route.ts",
+      "to": "lib/purchase-order-items.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/accessories/[id]/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/accessories/[id]/route.ts",
+      "to": "lib/stock.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/accessories/[id]/route.ts",
+      "to": "components/inventory/accessory-edit-form.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/accessories/[id]/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/accessories/[id]/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/accessories/route.ts",
+      "to": "GET, POST /api/inventory/accessories",
+      "type": "data_flow",
+      "label": "components/InventoryPageClient.tsx, page /garment-types/{id}/edit, page /garment-types/new and 2 more → GET, POST /api/inventory/accessories"
+    },
+    {
+      "from": "app/api/inventory/accessories/route.ts",
+      "to": "AccessoryInventory.",
+      "type": "data_flow",
+      "label": "GET, POST /api/inventory/accessories → AccessoryInventory."
+    },
+    {
+      "from": "app/api/inventory/accessories/route.ts",
+      "to": "components/InventoryPageClient.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/accessories/route.ts",
+      "to": "app/(dashboard)/garment-types/[id]/edit/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/barcode/route.ts",
+      "to": "GET /api/inventory/barcode",
+      "type": "data_flow",
+      "label": "components/InventoryPageClient.tsx → GET /api/inventory/barcode"
+    },
+    {
+      "from": "app/api/inventory/barcode/route.ts",
+      "to": "AccessoryInventory, ClothInventory.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/barcode → AccessoryInventory, ClothInventory."
+    },
+    {
+      "from": "app/api/inventory/barcode/route.ts",
+      "to": "components/InventoryPageClient.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "to": "POST /api/inventory/cloth/{id}/adjust-stock",
+      "type": "data_flow",
+      "label": "no static caller found → POST /api/inventory/cloth/{id}/adjust-stock"
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "to": "Alert, AuditLog, BusinessSettings and 4 more.",
+      "type": "data_flow",
+      "label": "POST /api/inventory/cloth/{id}/adjust-stock → Alert, AuditLog, BusinessSettings and 4 more."
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "to": "lib/stock.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/history/route.ts",
+      "to": "GET /api/inventory/cloth/{id}/history",
+      "type": "data_flow",
+      "label": "components/inventory/stock-movement-history.tsx → GET /api/inventory/cloth/{id}/history"
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/history/route.ts",
+      "to": "ClothInventory, Order, StockMovement.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/cloth/{id}/history → ClothInventory, Order, StockMovement."
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/history/route.ts",
+      "to": "components/inventory/stock-movement-history.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/history/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/route.ts",
+      "to": "GET, PATCH, DELETE /api/inventory/cloth/{id}",
+      "type": "data_flow",
+      "label": "components/inventory/cloth-edit-form.tsx → GET, PATCH, DELETE /api/inventory/cloth/{id}"
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/route.ts",
+      "to": "Alert, AuditLog, BusinessSettings and 4 more.",
+      "type": "data_flow",
+      "label": "GET, PATCH, DELETE /api/inventory/cloth/{id} → Alert, AuditLog, BusinessSettings and 4 more."
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/route.ts",
+      "to": "lib/purchase-order-items.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/route.ts",
+      "to": "lib/stock.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/route.ts",
+      "to": "components/inventory/cloth-edit-form.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/[id]/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/route.ts",
+      "to": "GET, POST /api/inventory/cloth",
+      "type": "data_flow",
+      "label": "page /orders, page /orders/new, page /purchase-orders/{id} and 2 more → GET, POST /api/inventory/cloth"
+    },
+    {
+      "from": "app/api/inventory/cloth/route.ts",
+      "to": "ClothInventory, StockMovement, User.",
+      "type": "data_flow",
+      "label": "GET, POST /api/inventory/cloth → ClothInventory, StockMovement, User."
+    },
+    {
+      "from": "app/api/inventory/cloth/route.ts",
+      "to": "components/InventoryPageClient.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/route.ts",
+      "to": "components/orders/order-item-edit.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/cloth/route.ts",
+      "to": "lib/stock.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/low-stock/route.ts",
+      "to": "GET /api/inventory/low-stock",
+      "type": "data_flow",
+      "label": "components/dashboard/inventory-stock-dialog.tsx, components/dashboard/inventory-summary.tsx → GET /api/inventory/low-stock"
+    },
+    {
+      "from": "app/api/inventory/low-stock/route.ts",
+      "to": "AccessoryInventory, ClothInventory.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/low-stock → AccessoryInventory, ClothInventory."
+    },
+    {
+      "from": "app/api/inventory/low-stock/route.ts",
+      "to": "components/dashboard/inventory-stock-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/low-stock/route.ts",
+      "to": "components/dashboard/inventory-summary.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/route.ts",
+      "to": "GET /api/inventory/reorder",
+      "type": "data_flow",
+      "label": "components/purchase-orders/po-line-editor.tsx, components/purchase-orders/reorder-suggestions.tsx → GET /api/inventory/reorder"
+    },
+    {
+      "from": "app/api/inventory/reorder/route.ts",
+      "to": "AccessoryInventory, BusinessSettings, ClothInventory and 2 more.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/reorder → AccessoryInventory, BusinessSettings, ClothInventory and 2 more."
+    },
+    {
+      "from": "app/api/inventory/reorder/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/route.ts",
+      "to": "lib/purchase-order-items.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/route.ts",
+      "to": "components/purchase-orders/po-line-editor.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/route.ts",
+      "to": "components/purchase-orders/reorder-suggestions.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/run/route.ts",
+      "to": "POST /api/inventory/reorder/run",
+      "type": "data_flow",
+      "label": "components/purchase-orders/reorder-suggestions.tsx → POST /api/inventory/reorder/run"
+    },
+    {
+      "from": "app/api/inventory/reorder/run/route.ts",
+      "to": "AccessoryInventory, Alert, AuditLog and 5 more.",
+      "type": "data_flow",
+      "label": "POST /api/inventory/reorder/run → AccessoryInventory, Alert, AuditLog and 5 more."
+    },
+    {
+      "from": "app/api/inventory/reorder/run/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/run/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/run/route.ts",
+      "to": "components/purchase-orders/reorder-suggestions.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/run/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/inventory/reorder/run/route.ts",
+      "to": "lib/purchase-order-items.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/InventoryPageClient.tsx",
+      "to": "GET /api/inventory/accessories, GET /api/inventory/barcode, GET /api/inventory/cloth and 2 more",
+      "type": "data_flow",
+      "label": "browser → GET /api/inventory/accessories, GET /api/inventory/barcode, GET /api/inventory/cloth and 2 more"
+    },
+    {
+      "from": "components/InventoryPageClient.tsx",
+      "to": "AccessoryInventory, ClothInventory, StockMovement and 1 more.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/accessories, GET /api/inventory/barcode, GET /api/inventory/cloth and 2 more → AccessoryInventory, ClothInventory, StockMovement and 1 more."
+    },
+    {
+      "from": "components/InventoryPageClient.tsx",
+      "to": "app/api/inventory/accessories/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/InventoryPageClient.tsx",
+      "to": "app/api/inventory/cloth/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/InventoryPageClient.tsx",
+      "to": "app/api/inventory/barcode/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/dashboard/inventory-stock-dialog.tsx",
+      "to": "GET /api/inventory/low-stock",
+      "type": "data_flow",
+      "label": "browser → GET /api/inventory/low-stock"
+    },
+    {
+      "from": "components/dashboard/inventory-stock-dialog.tsx",
+      "to": "AccessoryInventory, ClothInventory.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/low-stock → AccessoryInventory, ClothInventory."
+    },
+    {
+      "from": "components/dashboard/inventory-stock-dialog.tsx",
+      "to": "app/api/inventory/low-stock/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/dashboard/inventory-summary.tsx",
+      "to": "GET /api/inventory/low-stock",
+      "type": "data_flow",
+      "label": "browser → GET /api/inventory/low-stock"
+    },
+    {
+      "from": "components/dashboard/inventory-summary.tsx",
+      "to": "AccessoryInventory, ClothInventory.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/low-stock → AccessoryInventory, ClothInventory."
+    },
+    {
+      "from": "components/dashboard/inventory-summary.tsx",
+      "to": "app/api/inventory/low-stock/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/inventory/accessory-edit-form.tsx",
+      "to": "GET /api/inventory/accessories/{id}, PATCH /api/inventory/accessories/{id}",
+      "type": "data_flow",
+      "label": "browser → GET /api/inventory/accessories/{id}, PATCH /api/inventory/accessories/{id}"
+    },
+    {
+      "from": "components/inventory/accessory-edit-form.tsx",
+      "to": "AccessoryInventory, AccessoryStockMovement, Alert and 4 more.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/accessories/{id}, PATCH /api/inventory/accessories/{id} → AccessoryInventory, AccessoryStockMovement, Alert and 4 more."
+    },
+    {
+      "from": "components/inventory/accessory-edit-form.tsx",
+      "to": "app/api/inventory/accessories/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/inventory/cloth-edit-form.tsx",
+      "to": "GET /api/inventory/cloth/{id}, PATCH /api/inventory/cloth/{id}",
+      "type": "data_flow",
+      "label": "browser → GET /api/inventory/cloth/{id}, PATCH /api/inventory/cloth/{id}"
+    },
+    {
+      "from": "components/inventory/cloth-edit-form.tsx",
+      "to": "Alert, AuditLog, BusinessSettings and 4 more.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/cloth/{id}, PATCH /api/inventory/cloth/{id} → Alert, AuditLog, BusinessSettings and 4 more."
+    },
+    {
+      "from": "components/inventory/cloth-edit-form.tsx",
+      "to": "app/api/inventory/cloth/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/inventory/stock-movement-history.tsx",
+      "to": "GET /api/inventory/cloth/{id}/history",
+      "type": "data_flow",
+      "label": "browser → GET /api/inventory/cloth/{id}/history"
+    },
+    {
+      "from": "components/inventory/stock-movement-history.tsx",
+      "to": "ClothInventory, Order, StockMovement.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/cloth/{id}/history → ClothInventory, Order, StockMovement."
+    },
+    {
+      "from": "components/inventory/stock-movement-history.tsx",
+      "to": "app/api/inventory/cloth/[id]/history/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/purchase-orders/reorder-suggestions.tsx",
+      "to": "GET /api/inventory/reorder, POST /api/inventory/reorder/run",
+      "type": "data_flow",
+      "label": "browser → GET /api/inventory/reorder, POST /api/inventory/reorder/run"
+    },
+    {
+      "from": "components/purchase-orders/reorder-suggestions.tsx",
+      "to": "AccessoryInventory, Alert, AuditLog and 5 more.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/reorder, POST /api/inventory/reorder/run → AccessoryInventory, Alert, AuditLog and 5 more."
+    },
+    {
+      "from": "components/purchase-orders/reorder-suggestions.tsx",
+      "to": "app/api/inventory/reorder/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/purchase-orders/reorder-suggestions.tsx",
+      "to": "app/api/inventory/reorder/run/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/reorder.ts",
+      "to": "loadReorderInput, runReorderCheck.anonymous@473:4",
+      "type": "data_flow",
+      "label": "API DELETE /api/purchase-orders/{id}, GET /api/dashboard/enhanced-stats, GET /api/inventory/reorder and 8 more → loadReorderInput, runReorderCheck.anonymous@473:4"
+    },
+    {
+      "from": "lib/reorder.ts",
+      "to": "AccessoryInventory (reads), Alert (reads, writes), ClothInventory (reads) and 3 more.",
+      "type": "data_flow",
+      "label": "loadReorderInput, runReorderCheck.anonymous@473:4 → AccessoryInventory (reads), Alert (reads, writes), ClothInventory (reads) and 3 more."
+    },
+    {
+      "from": "lib/reorder.ts",
+      "to": "app/api/inventory/accessories/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/reorder.ts",
+      "to": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/reorder.ts",
+      "to": "app/api/inventory/cloth/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/reorder.ts",
+      "to": "app/api/inventory/reorder/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/reorder.ts",
+      "to": "app/api/inventory/reorder/run/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/reorder.ts",
+      "to": "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/stock.ts",
+      "to": "addAccessoryStock, changeClothStock, consumeAccessoryStock and 6 more",
+      "type": "data_flow",
+      "label": "API PATCH /api/inventory/accessories/{id}, PATCH /api/inventory/cloth/{id}, PATCH /api/orders/{id}/items/{itemId} and 8 more → addAccessoryStock, changeClothStock, consumeAccessoryStock and 6 more"
+    },
+    {
+      "from": "lib/stock.ts",
+      "to": "AccessoryInventory (reads, writes), ClothInventory (writes).",
+      "type": "data_flow",
+      "label": "addAccessoryStock, changeClothStock, consumeAccessoryStock and 6 more → AccessoryInventory (reads, writes), ClothInventory (writes)."
+    },
+    {
+      "from": "lib/stock.ts",
+      "to": "app/api/inventory/accessories/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/stock.ts",
+      "to": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/stock.ts",
+      "to": "app/api/inventory/cloth/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/stock.ts",
+      "to": "app/api/inventory/cloth/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AccessoryInventory",
+      "AccessoryStockMovement",
+      "Alert",
+      "AuditLog",
+      "BusinessSettings",
+      "ClothInventory",
+      "Order",
+      "POItem",
+      "PurchaseOrder",
+      "StockMovement",
+      "SupplierPrice",
+      "User"
+    ]
+  },
+  "feature_toggles": []
+}

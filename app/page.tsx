@@ -1,7 +1,12 @@
+// @featuretrace:marketing — page /
+// Layer: frontend
+// Data flow: page / → no served API call or server function found.
+// Related: none found
+
 import type { Metadata } from 'next'
 import { MarketingSite } from '@/components/marketing/marketing-site'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://hameesattire.com'
+import { SITE_URL } from '@/lib/site-url'
 const TITLE = 'Hamees Attire — Bespoke Tailoring & Wedding Attire, Amritsar'
 const DESCRIPTION =
   'Classic tailoring reimagined as modern luxury couture. Bespoke suits, groom sherwanis and hand-painted pieces, made to measure in Ranjit Avenue, Amritsar. By appointment.'
@@ -61,6 +66,7 @@ const JSON_LD = {
   ],
 }
 
+// @functionlens:fn-c8d93165cc4f4e05
 export default function Home() {
   return (
     <>

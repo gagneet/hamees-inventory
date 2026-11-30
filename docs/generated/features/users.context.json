@@ -1,0 +1,112 @@
+{
+  "group": "users",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/users",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/users/route.ts",
+          "line": 40
+        }
+      ],
+      "callers": [
+        "components/orders/assign-tailor-dialog.tsx:74"
+      ],
+      "stores": [
+        "User"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/api/users/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "components/orders/assign-tailor-dialog.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "User",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [],
+  "gaps": [],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query users",
+    "traces": [
+      {
+        "request": "GET /api/users",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/orders/assign-tailor-dialog.tsx:74",
+          "GET /api/users",
+          "app/api/users/route.ts:40",
+          "User"
+        ],
+        "caller_locations": [
+          "components/orders/assign-tailor-dialog.tsx:74"
+        ],
+        "handler_locations": [
+          "app/api/users/route.ts:40"
+        ],
+        "stores": [
+          "User"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

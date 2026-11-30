@@ -1,6 +1,16 @@
 'use client'
+// @featuretrace:orders — API client for DELETE /api/design-uploads/{id}, GET /api/design-uploads, GET /api/design-uploads/{id} and 5 more
+// Layer: frontend
+// Data flow: browser → DELETE /api/design-uploads/{id}, GET /api/design-uploads, GET /api/design-uploads/{id} and 5 more → DesignUpload, GarmentAccessory, GarmentPattern and 3 more.
+// Related: app/api/design-uploads/[id]/route.ts
+//   app/api/design-uploads/route.ts
+//   app/api/garment-patterns/[id]/accessories/route.ts
+//   app/api/orders/[id]/items/[itemId]/status/route.ts
+//   app/api/orders/[id]/tailor-notes/route.ts
+//   app/api/orders/route.ts
 
 import { useCallback, useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useFieldVisibility } from '@/hooks/use-field-visibility'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import {
@@ -40,10 +50,14 @@ import {
 } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { hasPermission } from '@/lib/permissions'
+import { shopDaysUntil } from '@/lib/locale'
+import { nextStage, STAGE_LABELS } from '@/lib/item-status'
 
 interface OrderItemDetailDialogProps {
   orderItem: {
     id: string
+    /** This garment's production stage (items move independently of the order) */
+    status: string
     quantity: number
     estimatedMeters: number
     actualMetersUsed?: number
@@ -101,6 +115,7 @@ interface OrderItemDetailDialogProps {
       }
       history?: Array<{
         id: string
+        orderItemId?: string
         changeType: string
         oldValue?: string
         newValue?: string
@@ -113,6 +128,8 @@ interface OrderItemDetailDialogProps {
       }>
     }
   }
+  /** Whether this user may move this garment (same rule as ItemStatusControl on the order page) */
+  canMove?: boolean
   onSave?: () => void
 }
 
@@ -159,7 +176,9 @@ const measurementLabels: Record<string, { en: string; pa: string }> = {
   lapelWidth: { en: 'Lapel Width', pa: 'ਲੈਪਲ ਚੌੜਾਈ' },
 }
 
-export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDialogProps) {
+// @functionlens:fn-f38c31285bd1d1c1
+export function OrderItemDetailDialog({ orderItem, canMove = false, onSave }: OrderItemDetailDialogProps) {
+  const router = useRouter()
   const { data: session } = useSession()
   const { canView } = useFieldVisibility()
   const [isOpen, setIsOpen] = useState(false)
@@ -173,9 +192,9 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
   const [statusUpdateDialogOpen, setStatusUpdateDialogOpen] = useState(false)
 
   const userRole = session?.user?.role
-  const canUpload = !!userRole && hasPermission(userRole, 'update_order')
+  // Same rule as POST /api/design-uploads and /tailor-notes: order editors, or the tailor working on this garment
+  const canUpload = (!!userRole && hasPermission(userRole, 'update_order')) || canMove
   const canDelete = !!userRole && hasPermission(userRole, 'delete_order')
-  const canUpdateStatus = !!userRole && hasPermission(userRole, 'update_order_status')
 
   // State for Phase 2 features
   const [customerOrders, setCustomerOrders] = useState<Array<{
@@ -191,38 +210,26 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
   const [tailorNotes, setTailorNotes] = useState(orderItem.order.tailorNotes || '')
   const [isSavingNotes, setIsSavingNotes] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
-  const [orderHistory, setOrderHistory] = useState(orderItem.order.history || [])
+  // From the server page, so router.refresh() after a move or a note brings it up to date
+  const orderHistory = orderItem.order.history ?? []
 
   // Calculate cloth remaining (available stock after reservation)
   const clothRemaining = orderItem.clothInventory.currentStock - orderItem.clothInventory.reserved
 
-  // Calculate days until delivery
-  const daysUntilDelivery = Math.ceil(
-    (new Date(orderItem.order.deliveryDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24)
-  )
+  // Shop-local calendar days (same as the kanban), so "due today" and "changed an hour ago" read
+  // correctly — rounding a millisecond difference up turned a change made a minute ago into "1 days"
+  const daysUntilDelivery = shopDaysUntil(orderItem.order.deliveryDate)
+  const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`
+  const stageLabel = STAGE_LABELS[orderItem.status] ?? orderItem.status
 
-  // Calculate time in current phase
+  // Time in this garment's current stage: since its last item move (history is newest first),
+  // else since an order-wide move, else since the order was created
   const getTimeInCurrentPhase = () => {
-    if (!orderHistory || orderHistory.length === 0) {
-      const orderAge = Math.ceil(
-        (new Date().getTime() - new Date(orderItem.order.createdAt).getTime()) / (1000 * 60 * 60 * 24)
-      )
-      return `${orderAge} days since order created`
-    }
-
-    const statusChanges = orderHistory.filter(h => h.changeType === 'STATUS_UPDATE')
-    if (statusChanges.length === 0) {
-      const orderAge = Math.ceil(
-        (new Date().getTime() - new Date(orderItem.order.createdAt).getTime()) / (1000 * 60 * 60 * 24)
-      )
-      return `${orderAge} days in current phase`
-    }
-
-    const lastStatusChange = statusChanges[0] // Already sorted desc
-    const daysSinceChange = Math.ceil(
-      (new Date().getTime() - new Date(lastStatusChange.createdAt).getTime()) / (1000 * 60 * 60 * 24)
-    )
-    return `${daysSinceChange} days in ${orderItem.order.status}`
+    const lastChange =
+      orderHistory.find(h => h.changeType === 'ITEM_STATUS_UPDATE' && h.orderItemId === orderItem.id) ??
+      orderHistory.find(h => h.changeType === 'STATUS_UPDATE')
+    const since = lastChange?.createdAt ?? orderItem.order.createdAt
+    return `${days(shopDaysUntil(new Date(), since))} in ${stageLabel}`
   }
 
   // Calculate wastage and efficiency
@@ -235,15 +242,8 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
     return { wastage: wastage.toFixed(2), efficiency }
   }
 
-  // Get next status in workflow
-  const getNextStatus = () => {
-    const statusFlow = ['NEW', 'MATERIAL_SELECTED', 'CUTTING', 'STITCHING', 'FINISHING', 'READY', 'DELIVERED']
-    const currentIndex = statusFlow.indexOf(orderItem.order.status)
-    if (currentIndex < statusFlow.length - 1) {
-      return statusFlow[currentIndex + 1]
-    }
-    return null
-  }
+  // Next production stage for this garment; delivery and cancellation stay with the front office
+  const nextStatus = canMove ? nextStage(orderItem.status) : null
 
   // Helper to extract error message from API response
   const getErrorMessage = async (response: Response, fallbackMessage: string): Promise<string> => {
@@ -303,22 +303,21 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
   }, [isOpen, fetchDesigns, fetchAccessories, fetchCustomerOrders])
 
   const handleStatusUpdate = async () => {
-    const nextStatus = getNextStatus()
     if (!nextStatus) return
 
     setStatusUpdateDialogOpen(false)
     setIsUpdatingStatus(true)
     try {
-      const response = await fetch(`/api/orders/${orderItem.order.id}/status`, {
+      const response = await fetch(`/api/orders/${orderItem.order.id}/items/${orderItem.id}/status`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: nextStatus }),
       })
 
       if (response.ok) {
-        toast.success('Order status updated successfully')
-        // Refresh the page data without full reload to preserve user state
-        window.location.href = window.location.href
+        toast.success(`Moved to ${STAGE_LABELS[nextStatus] ?? nextStatus}`)
+        // Re-render the server page so this dialog, the order status and history pick up the move
+        router.refresh()
       } else {
         const error = await response.json()
         toast.error(error.error || 'Failed to update status')
@@ -342,14 +341,9 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
       })
 
       if (response.ok) {
-        const data = await response.json()
         toast.success('Work note added successfully')
         setTailorNotes('') // Clear the input
-        // Add the new note to the order history state
-        if (data.note) {
-          setOrderHistory(prev => [data.note, ...prev])
-        }
-        // Call parent onSave if provided
+        router.refresh()
         onSave?.()
       } else {
         const errorMessage = await getErrorMessage(response, 'Failed to add note')
@@ -465,17 +459,17 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
                 <div className="flex-1">
                   <p className="font-semibold text-sm">
                     {daysUntilDelivery < 0
-                      ? `OVERDUE by ${Math.abs(daysUntilDelivery)} days`
+                      ? `OVERDUE by ${days(-daysUntilDelivery)}`
                       : daysUntilDelivery === 0
                       ? 'Due TODAY'
-                      : `${daysUntilDelivery} days remaining`}
+                      : `${days(daysUntilDelivery)} remaining`}
                   </p>
                   <p className="text-xs text-slate-600">
                     Delivery: {formatDate(orderItem.order.deliveryDate)}
                   </p>
                 </div>
                 <Badge variant="outline" className="ml-auto">
-                  {orderItem.order.status}
+                  {stageLabel}
                 </Badge>
               </div>
             </Card>
@@ -748,7 +742,7 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
             <div className="grid grid-cols-2 gap-4 text-sm mb-3">
               <div>
                 <p className="text-slate-500">Current Phase</p>
-                <p className="font-semibold text-lg">{orderItem.order.status}</p>
+                <p className="font-semibold text-lg">{stageLabel}</p>
               </div>
               <div>
                 <p className="text-slate-500">Time in Phase</p>
@@ -765,7 +759,7 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
             </div>
 
             {/* Quick Status Update Button */}
-            {canUpdateStatus && getNextStatus() && orderItem.order.status !== 'DELIVERED' && (
+            {nextStatus && (
               <div className="pt-3 border-t border-purple-200">
                 <Button
                   onClick={() => setStatusUpdateDialogOpen(true)}
@@ -774,7 +768,7 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
                   size="sm"
                 >
                   <ChevronRight className="h-4 w-4 mr-2" />
-                  {isUpdatingStatus ? 'Updating...' : `Advance to ${getNextStatus()}`}
+                  {isUpdatingStatus ? 'Updating...' : `Advance to ${STAGE_LABELS[nextStatus] ?? nextStatus}`}
                 </Button>
               </div>
             )}
@@ -1021,15 +1015,30 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
             {designs.length > 0 ? (
               <div className="space-y-2">
                 {designs.map((design) => (
-                  <div key={design.id} className="flex items-center justify-between p-3 border rounded hover:bg-slate-50">
-                    <div className="flex-1">
-                      <p className="font-medium text-sm">{design.fileName}</p>
+                  <div key={design.id} className="flex items-center gap-3 p-3 border rounded hover:bg-slate-50">
+                    {design.fileType.startsWith('image/') && (
+                      // Served by our authenticated route, so next/image optimisation does not apply;
+                      // lazy + async decoding keeps a long list of 10MB photos from blocking the dialog
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={`/api/design-uploads/${design.id}`}
+                        alt={design.description || design.fileName}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-16 w-16 shrink-0 rounded border object-cover cursor-pointer"
+                        onClick={() => handleDownloadDesign(design.id)}
+                      />
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-sm truncate">{design.fileName}</p>
                       <div className="flex items-center gap-3 mt-1">
                         <Badge variant="outline" className="text-xs">
                           {design.category}
                         </Badge>
                         <span className="text-xs text-slate-500">
-                          {(design.fileSize / 1024).toFixed(0)} KB
+                          {design.fileSize >= 1024 * 1024
+                            ? `${(design.fileSize / (1024 * 1024)).toFixed(1)} MB`
+                            : `${Math.max(1, Math.round(design.fileSize / 1024))} KB`}
                         </span>
                         <span className="text-xs text-slate-500">
                           by {design.user.name}
@@ -1064,13 +1073,6 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
             )}
           </Card>
 
-          {/* Notes */}
-          {orderItem.order.notes && (
-            <Card className="p-4 bg-amber-50 border-amber-200">
-              <p className="text-sm font-medium text-amber-900 mb-1">Order Notes</p>
-              <p className="text-sm text-amber-800">{orderItem.order.notes}</p>
-            </Card>
-          )}
         </div>
       </DialogContent>
 
@@ -1096,9 +1098,9 @@ export function OrderItemDetailDialog({ orderItem, onSave }: OrderItemDetailDial
       <AlertDialog open={statusUpdateDialogOpen} onOpenChange={setStatusUpdateDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Update Order Status</AlertDialogTitle>
+            <AlertDialogTitle>Move this garment</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to advance this order to <strong>{getNextStatus()}</strong>?
+              Advance {orderItem.garmentPattern.name} to <strong>{nextStatus ? STAGE_LABELS[nextStatus] ?? nextStatus : ''}</strong>?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

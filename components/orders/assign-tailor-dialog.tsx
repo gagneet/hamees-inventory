@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:production — API client for GET /api/users
+// Layer: frontend
+// Data flow: browser → GET /api/users → User.
+// Related: app/api/users/route.ts
 
 /**
  * @featuretrace Assign Tailor dialog
@@ -45,6 +49,7 @@ interface AssignTailorDialogProps {
   onAssigned?: () => void
 }
 
+// @functionlens:fn-6e92b1aeeb525b5c
 export function AssignTailorDialog({
   itemId,
   currentTailorId,

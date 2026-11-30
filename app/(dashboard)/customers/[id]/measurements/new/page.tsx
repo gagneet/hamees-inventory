@@ -1,3 +1,8 @@
+// @featuretrace:measurements — page /customers/{id}/measurements/new
+// Layer: frontend
+// Data flow: page /customers/{id}/measurements/new → queries in this file → Customer.
+// Related: none found
+
 import type { Prisma } from '@prisma/client'
 import { auth } from '@/lib/auth'
 import { notFound, redirect } from 'next/navigation'
@@ -18,6 +23,7 @@ async function getCustomer(id: string, actor: Actor) {
   })
 }
 
+// @functionlens:fn-235067fb6d8ff0cb
 export default async function NewMeasurementPage({
   params,
   searchParams,

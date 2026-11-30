@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:production — API client for PATCH /api/orders/{id}/items/{itemId}/status
+// Layer: frontend
+// Data flow: browser → PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem.
+// Related: app/api/orders/[id]/items/[itemId]/status/route.ts
 
 /**
  * @featuretrace Tailor Kanban Board
@@ -40,7 +44,7 @@ import {
   CalendarDays,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { shopStartOfDay } from '@/lib/locale'
+import { shopDaysUntil } from '@/lib/locale'
 import type { ProductionStage } from '@/lib/item-status'
 import { AssignTailorDialog } from '@/components/orders/assign-tailor-dialog'
 
@@ -148,11 +152,7 @@ const COLUMNS: {
 // ── Helpers ───────────────────────────────────────────────────────
 
 /** Shop-local calendar days until delivery, so the server render (UTC) and the browser agree. */
-function getDaysLeft(deliveryDate: string | Date): number {
-  const due = shopStartOfDay(deliveryDate).getTime()
-  const today = shopStartOfDay(new Date()).getTime()
-  return Math.round((due - today) / 86_400_000)
-}
+const getDaysLeft = (deliveryDate: string | Date) => shopDaysUntil(deliveryDate)
 
 function DeliveryBadge({ deliveryDate }: { deliveryDate: string | Date }) {
   const days = getDaysLeft(deliveryDate)
@@ -306,6 +306,7 @@ function applyMove(items: KanbanItem[], moved: KanbanItem, status: ProductionSta
   })
 }
 
+// @functionlens:fn-de8ed8f07fa1bc0b
 export function TailorKanban({ items, canAdvance = true, canAssign = false }: TailorKanbanProps) {
   const router = useRouter()
   // Item ids currently being advanced

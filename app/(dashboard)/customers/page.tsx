@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:customers — page /customers
+// Layer: frontend
+// Data flow: page /customers → GET /api/customers → BusinessSettings, Customer.
+// Related: app/api/customers/route.ts
 
 /**
  * @featuretrace Customer List
@@ -62,6 +66,7 @@ interface CustomerSummary {
   }
 }
 
+// @functionlens:fn-7d9f4e2a8a23d4d6
 export default function CustomersPage() {
   const router = useRouter()
   const [customers, setCustomers] = useState<CustomerSummary[]>([])

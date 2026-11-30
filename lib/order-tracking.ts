@@ -1,3 +1,9 @@
+// @featuretrace:tracking — signed, short-lived order-tracking tokens
+// Layer: service
+// Data flow: POST /api/public/track-request → trackingUrl() → WhatsApp link → /track/[token] → verify token.
+// Related: app/api/public/track-request/route.ts
+//   app/track/[token]/page.tsx
+
 /**
  * FEATURETRACE: Signed order-tracking links
  *

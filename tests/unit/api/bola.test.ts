@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db'
 import { auth } from '@/lib/auth'
 import { hasPermission, type UserRole } from '@/lib/permissions'
 import { PATCH as patchStatus } from '@/app/api/orders/[id]/status/route'
+import { GET as getOrder } from '@/app/api/orders/[id]/route'
 import { PATCH as patchItem } from '@/app/api/orders/[id]/items/[itemId]/route'
 import { GET as listOrders } from '@/app/api/orders/route'
 import { GET as getCustomer } from '@/app/api/customers/[id]/route'
@@ -235,5 +236,38 @@ describe('RBAC denials run through the real permission helpers', () => {
     const res = await listOrders(new Request('http://localhost/api/orders'))
 
     expect(res.status).toBe(401)
+  })
+})
+
+describe('GET /api/orders/[id] (repeat last order)', () => {
+  const order = {
+    id: 'o1', orderNumber: 'ORD-1', stitchingTier: 'PREMIUM', designerConsultationFee: 500,
+    items: [{ garmentPatternId: 'g1', clothInventoryId: 'c1', bodyType: 'REGULAR', quantityOrdered: 1 }],
+  }
+  const get = (id = 'o1') =>
+    getOrder(new Request(`http://localhost/api/orders/${id}`), { params: Promise.resolve({ id }) })
+
+  beforeEach(() => {
+    mockPrisma.order = { findUnique: vi.fn().mockResolvedValue(order), count: vi.fn().mockResolvedValue(0) }
+  })
+
+  it('returns pricing options and garments to OWNER', async () => {
+    actAs('OWNER', 'owner-1')
+    const body = await (await get()).json()
+    expect(body.order).toMatchObject({ stitchingTier: 'PREMIUM', designerConsultationFee: 500 })
+    expect(body.order.items[0]).toMatchObject({ garmentPatternId: 'g1', clothInventoryId: 'c1' })
+  })
+
+  it('strips financial fields for SALES_MANAGER', async () => {
+    actAs('SALES_MANAGER', 'sales-1')
+    const body = await (await get()).json()
+    expect(body.order.items).toHaveLength(1)
+    expect(body.order).not.toHaveProperty('designerConsultationFee')
+    expect(body.order).not.toHaveProperty('stitchingTier')
+  })
+
+  it('returns 404 to a tailor with no item on the order', async () => {
+    actAs('TAILOR')
+    expect((await get()).status).toBe(404)
   })
 })

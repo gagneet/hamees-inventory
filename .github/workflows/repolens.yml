@@ -1,0 +1,112 @@
+name: repolens
+
+# Repository Lens ratchets and drift checks: FeatureTrace markers, the Function Lens index,
+# the FeatureTrace maps, the generated reference docs and JSDoc coverage.
+# How to fix a failure locally: CLAUDE.md, "Repository Lens".
+#
+# WHERE REPOLENS COMES FROM
+# The strata repository vendors a copy under tools/repolens (with VENDORED.json). Here it is
+# checked out from the public upstream repository at a pinned commit SHA instead: the same
+# reproducibility as a vendored copy (a SHA cannot move), without 4 MB of someone else's
+# tree in this one or a VENDORED.json to keep honest. To upgrade, bump REPOLENS_SHA, rerun
+# the commands in CLAUDE.md and commit the regenerated artefacts with it.
+#
+# WHAT FAILS IT (every step runs even when an earlier one failed, so one push shows all)
+#   - a marker issue the baseline does not hold (.repolens/featuretrace_baseline.json);
+#     an un-baselined improvement fails too, so a win cannot be silently given back
+#   - a file that gained an undocumented exported symbol (.repolens/docstring_baseline.json)
+#   - a stale Function Lens digest, FeatureTrace map or generated doc under docs/generated/
+#   - an incomplete analysis (docs generate exits 2), e.g. a file the parser cannot read
+#
+# Nothing here imports the app, installs its node_modules or needs a database.
+
+on:
+  pull_request:
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "hooks/**"
+      - "prisma/**"
+      - "scripts/**"
+      - "tests/**"
+      - "proxy.ts"
+      - "instrumentation.ts"
+      - "docs/generated/**"
+      - "docs/featuretrace/**"
+      - ".repolens/**"
+      - "repolens.toml"
+      - ".github/workflows/repolens.yml"
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repolens-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REPOLENS_SHA: 30593c8b98fd22af7be1dd1ccf27e4046b13cfbb # repository-lens 0.3.0 (PR #24)
+  # repolens 0.3.0 orders some lists in docs/generated/features/ by set iteration, so the
+  # output changes with Python's per-process string hash seed. A fixed seed makes it stable;
+  # the committed docs were generated with the same one. Drop this once upstream sorts them.
+  PYTHONHASHSEED: "0"
+
+jobs:
+  repolens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: gagneet/repository-lens
+          ref: ${{ env.REPOLENS_SHA }}
+          path: .repolens-tool
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      # The parser versions the committed artefacts were built with. A different grammar can
+      # change the graph, which would read as drift.
+      - name: Install repolens parsers (pinned)
+        run: >
+          python -m pip install
+          tree-sitter==0.25.2 tree-sitter-javascript==0.25.0
+          tree-sitter-typescript==0.23.2 sqlglot==28.10.1
+
+      - name: FeatureTrace markers did not regress
+        if: ${{ !cancelled() }}
+        run: python .repolens-tool/bin/repolens featuretrace audit --check
+
+      - name: JSDoc coverage did not regress
+        if: ${{ !cancelled() }}
+        run: python .repolens-tool/bin/repolens docs coverage --check
+
+      - name: FeatureTrace maps are current
+        if: ${{ !cancelled() }}
+        run: python .repolens-tool/bin/repolens featuretrace map --check
+
+      - name: Function Lens digest is current
+        if: ${{ !cancelled() }}
+        run: python .repolens-tool/bin/repolens lens --check
+
+      # Regenerate in place and compare. The build stamp (repolens commit, installed extras)
+      # differs between machines and is ignored; everything else must match.
+      - name: Generated docs are current
+        if: ${{ !cancelled() }}
+        run: |
+          python .repolens-tool/bin/repolens docs generate --out docs/generated
+          git add -N docs/generated
+          if ! git diff --exit-code --stat \
+               -I '^<!-- produced by repolens ' -I '^%% produced by repolens ' \
+               -I '"(build|x-repolens-build)": "repolens ' -- docs/generated; then
+            echo "::error::docs/generated is stale. Run: repolens docs generate --out docs/generated (CLAUDE.md, Repository Lens)"
+            exit 1
+          fi

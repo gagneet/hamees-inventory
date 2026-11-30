@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:purchase-orders — page /purchase-orders
+// Layer: frontend
+// Data flow: page /purchase-orders → no served API call or server function found.
+// Related: none found
 
 /**
  * @featuretrace Purchase Orders
@@ -79,6 +83,7 @@ interface PurchaseOrder {
   }>
 }
 
+// @functionlens:fn-f202ed980b401fa2
 export default function PurchaseOrdersPage() {
   const { canView, isLoading, role } = useFieldVisibility()
   const canViewPOPrices = canView('purchase_order', 'totalAmount')

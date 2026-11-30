@@ -1,3 +1,9 @@
+// @featuretrace:users — data access for User
+// Layer: service
+// Data flow: API PATCH /api/admin/users/{id} → checkUserChange → User (reads).
+// Related: app/api/admin/users/[id]/route.ts
+// Table: User
+
 /**
  * FEATURETRACE: User administration guards
  * Shared validation and privilege-escalation rules for app/api/admin/users routes.
@@ -36,6 +42,7 @@ export const USER_PUBLIC_SELECT = {
 
 type TargetUser = { id: string; role: UserRole; active: boolean }
 
+// @functionlens:fn-f41b8e7a5405174e
 /**
  * Returns an error message if the change would lock the shop out or let an admin
  * escalate/remove themselves; null when the change is allowed.

@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:garment-types — page /garment-types/new
+// Layer: frontend
+// Data flow: page /garment-types/new → GET /api/inventory/accessories, POST /api/garment-patterns → AccessoryInventory, GarmentPattern.
+// Related: app/api/garment-patterns/route.ts
+//   app/api/inventory/accessories/route.ts
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -43,6 +48,7 @@ interface AccessorySelection {
   quantity: number
 }
 
+// @functionlens:fn-8d68e8a6c3b2a87b
 export default function NewGarmentTypePage() {
   const router = useRouter()
   const [loading, setLoading] = useState(false)

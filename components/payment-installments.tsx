@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:payments — API client for GET /api/orders/{id}/installments, PATCH /api/installments/{id}
+// Layer: frontend
+// Data flow: browser → GET /api/orders/{id}/installments, PATCH /api/installments/{id} → BusinessSettings, Order, PaymentInstallment.
+// Related: app/api/installments/[id]/route.ts
+//   app/api/orders/[id]/installments/route.ts
 
 import { useCallback, useEffect, useState } from 'react'
 import { useFieldVisibility } from '@/hooks/use-field-visibility'
@@ -31,6 +36,7 @@ interface PaymentInstallmentsProps {
   balanceAmount: number
 }
 
+// @functionlens:fn-3e52d45c773598df
 export function PaymentInstallments({ orderId, balanceAmount }: PaymentInstallmentsProps) {
   const { canView } = useFieldVisibility()
   const [installments, setInstallments] = useState<PaymentInstallment[]>([])

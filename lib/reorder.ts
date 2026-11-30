@@ -1,3 +1,14 @@
+// @featuretrace:inventory — data access for AccessoryInventory, Alert, ClothInventory and 3 more
+// Layer: service
+// Data flow: API DELETE /api/purchase-orders/{id}, GET /api/dashboard/enhanced-stats, GET /api/inventory/reorder and 8 more → loadReorderInput, runReorderCheck.anonymous@473:4 → AccessoryInventory (reads), Alert (reads, writes), ClothInventory (reads) and 3 more.
+// Related: app/api/inventory/accessories/[id]/route.ts
+//   app/api/inventory/cloth/[id]/adjust-stock/route.ts
+//   app/api/inventory/cloth/[id]/route.ts
+//   app/api/inventory/reorder/route.ts
+//   app/api/inventory/reorder/run/route.ts
+//   app/(dashboard)/inventory/accessories/[id]/page.tsx
+// Table: AccessoryInventory, Alert, ClothInventory, POItem, PurchaseOrder, SupplierPrice
+
 /**
  * FEATURETRACE: Automatic reorder check (finishing inventory: fabric + accessories)
  *
@@ -283,6 +294,7 @@ export function computeReorderNeeds(input: ReorderInput): ReorderNeed[] {
 
 type ReorderReader = Pick<TransactionClient, 'clothInventory' | 'accessoryInventory' | 'pOItem' | 'supplierPrice'>
 
+// @functionlens:fn-ce93883cb5db984a
 /** Load active items, open PO lines and current supplier prices. */
 export async function loadReorderInput(client: ReorderReader, now: Date = new Date()): Promise<ReorderInput> {
   const cloth = await client.clothInventory.findMany({

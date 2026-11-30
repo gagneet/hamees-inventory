@@ -1,0 +1,449 @@
+{
+  "tag": "bulk-upload",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 8,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/bulk-upload/page.tsx",
+      "tag": "bulk-upload",
+      "layer": "frontend",
+      "description": "page /bulk-upload",
+      "data_flow": "page /bulk-upload → GET /api/bulk-upload/download-template, POST /api/bulk-upload/preview, POST /api/bulk-upload/process → AccessoryInventory, Alert, BusinessSettings and 18 more.",
+      "related": [
+        "app/api/bulk-upload/download-template/route.ts",
+        "app/api/bulk-upload/preview/route.ts",
+        "app/api/bulk-upload/process/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/api/bulk-upload/download-template/route.ts",
+      "tag": "bulk-upload",
+      "layer": "router",
+      "description": "API GET /api/bulk-upload/download-template",
+      "data_flow": "page /bulk-upload → GET /api/bulk-upload/download-template → AccessoryInventory, Alert, ClothInventory and 16 more.",
+      "related": [
+        "lib/excel-export.ts",
+        "app/(dashboard)/bulk-upload/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "ClothInventory",
+        "Customer",
+        "DesignUpload",
+        "Expense",
+        "GarmentAccessory",
+        "GarmentPattern",
+        "Measurement",
+        "Order",
+        "OrderHistory",
+        "OrderItem",
+        "POItem",
+        "PaymentInstallment",
+        "PurchaseOrder",
+        "StockMovement",
+        "Supplier",
+        "SupplierPrice",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/bulk-upload/history/route.ts",
+      "tag": "bulk-upload",
+      "layer": "router",
+      "description": "API GET /api/bulk-upload/history",
+      "data_flow": "no static caller found → GET /api/bulk-upload/history → UploadHistory.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "UploadHistory"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/bulk-upload/preview/route.ts",
+      "tag": "bulk-upload",
+      "layer": "router",
+      "description": "API POST /api/bulk-upload/preview",
+      "data_flow": "page /bulk-upload → POST /api/bulk-upload/preview → BusinessSettings, ClothInventory, Customer and 3 more.",
+      "related": [
+        "lib/excel-upload.ts",
+        "lib/phone-lookup.ts",
+        "lib/settings.ts",
+        "app/(dashboard)/bulk-upload/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "ClothInventory",
+        "Customer",
+        "GarmentPattern",
+        "Supplier",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/bulk-upload/process/route.ts",
+      "tag": "bulk-upload",
+      "layer": "router",
+      "description": "API POST /api/bulk-upload/process",
+      "data_flow": "page /bulk-upload → POST /api/bulk-upload/process → AccessoryInventory, BusinessSettings, ClothInventory and 6 more.",
+      "related": [
+        "lib/excel-processor.ts",
+        "lib/excel-upload.ts",
+        "lib/phone-lookup.ts",
+        "lib/settings.ts",
+        "app/(dashboard)/bulk-upload/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "BusinessSettings",
+        "ClothInventory",
+        "Customer",
+        "GarmentPattern",
+        "Measurement",
+        "Supplier",
+        "UploadHistory",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/excel-export.ts",
+      "tag": "bulk-upload",
+      "layer": "service",
+      "description": "data access for AccessoryInventory, Alert, ClothInventory and 16 more",
+      "data_flow": "API GET /api/bulk-upload/download-template → buildExportWorkbook.fetchData → AccessoryInventory (reads), Alert (reads), ClothInventory (reads) and 16 more.",
+      "related": [
+        "app/api/bulk-upload/download-template/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "ClothInventory",
+        "Customer",
+        "DesignUpload",
+        "Expense",
+        "GarmentAccessory",
+        "GarmentPattern",
+        "Measurement",
+        "Order",
+        "OrderHistory",
+        "OrderItem",
+        "POItem",
+        "PaymentInstallment",
+        "PurchaseOrder",
+        "StockMovement",
+        "Supplier",
+        "SupplierPrice",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/excel-processor.ts",
+      "tag": "bulk-upload",
+      "layer": "service",
+      "description": "data access for AccessoryInventory, ClothInventory, Customer and 4 more",
+      "data_flow": "API POST /api/bulk-upload/process → insertOrUpdateRecord, processExcelUpload → AccessoryInventory (reads, writes), ClothInventory (reads, writes), Customer (reads, writes) and 4 more.",
+      "related": [
+        "app/api/bulk-upload/process/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "ClothInventory",
+        "Customer",
+        "GarmentPattern",
+        "Measurement",
+        "Supplier",
+        "UploadHistory"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/excel-upload.ts",
+      "tag": "bulk-upload",
+      "layer": "service",
+      "description": "data access for ClothInventory, Customer, GarmentPattern and 2 more",
+      "data_flow": "API POST /api/bulk-upload/preview, POST /api/bulk-upload/process → detectDuplicates, validateRelations → ClothInventory (reads), Customer (reads), GarmentPattern (reads) and 2 more.",
+      "related": [
+        "app/api/bulk-upload/preview/route.ts",
+        "app/api/bulk-upload/process/route.ts",
+        "lib/excel-processor.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "ClothInventory",
+        "Customer",
+        "GarmentPattern",
+        "Supplier",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/bulk-upload/page.tsx",
+      "to": "GET /api/bulk-upload/download-template, POST /api/bulk-upload/preview, POST /api/bulk-upload/process",
+      "type": "data_flow",
+      "label": "page /bulk-upload → GET /api/bulk-upload/download-template, POST /api/bulk-upload/preview, POST /api/bulk-upload/process"
+    },
+    {
+      "from": "app/(dashboard)/bulk-upload/page.tsx",
+      "to": "AccessoryInventory, Alert, BusinessSettings and 18 more.",
+      "type": "data_flow",
+      "label": "GET /api/bulk-upload/download-template, POST /api/bulk-upload/preview, POST /api/bulk-upload/process → AccessoryInventory, Alert, BusinessSettings and 18 more."
+    },
+    {
+      "from": "app/(dashboard)/bulk-upload/page.tsx",
+      "to": "app/api/bulk-upload/download-template/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/bulk-upload/page.tsx",
+      "to": "app/api/bulk-upload/preview/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/bulk-upload/page.tsx",
+      "to": "app/api/bulk-upload/process/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/download-template/route.ts",
+      "to": "GET /api/bulk-upload/download-template",
+      "type": "data_flow",
+      "label": "page /bulk-upload → GET /api/bulk-upload/download-template"
+    },
+    {
+      "from": "app/api/bulk-upload/download-template/route.ts",
+      "to": "AccessoryInventory, Alert, ClothInventory and 16 more.",
+      "type": "data_flow",
+      "label": "GET /api/bulk-upload/download-template → AccessoryInventory, Alert, ClothInventory and 16 more."
+    },
+    {
+      "from": "app/api/bulk-upload/download-template/route.ts",
+      "to": "lib/excel-export.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/download-template/route.ts",
+      "to": "app/(dashboard)/bulk-upload/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/history/route.ts",
+      "to": "GET /api/bulk-upload/history",
+      "type": "data_flow",
+      "label": "no static caller found → GET /api/bulk-upload/history"
+    },
+    {
+      "from": "app/api/bulk-upload/history/route.ts",
+      "to": "UploadHistory.",
+      "type": "data_flow",
+      "label": "GET /api/bulk-upload/history → UploadHistory."
+    },
+    {
+      "from": "app/api/bulk-upload/preview/route.ts",
+      "to": "POST /api/bulk-upload/preview",
+      "type": "data_flow",
+      "label": "page /bulk-upload → POST /api/bulk-upload/preview"
+    },
+    {
+      "from": "app/api/bulk-upload/preview/route.ts",
+      "to": "BusinessSettings, ClothInventory, Customer and 3 more.",
+      "type": "data_flow",
+      "label": "POST /api/bulk-upload/preview → BusinessSettings, ClothInventory, Customer and 3 more."
+    },
+    {
+      "from": "app/api/bulk-upload/preview/route.ts",
+      "to": "lib/excel-upload.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/preview/route.ts",
+      "to": "lib/phone-lookup.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/preview/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/preview/route.ts",
+      "to": "app/(dashboard)/bulk-upload/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/process/route.ts",
+      "to": "POST /api/bulk-upload/process",
+      "type": "data_flow",
+      "label": "page /bulk-upload → POST /api/bulk-upload/process"
+    },
+    {
+      "from": "app/api/bulk-upload/process/route.ts",
+      "to": "AccessoryInventory, BusinessSettings, ClothInventory and 6 more.",
+      "type": "data_flow",
+      "label": "POST /api/bulk-upload/process → AccessoryInventory, BusinessSettings, ClothInventory and 6 more."
+    },
+    {
+      "from": "app/api/bulk-upload/process/route.ts",
+      "to": "lib/excel-processor.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/process/route.ts",
+      "to": "lib/excel-upload.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/process/route.ts",
+      "to": "lib/phone-lookup.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/process/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/bulk-upload/process/route.ts",
+      "to": "app/(dashboard)/bulk-upload/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/excel-export.ts",
+      "to": "buildExportWorkbook.fetchData",
+      "type": "data_flow",
+      "label": "API GET /api/bulk-upload/download-template → buildExportWorkbook.fetchData"
+    },
+    {
+      "from": "lib/excel-export.ts",
+      "to": "AccessoryInventory (reads), Alert (reads), ClothInventory (reads) and 16 more.",
+      "type": "data_flow",
+      "label": "buildExportWorkbook.fetchData → AccessoryInventory (reads), Alert (reads), ClothInventory (reads) and 16 more."
+    },
+    {
+      "from": "lib/excel-export.ts",
+      "to": "app/api/bulk-upload/download-template/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/excel-processor.ts",
+      "to": "insertOrUpdateRecord, processExcelUpload",
+      "type": "data_flow",
+      "label": "API POST /api/bulk-upload/process → insertOrUpdateRecord, processExcelUpload"
+    },
+    {
+      "from": "lib/excel-processor.ts",
+      "to": "AccessoryInventory (reads, writes), ClothInventory (reads, writes), Customer (reads, writes) and 4 more.",
+      "type": "data_flow",
+      "label": "insertOrUpdateRecord, processExcelUpload → AccessoryInventory (reads, writes), ClothInventory (reads, writes), Customer (reads, writes) and 4 more."
+    },
+    {
+      "from": "lib/excel-processor.ts",
+      "to": "app/api/bulk-upload/process/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/excel-upload.ts",
+      "to": "detectDuplicates, validateRelations",
+      "type": "data_flow",
+      "label": "API POST /api/bulk-upload/preview, POST /api/bulk-upload/process → detectDuplicates, validateRelations"
+    },
+    {
+      "from": "lib/excel-upload.ts",
+      "to": "ClothInventory (reads), Customer (reads), GarmentPattern (reads) and 2 more.",
+      "type": "data_flow",
+      "label": "detectDuplicates, validateRelations → ClothInventory (reads), Customer (reads), GarmentPattern (reads) and 2 more."
+    },
+    {
+      "from": "lib/excel-upload.ts",
+      "to": "app/api/bulk-upload/preview/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/excel-upload.ts",
+      "to": "app/api/bulk-upload/process/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/excel-upload.ts",
+      "to": "lib/excel-processor.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AccessoryInventory",
+      "Alert",
+      "BusinessSettings",
+      "ClothInventory",
+      "Customer",
+      "DesignUpload",
+      "Expense",
+      "GarmentAccessory",
+      "GarmentPattern",
+      "Measurement",
+      "Order",
+      "OrderHistory",
+      "OrderItem",
+      "POItem",
+      "PaymentInstallment",
+      "PurchaseOrder",
+      "StockMovement",
+      "Supplier",
+      "SupplierPrice",
+      "UploadHistory",
+      "User"
+    ]
+  },
+  "feature_toggles": []
+}

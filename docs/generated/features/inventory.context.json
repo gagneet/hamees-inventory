@@ -1,0 +1,1155 @@
+{
+  "group": "inventory",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [
+    {
+      "route": "/inventory/cloth/{id}",
+      "file": "app/(dashboard)/inventory/cloth/[id]/page.tsx"
+    },
+    {
+      "route": "/inventory",
+      "file": "app/(dashboard)/inventory/page.tsx"
+    },
+    {
+      "route": "/inventory/accessories/{id}",
+      "file": "app/(dashboard)/inventory/accessories/[id]/page.tsx"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "DELETE",
+      "path": "/api/inventory/cloth/{id}",
+      "handlers": [
+        {
+          "symbol": "DELETE",
+          "file": "app/api/inventory/cloth/[id]/route.ts",
+          "line": 223
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "ClothInventory"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/accessories",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/inventory/accessories/route.ts",
+          "line": 124
+        }
+      ],
+      "callers": [
+        "components/InventoryPageClient.tsx:405"
+      ],
+      "stores": [
+        "AccessoryInventory"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/cloth/{id}/history",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/inventory/cloth/[id]/history/route.ts",
+          "line": 24
+        }
+      ],
+      "callers": [
+        "components/inventory/stock-movement-history.tsx:41"
+      ],
+      "stores": [
+        "ClothInventory",
+        "Order",
+        "StockMovement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/low-stock",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/inventory/low-stock/route.ts",
+          "line": 55
+        }
+      ],
+      "callers": [
+        "components/dashboard/inventory-stock-dialog.tsx:70",
+        "components/dashboard/inventory-summary.tsx:61"
+      ],
+      "stores": [
+        "AccessoryInventory",
+        "ClothInventory"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/cloth/{id}",
+      "handlers": [
+        {
+          "symbol": "PATCH",
+          "file": "app/api/inventory/cloth/[id]/route.ts",
+          "line": 114
+        }
+      ],
+      "callers": [
+        "components/inventory/cloth-edit-form.tsx:84"
+      ],
+      "stores": [
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "StockMovement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/cloth/{id}/adjust-stock",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+          "line": 38
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "StockMovement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/accessories",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/inventory/accessories/route.ts",
+          "line": 41
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/garment-types/[id]/edit/page.tsx:83",
+        "app/(dashboard)/garment-types/new/page.tsx:77",
+        "app/(dashboard)/orders/new/page.tsx:261",
+        "app/(dashboard)/purchase-orders/[id]/page.tsx:234",
+        "components/InventoryPageClient.tsx:255"
+      ],
+      "stores": [
+        "AccessoryInventory"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/barcode",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/inventory/barcode/route.ts",
+          "line": 23
+        }
+      ],
+      "callers": [
+        "components/InventoryPageClient.tsx:312"
+      ],
+      "stores": [
+        "AccessoryInventory",
+        "ClothInventory"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/reorder/run",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/inventory/reorder/run/route.ts",
+          "line": 35
+        }
+      ],
+      "callers": [
+        "components/purchase-orders/reorder-suggestions.tsx:103"
+      ],
+      "stores": [
+        "AccessoryInventory",
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "SupplierPrice"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/reorder",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/inventory/reorder/route.ts",
+          "line": 44
+        }
+      ],
+      "callers": [
+        "components/purchase-orders/po-line-editor.tsx:76",
+        "components/purchase-orders/reorder-suggestions.tsx:83"
+      ],
+      "stores": [
+        "AccessoryInventory",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "SupplierPrice"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/accessories/{id}",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/inventory/accessories/[id]/route.ts",
+          "line": 58
+        }
+      ],
+      "callers": [
+        "components/inventory/accessory-edit-form.tsx:43"
+      ],
+      "stores": [
+        "AccessoryInventory",
+        "POItem"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/cloth",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/inventory/cloth/route.ts",
+          "line": 52
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/orders/new/page.tsx:243",
+        "app/(dashboard)/orders/page.tsx:148",
+        "app/(dashboard)/purchase-orders/[id]/page.tsx:224",
+        "components/InventoryPageClient.tsx:243",
+        "components/orders/order-item-edit.tsx:89"
+      ],
+      "stores": [
+        "ClothInventory"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/cloth/{id}",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/inventory/cloth/[id]/route.ts",
+          "line": 68
+        }
+      ],
+      "callers": [
+        "components/inventory/cloth-edit-form.tsx:39"
+      ],
+      "stores": [
+        "ClothInventory",
+        "POItem"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/cloth",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/inventory/cloth/route.ts",
+          "line": 133
+        }
+      ],
+      "callers": [
+        "components/InventoryPageClient.tsx:362"
+      ],
+      "stores": [
+        "ClothInventory",
+        "StockMovement",
+        "User"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/accessories/{id}",
+      "handlers": [
+        {
+          "symbol": "PATCH",
+          "file": "app/api/inventory/accessories/[id]/route.ts",
+          "line": 100
+        }
+      ],
+      "callers": [
+        "components/inventory/accessory-edit-form.tsx:81"
+      ],
+      "stores": [
+        "AccessoryInventory",
+        "AccessoryStockMovement",
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "POItem",
+        "PurchaseOrder"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/inventory/accessories/{id}",
+      "handlers": [
+        {
+          "symbol": "DELETE",
+          "file": "app/api/inventory/accessories/[id]/route.ts",
+          "line": 213
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "AccessoryInventory"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/(dashboard)/inventory/accessories/[id]/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/inventory/cloth/[id]/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/inventory/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/api/inventory/accessories/[id]/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/inventory/accessories/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/inventory/barcode/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/inventory/cloth/[id]/history/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/inventory/cloth/[id]/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/inventory/cloth/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/inventory/low-stock/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/inventory/reorder/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/inventory/reorder/run/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "components/InventoryPageClient.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/dashboard/inventory-stock-dialog.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/dashboard/inventory-summary.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/inventory/accessory-edit-form.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/inventory/cloth-edit-form.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/inventory/stock-movement-history.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/orders/order-item-edit.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/purchase-orders/po-line-editor.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/purchase-orders/reorder-suggestions.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "lib/audit.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/purchase-order-items.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/reorder.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/settings.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/stock.ts",
+      "layer": "service"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260911000000_release_hardening/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000000_money_minor_units/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000100_item_status_po_links_settings/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "ClothInventory",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "POItem",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "BusinessSettings",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "AccessoryInventory",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "StockMovement",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Order",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "AuditLog",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "PurchaseOrder",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Alert",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "SupplierPrice",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "User",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "AccessoryStockMovement",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [
+    "GET /api/customers",
+    "GET /api/orders"
+  ],
+  "gaps": [
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for DELETE /api/inventory/accessories/{dynamic}.",
+      "evidence": "app/api/inventory/accessories/[id]/route.ts"
+    },
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for POST /api/inventory/cloth/{dynamic}/adjust-stock.",
+      "evidence": "app/api/inventory/cloth/[id]/adjust-stock/route.ts"
+    },
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for DELETE /api/inventory/cloth/{dynamic}.",
+      "evidence": "app/api/inventory/cloth/[id]/route.ts"
+    }
+  ],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query inventory",
+    "traces": [
+      {
+        "request": "DELETE /api/inventory/cloth/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "DELETE /api/inventory/cloth/{id}",
+          "app/api/inventory/cloth/[id]/route.ts:223",
+          "ClothInventory"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/inventory/cloth/[id]/route.ts:223"
+        ],
+        "stores": [
+          "ClothInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/inventory/accessories",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/InventoryPageClient.tsx:405",
+          "POST /api/inventory/accessories",
+          "app/api/inventory/accessories/route.ts:124",
+          "AccessoryInventory"
+        ],
+        "caller_locations": [
+          "components/InventoryPageClient.tsx:405"
+        ],
+        "handler_locations": [
+          "app/api/inventory/accessories/route.ts:124"
+        ],
+        "stores": [
+          "AccessoryInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/cloth/{id}/history",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/inventory/stock-movement-history.tsx:41",
+          "GET /api/inventory/cloth/{id}/history",
+          "app/api/inventory/cloth/[id]/history/route.ts:24",
+          "ClothInventory",
+          "Order",
+          "StockMovement"
+        ],
+        "caller_locations": [
+          "components/inventory/stock-movement-history.tsx:41"
+        ],
+        "handler_locations": [
+          "app/api/inventory/cloth/[id]/history/route.ts:24"
+        ],
+        "stores": [
+          "ClothInventory",
+          "Order",
+          "StockMovement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/low-stock",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/dashboard/inventory-stock-dialog.tsx:70",
+          "components/dashboard/inventory-summary.tsx:61",
+          "GET /api/inventory/low-stock",
+          "app/api/inventory/low-stock/route.ts:55",
+          "AccessoryInventory",
+          "ClothInventory"
+        ],
+        "caller_locations": [
+          "components/dashboard/inventory-stock-dialog.tsx:70",
+          "components/dashboard/inventory-summary.tsx:61"
+        ],
+        "handler_locations": [
+          "app/api/inventory/low-stock/route.ts:55"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "ClothInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "PATCH /api/inventory/cloth/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/inventory/cloth-edit-form.tsx:84",
+          "PATCH /api/inventory/cloth/{id}",
+          "app/api/inventory/cloth/[id]/route.ts:114",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "StockMovement"
+        ],
+        "caller_locations": [
+          "components/inventory/cloth-edit-form.tsx:84"
+        ],
+        "handler_locations": [
+          "app/api/inventory/cloth/[id]/route.ts:114"
+        ],
+        "stores": [
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "StockMovement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/inventory/cloth/{id}/adjust-stock",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "POST /api/inventory/cloth/{id}/adjust-stock",
+          "app/api/inventory/cloth/[id]/adjust-stock/route.ts:38",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "StockMovement"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/inventory/cloth/[id]/adjust-stock/route.ts:38"
+        ],
+        "stores": [
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "StockMovement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/accessories",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/garment-types/[id]/edit/page.tsx:83",
+          "app/(dashboard)/garment-types/new/page.tsx:77",
+          "app/(dashboard)/orders/new/page.tsx:261",
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:234",
+          "components/InventoryPageClient.tsx:255",
+          "GET /api/inventory/accessories",
+          "app/api/inventory/accessories/route.ts:41",
+          "AccessoryInventory"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/garment-types/[id]/edit/page.tsx:83",
+          "app/(dashboard)/garment-types/new/page.tsx:77",
+          "app/(dashboard)/orders/new/page.tsx:261",
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:234",
+          "components/InventoryPageClient.tsx:255"
+        ],
+        "handler_locations": [
+          "app/api/inventory/accessories/route.ts:41"
+        ],
+        "stores": [
+          "AccessoryInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/barcode",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/InventoryPageClient.tsx:312",
+          "GET /api/inventory/barcode",
+          "app/api/inventory/barcode/route.ts:23",
+          "AccessoryInventory",
+          "ClothInventory"
+        ],
+        "caller_locations": [
+          "components/InventoryPageClient.tsx:312"
+        ],
+        "handler_locations": [
+          "app/api/inventory/barcode/route.ts:23"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "ClothInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/inventory/reorder/run",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/purchase-orders/reorder-suggestions.tsx:103",
+          "POST /api/inventory/reorder/run",
+          "app/api/inventory/reorder/run/route.ts:35",
+          "AccessoryInventory",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "SupplierPrice"
+        ],
+        "caller_locations": [
+          "components/purchase-orders/reorder-suggestions.tsx:103"
+        ],
+        "handler_locations": [
+          "app/api/inventory/reorder/run/route.ts:35"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "SupplierPrice"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/reorder",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/purchase-orders/po-line-editor.tsx:76",
+          "components/purchase-orders/reorder-suggestions.tsx:83",
+          "GET /api/inventory/reorder",
+          "app/api/inventory/reorder/route.ts:44",
+          "AccessoryInventory",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "SupplierPrice"
+        ],
+        "caller_locations": [
+          "components/purchase-orders/po-line-editor.tsx:76",
+          "components/purchase-orders/reorder-suggestions.tsx:83"
+        ],
+        "handler_locations": [
+          "app/api/inventory/reorder/route.ts:44"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "SupplierPrice"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/accessories/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/inventory/accessory-edit-form.tsx:43",
+          "GET /api/inventory/accessories/{id}",
+          "app/api/inventory/accessories/[id]/route.ts:58",
+          "AccessoryInventory",
+          "POItem"
+        ],
+        "caller_locations": [
+          "components/inventory/accessory-edit-form.tsx:43"
+        ],
+        "handler_locations": [
+          "app/api/inventory/accessories/[id]/route.ts:58"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "POItem"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/cloth",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/orders/new/page.tsx:243",
+          "app/(dashboard)/orders/page.tsx:148",
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:224",
+          "components/InventoryPageClient.tsx:243",
+          "components/orders/order-item-edit.tsx:89",
+          "GET /api/inventory/cloth",
+          "app/api/inventory/cloth/route.ts:52",
+          "ClothInventory"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/orders/new/page.tsx:243",
+          "app/(dashboard)/orders/page.tsx:148",
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:224",
+          "components/InventoryPageClient.tsx:243",
+          "components/orders/order-item-edit.tsx:89"
+        ],
+        "handler_locations": [
+          "app/api/inventory/cloth/route.ts:52"
+        ],
+        "stores": [
+          "ClothInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/cloth/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/inventory/cloth-edit-form.tsx:39",
+          "GET /api/inventory/cloth/{id}",
+          "app/api/inventory/cloth/[id]/route.ts:68",
+          "ClothInventory",
+          "POItem"
+        ],
+        "caller_locations": [
+          "components/inventory/cloth-edit-form.tsx:39"
+        ],
+        "handler_locations": [
+          "app/api/inventory/cloth/[id]/route.ts:68"
+        ],
+        "stores": [
+          "ClothInventory",
+          "POItem"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/inventory/cloth",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/InventoryPageClient.tsx:362",
+          "POST /api/inventory/cloth",
+          "app/api/inventory/cloth/route.ts:133",
+          "ClothInventory",
+          "StockMovement",
+          "User"
+        ],
+        "caller_locations": [
+          "components/InventoryPageClient.tsx:362"
+        ],
+        "handler_locations": [
+          "app/api/inventory/cloth/route.ts:133"
+        ],
+        "stores": [
+          "ClothInventory",
+          "StockMovement",
+          "User"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "PATCH /api/inventory/accessories/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/inventory/accessory-edit-form.tsx:81",
+          "PATCH /api/inventory/accessories/{id}",
+          "app/api/inventory/accessories/[id]/route.ts:100",
+          "AccessoryInventory",
+          "AccessoryStockMovement",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "POItem",
+          "PurchaseOrder"
+        ],
+        "caller_locations": [
+          "components/inventory/accessory-edit-form.tsx:81"
+        ],
+        "handler_locations": [
+          "app/api/inventory/accessories/[id]/route.ts:100"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "AccessoryStockMovement",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "POItem",
+          "PurchaseOrder"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "DELETE /api/inventory/accessories/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "DELETE /api/inventory/accessories/{id}",
+          "app/api/inventory/accessories/[id]/route.ts:213",
+          "AccessoryInventory"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/inventory/accessories/[id]/route.ts:213"
+        ],
+        "stores": [
+          "AccessoryInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/customers",
+          "app/api/customers/route.ts:50",
+          "BusinessSettings",
+          "Customer"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/customers/route.ts:50"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/orders",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/orders",
+          "app/api/orders/route.ts:101",
+          "Order"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/orders/route.ts:101"
+        ],
+        "stores": [
+          "Order"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [
+      "API_HANDLER_WITHOUT_STATIC_CALLER"
+    ],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}
