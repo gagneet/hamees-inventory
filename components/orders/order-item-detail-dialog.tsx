@@ -1,4 +1,13 @@
 'use client'
+// @featuretrace:orders — API client for DELETE /api/design-uploads/{id}, GET /api/design-uploads, GET /api/design-uploads/{id} and 5 more
+// Layer: frontend
+// Data flow: browser → DELETE /api/design-uploads/{id}, GET /api/design-uploads, GET /api/design-uploads/{id} and 5 more → DesignUpload, GarmentAccessory, GarmentPattern and 3 more.
+// Related: app/api/design-uploads/[id]/route.ts
+//   app/api/design-uploads/route.ts
+//   app/api/garment-patterns/[id]/accessories/route.ts
+//   app/api/orders/[id]/items/[itemId]/status/route.ts
+//   app/api/orders/[id]/tailor-notes/route.ts
+//   app/api/orders/route.ts
 
 import { useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -167,6 +176,7 @@ const measurementLabels: Record<string, { en: string; pa: string }> = {
   lapelWidth: { en: 'Lapel Width', pa: 'ਲੈਪਲ ਚੌੜਾਈ' },
 }
 
+// @functionlens:fn-f38c31285bd1d1c1
 export function OrderItemDetailDialog({ orderItem, canMove = false, onSave }: OrderItemDetailDialogProps) {
   const router = useRouter()
   const { data: session } = useSession()

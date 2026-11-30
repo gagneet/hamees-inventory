@@ -1,3 +1,9 @@
+// @featuretrace:settings — currency, locale and time-zone formatting from shop settings
+// Layer: service
+// Data flow: BusinessSettings (lib/settings.ts) → globalThis shop config → formatCurrency/formatDate in server and client code.
+// Related: lib/settings.ts
+//   lib/app-settings.ts
+
 /**
  * FEATURETRACE: Locale & currency formatting (settings-driven)
  *

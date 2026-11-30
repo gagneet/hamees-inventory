@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:production — API client for PATCH /api/orders/{id}/items/{itemId}/status
+// Layer: frontend
+// Data flow: browser → PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem.
+// Related: app/api/orders/[id]/items/[itemId]/status/route.ts
 
 /**
  * @featuretrace Per-item production status (order detail)
@@ -31,6 +35,7 @@ export const STAGE_BADGE_CLASSES: Record<string, string> = {
   CANCELLED: 'bg-red-50 text-red-700 border-red-200',
 }
 
+// @functionlens:fn-48554ef3715a7865
 export function ItemStageBadge({ status, className }: { status: string; className?: string }) {
   return (
     <Badge className={cn('border text-[11px] px-2 py-0', STAGE_BADGE_CLASSES[status], className)}>
@@ -39,6 +44,7 @@ export function ItemStageBadge({ status, className }: { status: string; classNam
   )
 }
 
+// @functionlens:fn-267fa12b5836315d
 export function ItemStatusControl({
   orderId,
   itemId,

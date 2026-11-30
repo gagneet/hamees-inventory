@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:purchase-orders — API client for GET /api/suppliers, POST /api/purchase-orders
+// Layer: frontend
+// Data flow: browser → GET /api/suppliers, POST /api/purchase-orders → AccessoryInventory, Alert, AuditLog and 5 more.
+// Related: app/api/purchase-orders/route.ts
+//   app/api/suppliers/route.ts
 
 /**
  * @featuretrace Create PO dialog (inventory manager dashboard)
@@ -65,6 +70,7 @@ interface CreatePODialogProps {
   criticalFabrics?: CriticalFabric[]
 }
 
+// @functionlens:fn-e06dae1060b10903
 export function CreatePODialog({ trigger, criticalFabrics = [] }: CreatePODialogProps) {
   const router = useRouter()
   const { role, isLoading } = useFieldVisibility()

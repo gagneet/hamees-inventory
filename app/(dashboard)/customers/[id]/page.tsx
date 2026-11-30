@@ -1,3 +1,8 @@
+// @featuretrace:customers — page /customers/{id}
+// Layer: frontend
+// Data flow: page /customers/{id} → queries in this file → Customer.
+// Related: none found
+
 /**
  * @featuretrace Customer Detail
  * @page /customers/[id]
@@ -62,6 +67,7 @@ async function getCustomerDetails(id: string, actor: Actor) {
 
 type CustomerWithRelations = NonNullable<Awaited<ReturnType<typeof getCustomerDetails>>>
 
+// @functionlens:fn-b805c1098abdcec6
 export default async function CustomerDetailPage({
   params,
   searchParams,

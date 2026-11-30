@@ -1,3 +1,9 @@
+// @featuretrace:settings — isomorphic shop-settings types and defaults
+// Layer: service
+// Data flow: lib/settings.ts (server load) → AppSettings → SettingsProvider / lib/locale.ts.
+// Related: lib/settings.ts
+//   lib/locale.ts
+
 /**
  * Isomorphic shop-settings types and helpers (safe to import from client components).
  * The server-side loader lives in lib/settings.ts.

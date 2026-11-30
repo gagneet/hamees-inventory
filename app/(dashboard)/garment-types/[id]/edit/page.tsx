@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:garment-types — page /garment-types/{id}/edit
+// Layer: frontend
+// Data flow: page /garment-types/{id}/edit → GET /api/garment-patterns/{id}, GET /api/inventory/accessories, PATCH /api/garment-patterns/{id} → AccessoryInventory, GarmentAccessory, GarmentPattern.
+// Related: app/api/garment-patterns/[id]/route.ts
+//   app/api/inventory/accessories/route.ts
 
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
@@ -43,6 +48,7 @@ interface AccessorySelection {
   quantity: number
 }
 
+// @functionlens:fn-c61869d03735cbb1
 export default function EditGarmentTypePage({
   params,
 }: {

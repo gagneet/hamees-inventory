@@ -1,3 +1,13 @@
+// @featuretrace:customers — data access for Customer
+// Layer: service
+// Data flow: API PATCH /api/customers/{id}, POST /api/bulk-upload/preview, POST /api/bulk-upload/process and 3 more → findCustomersByPhone → Customer (reads).
+// Related: app/api/bulk-upload/preview/route.ts
+//   app/api/bulk-upload/process/route.ts
+//   lib/excel-processor.ts
+//   lib/excel-upload.ts
+//   app/api/customers/[id]/route.ts
+// Table: Customer
+
 /**
  * Server-side phone lookups. Numbers are stored in E.164 (see lib/phone.ts), but rows written
  * before normalisation may still hold formatted values ("+91 98765 43210"), so matches are
@@ -30,6 +40,7 @@ export function duplicatePhoneBody(existing: { id: string; name: string }) {
   }
 }
 
+// @functionlens:fn-b12e8430355b4c2a
 /** Customers whose phone number is `e164` (oldest first). */
 export async function findCustomersByPhone(
   e164: string,

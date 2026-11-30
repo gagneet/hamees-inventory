@@ -1,3 +1,8 @@
+// @featuretrace:auth — API route permission helpers (requirePermission and friends)
+// Layer: service
+// Data flow: app/api route handler → requirePermission()/requireAnyPermission() → auth() → lib/permissions matrix.
+// Related: lib/auth.ts
+
 import { NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 import { hasPermission, hasAnyPermission, hasAllPermissions, type Permission, type UserRole } from '@/lib/permissions'

@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:measurements — API client for GET /api/customers/{id}/measurements, POST /api/customers/{id}/measurements
+// Layer: frontend
+// Data flow: browser → GET /api/customers/{id}/measurements, POST /api/customers/{id}/measurements → Customer, Measurement.
+// Related: app/api/customers/[id]/measurements/route.ts
 
 import { useState, useEffect } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -35,6 +39,7 @@ interface MeasurementPoint {
   helpText: string
 }
 
+// @functionlens:fn-16d31d622b13e775
 export function VisualMeasurementTool({
   customerId,
   customerName,

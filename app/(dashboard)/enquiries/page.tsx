@@ -1,4 +1,10 @@
 'use client'
+// @featuretrace:enquiries — page /enquiries
+// Layer: frontend
+// Data flow: page /enquiries → GET /api/enquiries, PATCH /api/enquiries/{id}, POST /api/enquiries/{id}/convert → BusinessSettings, Customer, CustomerEnquiry.
+// Related: app/api/enquiries/[id]/convert/route.ts
+//   app/api/enquiries/[id]/route.ts
+//   app/api/enquiries/route.ts
 
 /**
  * @featuretrace Enquiries (staff)
@@ -83,6 +89,7 @@ const FILTERS: Array<{ value: EnquiryStatus | 'ALL'; label: string }> = [
   { value: 'ALL', label: 'All' },
 ]
 
+// @functionlens:fn-c6680ce6adf7528d
 export default function EnquiriesPage() {
   const router = useRouter()
   const { data: session, status: sessionStatus } = useSession()

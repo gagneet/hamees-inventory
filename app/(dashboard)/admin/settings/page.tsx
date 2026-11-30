@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:settings — page /admin/settings
+// Layer: frontend
+// Data flow: page /admin/settings → no served API call or server function found.
+// Related: none found
 
 /**
  * @featuretrace Admin Settings
@@ -22,6 +26,7 @@ const SETTINGS_TABS: { value: SettingsSection; label: string }[] = [
   { value: 'inventory', label: 'Inventory' },
 ]
 
+// @functionlens:fn-e3b8e052250fb9fd
 export default function AdminSettingsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()

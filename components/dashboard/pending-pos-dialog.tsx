@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:purchase-orders — API client for GET /api/purchase-orders
+// Layer: frontend
+// Data flow: browser → GET /api/purchase-orders → PurchaseOrder.
+// Related: app/api/purchase-orders/route.ts
 
 import { formatCurrency, formatDate } from '@/lib/utils'
 import { useState, useEffect } from 'react'
@@ -48,6 +52,7 @@ interface PendingPOsDialogProps {
   trigger: React.ReactNode
 }
 
+// @functionlens:fn-376e509f1c1ed367
 export function PendingPOsDialog({ trigger }: PendingPOsDialogProps) {
   const [open, setOpen] = useState(false)
   const { canView } = useFieldVisibility()

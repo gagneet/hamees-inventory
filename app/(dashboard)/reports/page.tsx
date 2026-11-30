@@ -1,3 +1,8 @@
+// @featuretrace:reports — page /reports
+// Layer: frontend
+// Data flow: page /reports → server getAppSettings → BusinessSettings.
+// Related: lib/settings.ts
+
 /**
  * @featuretrace Reports Landing Page
  * @route GET /reports
@@ -23,6 +28,7 @@ import {
 import { Activity, Home, TrendingUp, BarChart2, Users } from 'lucide-react'
 import { getAppSettings } from '@/lib/settings'
 
+// @functionlens:fn-fc24877dd1d16160
 export default async function ReportsPage() {
   const settings = await getAppSettings()
   const session = await auth()

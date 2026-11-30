@@ -1,3 +1,8 @@
+// @featuretrace:marketing — page /
+// Layer: frontend
+// Data flow: page / → no served API call or server function found.
+// Related: none found
+
 import type { Metadata } from 'next'
 import { MarketingSite } from '@/components/marketing/marketing-site'
 
@@ -61,6 +66,7 @@ const JSON_LD = {
   ],
 }
 
+// @functionlens:fn-c8d93165cc4f4e05
 export default function Home() {
   return (
     <>

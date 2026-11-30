@@ -1,3 +1,9 @@
+// @featuretrace:bulk-upload — data access for AccessoryInventory, Alert, ClothInventory and 16 more
+// Layer: service
+// Data flow: API GET /api/bulk-upload/download-template → buildExportWorkbook.fetchData → AccessoryInventory (reads), Alert (reads), ClothInventory (reads) and 16 more.
+// Related: app/api/bulk-upload/download-template/route.ts
+// Table: AccessoryInventory, Alert, ClothInventory, Customer, DesignUpload, Expense, GarmentAccessory, GarmentPattern, Measurement, Order, OrderHistory, OrderItem, POItem, PaymentInstallment, PurchaseOrder, StockMovement, Supplier, SupplierPrice, User
+
 import writeXlsxFile, { type Row, type Sheet } from 'write-excel-file/node'
 import type { createPrismaClient } from './prisma-client'
 

@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:inventory — API client for GET /api/inventory/accessories/{id}, PATCH /api/inventory/accessories/{id}
+// Layer: frontend
+// Data flow: browser → GET /api/inventory/accessories/{id}, PATCH /api/inventory/accessories/{id} → AccessoryInventory, AccessoryStockMovement, Alert and 4 more.
+// Related: app/api/inventory/accessories/[id]/route.ts
 
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
@@ -23,6 +27,7 @@ interface AccessoryEditFormProps {
   onCancel?: () => void
 }
 
+// @functionlens:fn-22b576e79bad7eff
 export function AccessoryEditForm({
   accessoryId,
   onSuccess,

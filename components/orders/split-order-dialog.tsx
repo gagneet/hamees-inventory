@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:orders — API client for POST /api/orders/{id}/split
+// Layer: frontend
+// Data flow: browser → POST /api/orders/{id}/split → AccessoryStockMovement, BusinessSettings, Order and 3 more.
+// Related: app/api/orders/[id]/split/route.ts
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -46,6 +50,7 @@ interface SplitOrderDialogProps {
   showPricing?: boolean
 }
 
+// @functionlens:fn-211f551e698a6c73
 export function SplitOrderDialog({
   orderId,
   orderNumber,

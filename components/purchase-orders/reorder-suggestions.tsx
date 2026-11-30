@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:inventory — API client for GET /api/inventory/reorder, POST /api/inventory/reorder/run
+// Layer: frontend
+// Data flow: browser → GET /api/inventory/reorder, POST /api/inventory/reorder/run → AccessoryInventory, Alert, AuditLog and 5 more.
+// Related: app/api/inventory/reorder/route.ts
+//   app/api/inventory/reorder/run/route.ts
 
 /**
  * @featuretrace Reorder suggestions panel
@@ -63,6 +68,7 @@ function runSummary(result: RunResult): string {
   return parts.join(' · ')
 }
 
+// @functionlens:fn-d659e5c370ac42e1
 export function ReorderSuggestions({ onRan }: { onRan?: () => void }) {
   const { role } = useFieldVisibility()
   const canCreatePO =

@@ -1,3 +1,8 @@
+// @featuretrace:auth — page /login
+// Layer: frontend
+// Data flow: page /login → server getAppSettings → BusinessSettings.
+// Related: lib/settings.ts
+
 import type { Metadata } from 'next'
 import nextDynamic from 'next/dynamic'
 import Link from 'next/link'
@@ -16,6 +21,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
+// @functionlens:fn-9efec04ed230e172
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams
   const { businessName, tagline } = await getAppSettings()

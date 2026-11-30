@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:inventory — API client for GET /api/inventory/low-stock
+// Layer: frontend
+// Data flow: browser → GET /api/inventory/low-stock → AccessoryInventory, ClothInventory.
+// Related: app/api/inventory/low-stock/route.ts
 
 import { useState } from 'react'
 import Link from 'next/link'
@@ -41,6 +45,7 @@ interface InventorySummaryProps {
   stats: InventoryStats
 }
 
+// @functionlens:fn-7b63d1bad1fdf611
 export function InventorySummary({ stats }: InventorySummaryProps) {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [stockType, setStockType] = useState<'low' | 'critical'>('low')

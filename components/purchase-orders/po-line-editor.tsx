@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:purchase-orders — API client for GET /api/inventory/reorder
+// Layer: frontend
+// Data flow: browser → GET /api/inventory/reorder → AccessoryInventory, BusinessSettings, ClothInventory and 2 more.
+// Related: app/api/inventory/reorder/route.ts
 
 /**
  * @featuretrace Purchase-order line editor (inventory-linked)
@@ -51,6 +55,7 @@ export interface POLineDraft {
 }
 
 let lineCounter = 0
+// @functionlens:fn-505aef6a1c010c48
 export function newLineDraft(partial: Partial<Omit<POLineDraft, 'key'>> = {}): POLineDraft {
   lineCounter += 1
   return { key: `po-line-${lineCounter}`, itemType: 'CLOTH', itemId: '', quantity: null, pricePerUnit: null, ...partial }
@@ -58,6 +63,7 @@ export function newLineDraft(partial: Partial<Omit<POLineDraft, 'key'>> = {}): P
 
 const optionKey = (itemType: POItemType, id: string) => `${itemType}:${id}`
 
+// @functionlens:fn-aeb77642f8b8a242
 /** Active inventory with stock positions, priced for the PO's supplier. */
 export function useInventoryOptions(supplierId: string) {
   const key = supplierId || '-'
@@ -84,6 +90,7 @@ export function useInventoryOptions(supplierId: string) {
   return { options: loaded?.items ?? [], loading: loaded?.key !== key }
 }
 
+// @functionlens:fn-d7c6396f803c24bb
 export function resolveLine(line: POLineDraft, options: InventoryOption[]) {
   const option = options.find((o) => o.id === line.itemId && o.itemType === line.itemType)
   return {
@@ -93,6 +100,7 @@ export function resolveLine(line: POLineDraft, options: InventoryOption[]) {
   }
 }
 
+// @functionlens:fn-b8cc6b74b050d32b
 /** Null when the line can be submitted, otherwise the problem. */
 export function lineProblem(line: POLineDraft, options: InventoryOption[]): string | null {
   const { option, quantity } = resolveLine(line, options)
@@ -102,6 +110,7 @@ export function lineProblem(line: POLineDraft, options: InventoryOption[]): stri
   return null
 }
 
+// @functionlens:fn-3af4801d25c9a972
 /** Request body lines for POST /api/purchase-orders. */
 export function linesToPayload(lines: POLineDraft[], options: InventoryOption[], canEnterPrices: boolean) {
   return lines.map((line) => {
@@ -115,6 +124,7 @@ export function linesToPayload(lines: POLineDraft[], options: InventoryOption[],
   })
 }
 
+// @functionlens:fn-f22c42c319467e8c
 export function linesTotal(lines: POLineDraft[], options: InventoryOption[]): number {
   return lines.reduce((sum, line) => {
     const { quantity, pricePerUnit } = resolveLine(line, options)
@@ -125,6 +135,7 @@ export function linesTotal(lines: POLineDraft[], options: InventoryOption[]): nu
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2))
 const shortUnit = (unit: InventoryOption['unit']) => (unit === 'meters' ? 'm' : ' pcs')
 
+// @functionlens:fn-dea98424f49f9872
 export function describeStock(o: InventoryOption): string {
   const u = shortUnit(o.unit)
   return (
@@ -148,6 +159,7 @@ interface POLineEditorProps {
   onItemSelected?: (option: InventoryOption) => void
 }
 
+// @functionlens:fn-9a5a2111779b287e
 export function POLineEditor({
   index,
   line,
@@ -271,6 +283,7 @@ export function POLineEditor({
   )
 }
 
+// @functionlens:fn-76d96570740bde8d
 /** Keys of items chosen on every line except `exceptKey`. */
 export function takenKeysExcept(lines: POLineDraft[], exceptKey: string): Set<string> {
   return new Set(lines.filter((l) => l.key !== exceptKey && l.itemId).map((l) => optionKey(l.itemType, l.itemId)))

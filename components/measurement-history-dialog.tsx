@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:measurements — API client for GET /api/customers/{id}/measurements/{measurementId}/history
+// Layer: frontend
+// Data flow: browser → GET /api/customers/{id}/measurements/{measurementId}/history → Customer, Measurement.
+// Related: app/api/customers/[id]/measurements/[measurementId]/history/route.ts
 
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
@@ -49,6 +53,7 @@ interface MeasurementHistoryDialogProps {
   currentMeasurement?: Measurement
 }
 
+// @functionlens:fn-46d2dad9f6b45a86
 export function MeasurementHistoryDialog({
   open,
   onOpenChange,

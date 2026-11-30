@@ -1,3 +1,9 @@
+// @featuretrace:inventory — page /inventory/accessories/{id}
+// Layer: frontend
+// Data flow: page /inventory/accessories/{id} → server getAppSettings, server onOrderFor, queries in this file → AccessoryInventory, BusinessSettings, POItem.
+// Related: lib/purchase-order-items.ts
+//   lib/settings.ts
+
 import { auth } from '@/lib/auth'
 import { notFound, redirect } from 'next/navigation'
 import { prisma } from '@/lib/db'
@@ -36,6 +42,7 @@ async function getAccessoryDetails(id: string) {
   }
 }
 
+// @functionlens:fn-65e1f372559be990
 export default async function AccessoryDetailPage({
   params,
 }: {

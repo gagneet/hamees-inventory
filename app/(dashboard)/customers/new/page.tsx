@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:customers — page /customers/new
+// Layer: frontend
+// Data flow: page /customers/new → POST /api/customers → BusinessSettings, Customer.
+// Related: app/api/customers/route.ts
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -17,6 +21,7 @@ import { Home, ArrowLeft, AlertCircle, User } from 'lucide-react'
 import { useAppSettings } from '@/components/providers/settings-provider'
 import { PhoneInput } from '@/components/ui/phone-input'
 
+// @functionlens:fn-e650a9486b824ab3
 export default function NewCustomerPage() {
   const settings = useAppSettings()
   const router = useRouter()

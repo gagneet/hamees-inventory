@@ -1,4 +1,12 @@
 'use client'
+// @featuretrace:orders — page /orders/new
+// Layer: frontend
+// Data flow: page /orders/new → GET /api/customers, GET /api/garment-patterns, GET /api/inventory/accessories and 2 more → AccessoryInventory, AccessoryStockMovement, Alert and 12 more.
+// Related: app/api/orders/route.ts
+//   app/api/customers/route.ts
+//   app/api/garment-patterns/route.ts
+//   app/api/inventory/accessories/route.ts
+//   app/api/inventory/cloth/route.ts
 
 /**
  * @featuretrace New Order — Multi-step order creation form
@@ -1793,6 +1801,7 @@ function NewOrderForm() {
   )
 }
 
+// @functionlens:fn-4290195fb7815fe5
 export default function NewOrderPage() {
   return (
     <Suspense fallback={

@@ -1,4 +1,9 @@
 'use client'
+// @featuretrace:orders — API client for PATCH /api/orders/{id}, PATCH /api/orders/{id}/status
+// Layer: frontend
+// Data flow: browser → PATCH /api/orders/{id}, PATCH /api/orders/{id}/status → AccessoryInventory, AccessoryStockMovement, BusinessSettings and 6 more.
+// Related: app/api/orders/[id]/route.ts
+//   app/api/orders/[id]/status/route.ts
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -73,6 +78,7 @@ const statusOptions = [
 // Moving an order into these statuses needs update_order (mirrors lib/authz checkStatusTransition)
 const TERMINAL_STATUSES = ['DELIVERED', 'CANCELLED']
 
+// @functionlens:fn-ca6b746f2487eac8
 export function OrderActions({
   orderId,
   currentStatus,

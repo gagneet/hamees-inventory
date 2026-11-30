@@ -1,3 +1,8 @@
+// @featuretrace:orders — page /orders/{id}
+// Layer: frontend
+// Data flow: page /orders/{id} → server getAppSettings, queries in this file → BusinessSettings, Order.
+// Related: lib/settings.ts
+
 /**
  * @featuretrace Order Detail
  * @page /orders/[id]
@@ -212,6 +217,7 @@ function redactHistory(history: OrderHistoryEntry[], showFinancials: boolean): O
     .map((h) => ({ ...h, description: h.description.replace(CURRENCY_AMOUNT, '•••') }))
 }
 
+// @functionlens:fn-85f0453dd970ec15
 export default async function OrderDetailPage({
   params,
 }: {

@@ -1,8 +1,19 @@
+// @featuretrace:bulk-upload — API POST /api/bulk-upload/process
+// Layer: router
+// Data flow: page /bulk-upload → POST /api/bulk-upload/process → AccessoryInventory, BusinessSettings, ClothInventory and 6 more.
+// Related: lib/excel-processor.ts
+//   lib/excel-upload.ts
+//   lib/phone-lookup.ts
+//   lib/settings.ts
+//   app/(dashboard)/bulk-upload/page.tsx
+// Table: AccessoryInventory, BusinessSettings, ClothInventory, Customer, GarmentPattern, Measurement, Supplier, UploadHistory, User
+
 import { NextRequest, NextResponse } from 'next/server'
 import { requirePermission } from '@/lib/api-permissions'
 import { processExcelUpload } from '@/lib/excel-processor'
 import { checkSpreadsheetUpload } from '@/lib/upload-limits'
 
+// @functionlens:fn-e3fe3d1ed9f78562
 /**
  * POST /api/bulk-upload/process
  * Process and upload data from Excel file

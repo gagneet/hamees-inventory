@@ -1,3 +1,11 @@
+// @featuretrace:auth — NextAuth v5 config, login and session re-check
+// Layer: service
+// Data flow: /login form → signIn (credentials) → User; auth() → every page guard and API permission helper.
+// Related: lib/password.ts
+//   lib/rate-limit.ts
+//   lib/api-permissions.ts
+// Table: User
+
 import NextAuth from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import { prisma } from '@/lib/db'

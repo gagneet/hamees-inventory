@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:dashboard — API client for GET /api/customers/returning
+// Layer: frontend
+// Data flow: browser → GET /api/customers/returning → Customer.
+// Related: app/api/customers/returning/route.ts
 
 import { formatDate } from '@/lib/utils'
 import { useState } from 'react'
@@ -36,6 +40,7 @@ const COLORS = {
   returning: '#10B981',
 }
 
+// @functionlens:fn-933c6549f8fbacb0
 export function CustomerRetentionChart({ newCustomers, returningCustomers }: CustomerRetentionChartProps) {
   const [dialogOpen, setDialogOpen] = useState(false)
   const [loading, setLoading] = useState(false)

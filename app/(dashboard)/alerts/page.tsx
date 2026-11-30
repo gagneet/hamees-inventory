@@ -1,3 +1,8 @@
+// @featuretrace:alerts — page /alerts
+// Layer: frontend
+// Data flow: page /alerts → queries in this file → Alert.
+// Related: none found
+
 /**
  * @featuretrace Alerts Page
  * @page /alerts
@@ -66,6 +71,7 @@ async function getAlerts(role: UserRole) {
   }
 }
 
+// @functionlens:fn-4a9429832cf15cf1
 export default async function AlertsPage() {
   const session = await auth()
 

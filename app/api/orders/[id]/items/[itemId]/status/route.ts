@@ -1,3 +1,14 @@
+// @featuretrace:production — API PATCH /api/orders/{id}/items/{itemId}/status
+// Layer: router
+// Data flow: components/orders/item-status-control.tsx, components/orders/order-item-detail-dialog.tsx, components/orders/tailor-kanban.tsx → PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem.
+// Related: lib/item-status.ts
+//   lib/authz.ts
+//   components/orders/item-status-control.tsx
+//   components/orders/order-item-detail-dialog.tsx
+//   components/orders/tailor-kanban.tsx
+//   lib/order-finance.ts
+// Table: Order, OrderHistory, OrderItem
+
 import { NextResponse, after } from 'next/server'
 import { prisma } from '@/lib/db'
 import { requireAnyPermission } from '@/lib/api-permissions'
@@ -22,6 +33,7 @@ const itemStatusSchema = z.object({
 /** Another request moved the item (or closed the order) after we read it. */
 class StatusConflictError extends Error {}
 
+// @functionlens:fn-89be5e513c29f0e4
 /**
  * PATCH /api/orders/[id]/items/[itemId]/status — move one garment through production.
  *

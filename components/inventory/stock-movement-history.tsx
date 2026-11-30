@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:inventory — API client for GET /api/inventory/cloth/{id}/history
+// Layer: frontend
+// Data flow: browser → GET /api/inventory/cloth/{id}/history → ClothInventory, Order, StockMovement.
+// Related: app/api/inventory/cloth/[id]/history/route.ts
 
 import { useEffect, useState } from 'react'
 import { Card } from '@/components/ui/card'
@@ -28,6 +32,7 @@ interface StockMovementHistoryProps {
   clothId: string
 }
 
+// @functionlens:fn-9fc0de2dddc432ee
 export function StockMovementHistory({ clothId }: StockMovementHistoryProps) {
   const [movements, setMovements] = useState<StockMovement[]>([])
   const [loading, setLoading] = useState(true)

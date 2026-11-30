@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:production — API client for PATCH /api/orders/{id}/items/{itemId}/status
+// Layer: frontend
+// Data flow: browser → PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem.
+// Related: app/api/orders/[id]/items/[itemId]/status/route.ts
 
 /**
  * @featuretrace Tailor Kanban Board
@@ -302,6 +306,7 @@ function applyMove(items: KanbanItem[], moved: KanbanItem, status: ProductionSta
   })
 }
 
+// @functionlens:fn-de8ed8f07fa1bc0b
 export function TailorKanban({ items, canAdvance = true, canAssign = false }: TailorKanbanProps) {
   const router = useRouter()
   // Item ids currently being advanced

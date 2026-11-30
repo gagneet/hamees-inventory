@@ -1,4 +1,12 @@
 'use client'
+// @featuretrace:purchase-orders — page /purchase-orders/{id}
+// Layer: frontend
+// Data flow: page /purchase-orders/{id} → DELETE /api/purchase-orders/{id}, GET /api/inventory/accessories, GET /api/inventory/cloth and 4 more → AccessoryInventory, AccessoryStockMovement, Alert and 6 more.
+// Related: app/api/purchase-orders/[id]/route.ts
+//   app/api/purchase-orders/[id]/payment/route.ts
+//   app/api/purchase-orders/[id]/receive/route.ts
+//   app/api/inventory/accessories/route.ts
+//   app/api/inventory/cloth/route.ts
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -116,6 +124,7 @@ interface AccessoryInventory {
   type: string
 }
 
+// @functionlens:fn-c33cf4dd4cf4e5b5
 export default function PurchaseOrderDetailPage({
   params,
 }: {

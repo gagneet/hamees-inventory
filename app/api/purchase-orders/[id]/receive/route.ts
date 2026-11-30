@@ -1,3 +1,11 @@
+// @featuretrace:purchase-orders — API POST /api/purchase-orders/{id}/receive
+// Layer: router
+// Data flow: page /purchase-orders/{id} → POST /api/purchase-orders/{id}/receive → AccessoryInventory, AccessoryStockMovement, ClothInventory and 3 more.
+// Related: lib/stock.ts
+//   app/(dashboard)/purchase-orders/[id]/page.tsx
+//   lib/order-finance.ts
+// Table: AccessoryInventory, AccessoryStockMovement, ClothInventory, POItem, PurchaseOrder, StockMovement
+
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { requirePermission } from '@/lib/api-permissions'
@@ -38,6 +46,7 @@ function appendNote(existingNotes: string | null, note: string | null | undefine
   return [existingNotes, note].filter(Boolean).join('\n')
 }
 
+// @functionlens:fn-becf2e2553da4d42
 /**
  * POST /api/purchase-orders/[id]/receive
  * Record goods received against a PO's own lines (optionally with a payment).

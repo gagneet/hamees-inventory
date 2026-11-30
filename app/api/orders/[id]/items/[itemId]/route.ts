@@ -1,3 +1,14 @@
+// @featuretrace:orders — API PATCH /api/orders/{id}/items/{itemId}
+// Layer: router
+// Data flow: components/orders/order-item-edit.tsx → PATCH /api/orders/{id}/items/{itemId} → Alert, AuditLog, BusinessSettings and 9 more.
+// Related: lib/stock.ts
+//   lib/authz.ts
+//   lib/order-finance.ts
+//   lib/reorder.ts
+//   lib/settings.ts
+//   components/orders/order-item-edit.tsx
+// Table: Alert, AuditLog, BusinessSettings, ClothInventory, Order, OrderHistory, OrderItem, POItem, PaymentInstallment, PurchaseOrder, StockMovement, User
+
 import { NextRequest, NextResponse, after } from 'next/server'
 import { prisma } from '@/lib/db'
 import { requireAnyPermission } from '@/lib/api-permissions'
@@ -25,6 +36,7 @@ const updateOrderItemSchema = z.object({
 /** The order was closed (delivered/cancelled) by a concurrent request. */
 class OrderClosedError extends Error {}
 
+// @functionlens:fn-5ea0a255c6133d4a
 /**
  * PATCH /api/orders/[id]/items/[itemId]
  *

@@ -1,3 +1,14 @@
+// @featuretrace:production — data access for Order, OrderHistory
+// Layer: service
+// Data flow: API PATCH /api/orders/{id}/items/{itemId}/status, PATCH /api/orders/{id}/status, POST /api/orders/{id}/split → syncOrderStatus → Order (reads, writes), OrderHistory (writes).
+// Related: app/api/orders/[id]/items/[itemId]/status/route.ts
+//   app/api/orders/[id]/split/route.ts
+//   app/api/orders/[id]/status/route.ts
+//   app/(dashboard)/orders/[id]/page.tsx
+//   app/(dashboard)/orders/production/page.tsx
+//   components/orders/item-status-control.tsx
+// Table: Order, OrderHistory
+
 /**
  * FEATURETRACE: Per-item production status
  *
@@ -111,6 +122,7 @@ export function checkItemStatusTransition(
   return { ok: false, status: 403, reason: 'Tailors can only move an item back one stage' }
 }
 
+// @functionlens:fn-cb1736366b43e6c2
 /**
  * Re-derive an order's status from its items inside a transaction (the caller holds lockOrder).
  * Closed orders and orders without production items are left alone. Writes a STATUS_UPDATE

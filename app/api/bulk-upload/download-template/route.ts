@@ -1,8 +1,16 @@
+// @featuretrace:bulk-upload — API GET /api/bulk-upload/download-template
+// Layer: router
+// Data flow: page /bulk-upload → GET /api/bulk-upload/download-template → AccessoryInventory, Alert, ClothInventory and 16 more.
+// Related: lib/excel-export.ts
+//   app/(dashboard)/bulk-upload/page.tsx
+// Table: AccessoryInventory, Alert, ClothInventory, Customer, DesignUpload, Expense, GarmentAccessory, GarmentPattern, Measurement, Order, OrderHistory, OrderItem, POItem, PaymentInstallment, PurchaseOrder, StockMovement, Supplier, SupplierPrice, User
+
 import { NextResponse } from 'next/server'
 import { requirePermission } from '@/lib/api-permissions'
 import { prisma } from '@/lib/db'
 import { buildExportWorkbook } from '@/lib/excel-export'
 
+// @functionlens:fn-255bafa2dfcbee9b
 /**
  * GET /api/bulk-upload/download-template
  * Generate and download Excel template with current data.

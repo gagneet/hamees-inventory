@@ -1,3 +1,14 @@
+// @featuretrace:orders — data access for Order, PaymentInstallment, PurchaseOrder
+// Layer: service
+// Data flow: API DELETE /api/installments/{id}, PATCH /api/installments/{id}, PATCH /api/orders/{id} and 8 more → installmentsPaid, lockOrder, lockPurchaseOrder and 1 more → Order (reads), PaymentInstallment (reads, writes), PurchaseOrder (reads).
+// Related: app/api/orders/[id]/items/[itemId]/route.ts
+//   app/api/orders/[id]/items/[itemId]/status/route.ts
+//   app/api/orders/[id]/payments/route.ts
+//   app/api/orders/[id]/route.ts
+//   app/api/orders/[id]/split/route.ts
+//   app/api/orders/route.ts
+// Table: Order, PaymentInstallment, PurchaseOrder
+
 /**
  * FEATURETRACE: Order money helpers shared by API routes
  *
@@ -49,6 +60,7 @@ type Db = AppPrismaClient | TransactionClient
 
 export { roundMoney }
 
+// @functionlens:fn-ffe38c8743ecd09c
 /** Money received through installments for an order (legacy-safe). */
 export async function installmentsPaid(db: Db, order: { id: string; advancePaid: number }): Promise<number> {
   const installments = await db.paymentInstallment.findMany({
@@ -66,6 +78,7 @@ export async function computeOrderBalance(
   return orderBalance(order.totalAmount, order.advancePaid, paid)
 }
 
+// @functionlens:fn-f9b2cf3225573617
 /**
  * When the advance changes, keep a legacy duplicate-advance installment equal to it so it is
  * still recognised (and excluded) by computeOrderBalance with the new advance.
@@ -85,11 +98,13 @@ export async function syncLegacyAdvanceInstallment(
   await tx.paymentInstallment.update({ where: { id: first.id }, data: { paidAmount: roundMoney(newAdvance) } })
 }
 
+// @functionlens:fn-8cb5b11d0367b102
 /** Row-lock an order until the transaction ends (serialises writers of its balance). */
 export async function lockOrder(tx: TransactionClient, orderId: string): Promise<void> {
   await tx.$queryRaw`SELECT "id" FROM "Order" WHERE "id" = ${orderId} FOR UPDATE`
 }
 
+// @functionlens:fn-39869c62bb1f8dcd
 /** Row-lock a purchase order until the transaction ends (serialises payments and receipts). */
 export async function lockPurchaseOrder(tx: TransactionClient, purchaseOrderId: string): Promise<void> {
   await tx.$queryRaw`SELECT "id" FROM "PurchaseOrder" WHERE "id" = ${purchaseOrderId} FOR UPDATE`

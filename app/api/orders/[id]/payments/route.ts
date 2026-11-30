@@ -1,3 +1,12 @@
+// @featuretrace:payments — API POST /api/orders/{id}/payments
+// Layer: router
+// Data flow: components/orders/record-payment-dialog.tsx → POST /api/orders/{id}/payments → BusinessSettings, Order, OrderHistory and 1 more.
+// Related: lib/authz.ts
+//   lib/settings.ts
+//   components/orders/record-payment-dialog.tsx
+//   lib/order-finance.ts
+// Table: BusinessSettings, Order, OrderHistory, PaymentInstallment
+
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { z } from 'zod'
@@ -24,6 +33,7 @@ class PaymentRejected extends Error {
   }
 }
 
+// @functionlens:fn-674fe8390caf85ea
 /**
  * POST /api/orders/[id]/payments
  * Record a single payment for an order (record_payment: OWNER/ADMIN)

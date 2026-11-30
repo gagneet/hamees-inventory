@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:measurements — API client for DELETE /api/customers/{id}/measurements/{measurementId}
+// Layer: frontend
+// Data flow: browser → DELETE /api/customers/{id}/measurements/{measurementId} → Customer, Measurement.
+// Related: app/api/customers/[id]/measurements/[measurementId]/route.ts
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
@@ -63,6 +67,7 @@ interface CustomerMeasurementsSectionProps {
   highlight?: string
 }
 
+// @functionlens:fn-b92867a64c801534
 export function CustomerMeasurementsSection({
   customerId,
   measurements,

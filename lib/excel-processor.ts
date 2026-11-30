@@ -1,3 +1,9 @@
+// @featuretrace:bulk-upload — data access for AccessoryInventory, ClothInventory, Customer and 4 more
+// Layer: service
+// Data flow: API POST /api/bulk-upload/process → insertOrUpdateRecord, processExcelUpload → AccessoryInventory (reads, writes), ClothInventory (reads, writes), Customer (reads, writes) and 4 more.
+// Related: app/api/bulk-upload/process/route.ts
+// Table: AccessoryInventory, ClothInventory, Customer, GarmentPattern, Measurement, Supplier, UploadHistory
+
 import { prisma } from '@/lib/db'
 import { getAppSettings } from '@/lib/settings'
 import { findCustomersByPhone } from '@/lib/phone-lookup'
@@ -29,6 +35,7 @@ interface ProcessOptions {
   skipErrors?: boolean // Continue processing even if some records fail
 }
 
+// @functionlens:fn-3199c5e6defecc45
 /**
  * Process Excel upload with safe-fail mechanism
  * - Validates all data before insertion

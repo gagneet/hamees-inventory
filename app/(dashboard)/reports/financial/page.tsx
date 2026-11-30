@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:reports — page /reports/financial
+// Layer: frontend
+// Data flow: page /reports/financial → GET /api/reports/financial → ClothInventory, Expense, Order and 1 more.
+// Related: app/api/reports/financial/route.ts
 
 /**
  * @featuretrace Financial Report
@@ -36,6 +40,7 @@ import {
 import { formatCurrency, currencySymbol } from '@/lib/utils'
 import { Money } from '@/components/ui/money'
 
+// @functionlens:fn-b3d807fced0e87b9
 export default function FinancialReportPage() {
   const [data, setData] = useState<any>(null)
   const [loading, setLoading] = useState(true)

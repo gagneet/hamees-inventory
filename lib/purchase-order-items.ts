@@ -1,3 +1,14 @@
+// @featuretrace:purchase-orders — data access for POItem, PurchaseOrder
+// Layer: service
+// Data flow: API GET /api/dashboard/enhanced-stats, GET /api/inventory/accessories/{id}, GET /api/inventory/cloth/{id} and 4 more → nextPoNumber, onOrderFor → POItem (reads), PurchaseOrder (reads).
+// Related: app/api/inventory/accessories/[id]/route.ts
+//   app/api/inventory/cloth/[id]/route.ts
+//   app/(dashboard)/inventory/accessories/[id]/page.tsx
+//   app/(dashboard)/inventory/cloth/[id]/page.tsx
+//   app/api/inventory/reorder/route.ts
+//   app/api/inventory/reorder/run/route.ts
+// Table: POItem, PurchaseOrder
+
 /**
  * FEATURETRACE: Purchase-order lines linked to inventory
  *
@@ -39,6 +50,7 @@ export function accessoryLineName(accessory: { name: string; color?: string | nu
   return `${accessory.name}${accessory.color?.trim() ? ` — ${accessory.color}` : ''} (${accessory.sku})`
 }
 
+// @functionlens:fn-6c8b1814c68c361a
 /** Outstanding quantity of one item on open purchase orders, with the POs it is on. */
 export async function onOrderFor(
   client: Pick<TransactionClient, 'pOItem'>,
@@ -78,6 +90,7 @@ export async function onOrderFor(
   }
 }
 
+// @functionlens:fn-158a710709faad7b
 /**
  * Next PO number for the year: PO-YYYY-NNNN. Takes the larger of the highest number already used this
  * year and the overall PO count, so gaps or cancelled POs never produce a duplicate.

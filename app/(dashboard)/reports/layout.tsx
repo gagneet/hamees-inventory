@@ -1,3 +1,8 @@
+// @featuretrace:reports — reports section layout and page guard
+// Layer: frontend
+// Data flow: /reports/* → requirePagePermission() → DashboardLayout.
+// Related: lib/page-guard.ts
+
 import DashboardLayout from '@/components/DashboardLayout'
 import { requirePagePermission } from '@/lib/page-guard'
 

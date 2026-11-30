@@ -1,3 +1,10 @@
+// @featuretrace:whatsapp — API POST /api/whatsapp/send
+// Layer: router
+// Data flow: components/orders/send-whatsapp-button.tsx → POST /api/whatsapp/send → Customer, Order.
+// Related: lib/authz.ts
+//   components/orders/send-whatsapp-button.tsx
+// Table: Customer, Order
+
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { requireAnyPermission } from '@/lib/api-permissions'
@@ -16,6 +23,7 @@ const sendMessageSchema = z.object({
   type: z.enum(['ORDER_CONFIRMATION', 'ORDER_READY', 'PAYMENT_REMINDER', 'CUSTOM']).optional(),
 })
 
+// @functionlens:fn-ba35331cfb23d0f8
 /**
  * POST /api/whatsapp/send
  * Sends a message to a customer about an order. Messages can only go to a customer (or the

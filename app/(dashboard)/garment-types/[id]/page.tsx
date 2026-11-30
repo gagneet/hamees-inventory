@@ -1,4 +1,8 @@
 'use client'
+// @featuretrace:garment-types — page /garment-types/{id}
+// Layer: frontend
+// Data flow: page /garment-types/{id} → DELETE /api/garment-patterns/{id}, GET /api/garment-patterns/{id} → GarmentPattern, OrderItem.
+// Related: app/api/garment-patterns/[id]/route.ts
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -49,6 +53,7 @@ interface GarmentPattern {
   }>
 }
 
+// @functionlens:fn-4bbfe847b1b7e995
 export default function GarmentTypeDetailPage({
   params,
 }: {
