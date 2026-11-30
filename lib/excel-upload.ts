@@ -1,4 +1,4 @@
-import ExcelJS from 'exceljs'
+import readXlsxFile from 'read-excel-file/node'
 import { prisma } from '@/lib/db'
 import { getAppSettings } from '@/lib/settings'
 import { normalizePhone } from '@/lib/phone'
@@ -319,15 +319,12 @@ export async function detectDuplicates(tableName: string, data: any[]): Promise<
 // ===== PARSE EXCEL FILE =====
 
 export async function parseExcelFile(buffer: ArrayBuffer | Buffer): Promise<ParsedSheet[]> {
-  const workbook = new ExcelJS.Workbook()
-  await workbook.xlsx.load(buffer as any)
+  const workbook = await readXlsxFile(buffer)
   const { phoneRegion } = await getAppSettings()
 
   const parsedSheets: ParsedSheet[] = []
 
-  for (const worksheet of workbook.worksheets) {
-    const sheetName = worksheet.name
-
+  for (const { sheet: sheetName, data } of workbook) {
     // Skip README and unknown sheets
     if (sheetName === 'README' || !sheetToTableMap[sheetName]) {
       continue
@@ -344,48 +341,39 @@ export async function parseExcelFile(buffer: ArrayBuffer | Buffer): Promise<Pars
     const rows: any[] = []
     const errors: Array<{ row: number; error: string; data: any }> = []
 
-    // Find header row (skip notes row if exists)
-    let headerRowIndex = 1
-    const firstRow = worksheet.getRow(1)
-    if (firstRow.getCell(1).value?.toString().startsWith('NOTE:')) {
-      headerRowIndex = 3 // Notes, empty, then header
-    }
+    // Header row: the first row, or row 3 when the sheet starts with a notes row (notes, empty, header)
+    const headerIndex = String(data[0]?.[0] ?? '').startsWith('NOTE:') ? 2 : 0
+    const fieldNames = (data[headerIndex] ?? []).map(cell =>
+      cell === null
+        ? ''
+        : toCamelCase(
+            // Map header to field name (remove (FK), (cm), etc.)
+            String(cell)
+              .replace(/ \(FK\)$/, '')
+              .replace(/ \(cm\)$/, '')
+              .replace(/ \(JSON\)$/, '')
+              .replace(/ \(Hashed\)$/, '')
+              .replace(/\s+/g, '')
+              .replace(/^ID$/, 'id')
+              .replace(/^Email$/, 'email')
+          )
+    )
 
-    const headerRow = worksheet.getRow(headerRowIndex)
-    const headers: string[] = []
-    headerRow.eachCell((cell, colNumber) => {
-      headers[colNumber] = cell.value?.toString() || ''
-    })
-
-    // Parse data rows
-    worksheet.eachRow((row, rowNumber) => {
-      if (rowNumber <= headerRowIndex) return // Skip header rows
-
+    for (let i = headerIndex + 1; i < data.length; i++) {
+      const rowNumber = i + 1 // 1-based spreadsheet row, as shown in Excel
       const rowData: any = {}
       let isEmpty = true
 
-      row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
-        const header = headers[colNumber]
-        if (!header) return
-
-        // Map header to field name (remove (FK), (cm), etc.)
-        const fieldName = header
-          .replace(/ \(FK\)$/, '')
-          .replace(/ \(cm\)$/, '')
-          .replace(/ \(JSON\)$/, '')
-          .replace(/ \(Hashed\)$/, '')
-          .replace(/\s+/g, '')
-          .replace(/^ID$/, 'id')
-          .replace(/^Email$/, 'email')
-
-        const value = cell.value
-        if (value !== null && value !== undefined && value !== '') {
+      data[i].forEach((value, col) => {
+        const fieldName = fieldNames[col]
+        if (!fieldName) return
+        if (value !== null && value !== '') {
           isEmpty = false
-          rowData[toCamelCase(fieldName)] = parseValue(value, fieldName)
+          rowData[fieldName] = parseValue(value, fieldName)
         }
       })
 
-      if (isEmpty) return // Skip empty rows
+      if (isEmpty) continue // Skip empty rows
 
       // Validate row data
       try {
@@ -393,7 +381,7 @@ export async function parseExcelFile(buffer: ArrayBuffer | Buffer): Promise<Pars
         const phoneError = normalizeRowPhone(tableName, validated as { phone?: unknown }, phoneRegion)
         if (phoneError) {
           errors.push({ row: rowNumber, error: `phone: ${phoneError}`, data: rowData })
-          return
+          continue
         }
         rows.push(validated)
       } catch (error) {
@@ -411,7 +399,7 @@ export async function parseExcelFile(buffer: ArrayBuffer | Buffer): Promise<Pars
           })
         }
       }
-    })
+    }
 
     parsedSheets.push({
       sheetName,
@@ -443,11 +431,6 @@ function parseValue(value: any, fieldName: string): any {
   // Handle Excel date objects
   if (value instanceof Date) {
     return value.toISOString()
-  }
-
-  // Handle rich text
-  if (typeof value === 'object' && 'richText' in value) {
-    return value.richText.map((rt: any) => rt.text).join('')
   }
 
   // Boolean fields

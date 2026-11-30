@@ -2,7 +2,7 @@ import { vi } from 'vitest'
 
 // Set required environment variables before any imports.
 // Database-backed integration tests only run when TEST_DATABASE_URL points at a disposable
-// database (see vitest.config.ts) — they must never run against the production database.
+// database (see vitest.config.mts) — they must never run against the production database.
 if (process.env.TEST_DATABASE_URL) {
   process.env.DATABASE_URL = process.env.TEST_DATABASE_URL
 }

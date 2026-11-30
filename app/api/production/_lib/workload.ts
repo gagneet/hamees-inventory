@@ -16,7 +16,7 @@
  */
 
 import type { Prisma } from '@prisma/client'
-import { shopStartOfDay } from '@/lib/locale'
+import { shopDaysUntil, shopStartOfDay } from '@/lib/locale'
 import { prisma } from '@/lib/db'
 import { ASSIGNABLE_TAILOR_ROLES } from '@/lib/permissions'
 import { PRODUCTION_ORDER_STATUSES } from '@/lib/authz'
@@ -70,12 +70,8 @@ export const workloadItemSelect = {
   },
 } satisfies Prisma.OrderItemSelect
 
-const MS_PER_DAY = 86_400_000
 
 /** Whole shop-local calendar days from `now` until `date` (negative once past). The server runs in UTC. */
-export function shopDaysUntil(date: Date, now: Date): number {
-  return Math.round((shopStartOfDay(date).getTime() - shopStartOfDay(now).getTime()) / MS_PER_DAY)
-}
 
 export function toWorkloadItem(raw: RawWorkloadItem, now: Date): WorkloadItem {
   const daysLeft = shopDaysUntil(raw.order.deliveryDate, now)

@@ -40,7 +40,7 @@ import {
   CalendarDays,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { shopStartOfDay } from '@/lib/locale'
+import { shopDaysUntil } from '@/lib/locale'
 import type { ProductionStage } from '@/lib/item-status'
 import { AssignTailorDialog } from '@/components/orders/assign-tailor-dialog'
 
@@ -148,11 +148,7 @@ const COLUMNS: {
 // ── Helpers ───────────────────────────────────────────────────────
 
 /** Shop-local calendar days until delivery, so the server render (UTC) and the browser agree. */
-function getDaysLeft(deliveryDate: string | Date): number {
-  const due = shopStartOfDay(deliveryDate).getTime()
-  const today = shopStartOfDay(new Date()).getTime()
-  return Math.round((due - today) / 86_400_000)
-}
+const getDaysLeft = (deliveryDate: string | Date) => shopDaysUntil(deliveryDate)
 
 function DeliveryBadge({ deliveryDate }: { deliveryDate: string | Date }) {
   const days = getDaysLeft(deliveryDate)

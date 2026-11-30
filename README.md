@@ -95,7 +95,7 @@ The deployment serves two audiences from one application: **`/` is the shop's pu
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 24 LTS
 - pnpm 10+
 - PostgreSQL 16
 - (Optional) PM2 for production process management
@@ -435,7 +435,6 @@ hamees/
 ├── ecosystem.config.js       # PM2 configuration
 ├── prisma.config.ts          # Prisma datasource configuration
 ├── next.config.ts            # Next.js configuration
-└── clean-build.sh            # Build helper script
 ```
 
 ---
@@ -533,7 +532,6 @@ pnpm db:seed          # Seed database with sample data
 pnpm db:studio        # Open Prisma Studio on port 5555
 pnpm db:reset         # Reset database and reseed
 
-./clean-build.sh      # Full clean build (removes .next, reinstalls if package.json changed)
 ```
 
 ---

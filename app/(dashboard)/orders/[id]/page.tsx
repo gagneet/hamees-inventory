@@ -431,8 +431,10 @@ export default async function OrderDetailPage({
                           )}
                           <div className="flex items-center gap-2">
                             <OrderItemDetailDialog
+                              canMove={canUpdateStatus && !isClosed && (seesAllOrders || item.assignedTailorId === actor.id)}
                               orderItem={{
                                 id: item.id,
+                                status: item.status,
                                 quantity: item.quantityOrdered,
                                 estimatedMeters: item.estimatedMeters,
                                 actualMetersUsed: item.actualMetersUsed || undefined,
@@ -483,6 +485,7 @@ export default async function OrderDetailPage({
                                   },
                                   history: history.map((h: OrderHistoryEntry) => ({
                                     id: h.id,
+                                    orderItemId: h.orderItemId || undefined,
                                     changeType: h.changeType,
                                     oldValue: h.oldValue || undefined,
                                     newValue: h.newValue || undefined,

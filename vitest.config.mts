@@ -8,10 +8,10 @@ import { resolve } from 'path'
 const DB_TEST_MARKER = /new PrismaClient\(|createPrismaClient\(|vi\.unmock\(\s*['"]@\/lib\/db['"]/
 function databaseBackedTests(dir = 'tests/integration'): string[] {
   try {
-    return readdirSync(resolve(__dirname, dir), { recursive: true, encoding: 'utf8' })
+    return readdirSync(resolve(import.meta.dirname, dir), { recursive: true, encoding: 'utf8' })
       .filter((file) => /\.test\.tsx?$/.test(file))
       .map((file) => `${dir}/${file.replaceAll('\\', '/')}`)
-      .filter((file) => DB_TEST_MARKER.test(readFileSync(resolve(__dirname, file), 'utf8')))
+      .filter((file) => DB_TEST_MARKER.test(readFileSync(resolve(import.meta.dirname, file), 'utf8')))
   } catch {
     return []
   }
@@ -41,7 +41,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': resolve(__dirname, '.'),
+      '@': resolve(import.meta.dirname, '.'),
     },
   },
 })

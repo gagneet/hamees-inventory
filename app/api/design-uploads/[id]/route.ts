@@ -9,7 +9,7 @@ import { safeHeaderFilename } from '@/lib/html-escape'
 const UPLOAD_DIR = resolve(process.cwd(), 'uploads', 'designs')
 
 // Only these types are ever served inline; anything else is forced to download.
-const INLINE_TYPES = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'])
+const INLINE_TYPES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'])
 
 /** Resolve a stored filename inside UPLOAD_DIR, rejecting anything that escapes it. */
 function storedFilePath(stored: string): string | null {
@@ -56,12 +56,15 @@ export async function GET(
 
       return new NextResponse(new Uint8Array(fileBuffer), {
         headers: {
-          'Content-Type': inline ? design.fileType : 'application/octet-stream',
+          // 'image/jpg' is accepted on upload but is not a registered type; browsers expect image/jpeg
+          'Content-Type': inline ? (design.fileType === 'image/jpg' ? 'image/jpeg' : design.fileType) : 'application/octet-stream',
           'Content-Disposition': `${inline ? 'inline' : 'attachment'}; filename="${filename}"; filename*=UTF-8''${encodeURIComponent(filename)}`,
           'Content-Length': fileBuffer.length.toString(),
           'X-Content-Type-Options': 'nosniff',
           'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox",
-          'Cache-Control': 'private, no-store',
+          // A stored design never changes under its id, so the browser may keep it (never a shared cache);
+          // thumbnails and re-opens then don't re-download multi-MB photos
+          'Cache-Control': 'private, max-age=86400, immutable',
         },
       })
     } catch (fileError) {

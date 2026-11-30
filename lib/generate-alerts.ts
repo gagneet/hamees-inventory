@@ -1,7 +1,7 @@
 import { prisma } from '@/lib/db'
 import { AlertType, AlertSeverity } from '@prisma/client'
 import { getAppSettings } from '@/lib/settings'
-import { formatCurrency, formatDate } from '@/lib/locale'
+import { formatCurrency, formatDate, shopDaysUntil } from '@/lib/locale'
 import { runReorderCheck, type ReorderRunResult } from '@/lib/reorder'
 
 /**
@@ -224,7 +224,7 @@ export async function generateStockAlerts() {
     // Process overdue orders
     for (const order of overdueOrders) {
       if (!overdueAlertsMap.has(order.id)) {
-        const daysOverdue = Math.floor((now.getTime() - order.deliveryDate.getTime()) / (1000 * 60 * 60 * 24))
+        const daysOverdue = shopDaysUntil(now, order.deliveryDate)
         await prisma.alert.create({
           data: {
             type: AlertType.ORDER_DELAYED,
@@ -284,7 +284,7 @@ export async function generateStockAlerts() {
     // Process pending payments (amounts use the configured currency)
     for (const order of pendingPaymentOrders) {
       if (!paymentAlertsMap.has(order.id)) {
-        const daysSinceDelivery = Math.floor((now.getTime() - order.deliveryDate.getTime()) / (1000 * 60 * 60 * 24))
+        const daysSinceDelivery = shopDaysUntil(now, order.deliveryDate)
         await prisma.alert.create({
           data: {
             type: AlertType.PAYMENT_REMINDER,
