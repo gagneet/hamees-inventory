@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { requireAnyPermission } from '@/lib/api-permissions'
 import { filterApiResponse } from '@/lib/api-filter-response'
+import { canViewField } from '@/lib/field-acl'
 import { hasPermission } from '@/lib/permissions'
 import { actorFromSession, requireOrderAccess } from '@/lib/authz'
 import { getAppSettings } from '@/lib/settings'
@@ -33,6 +34,51 @@ const orderEditSchema = z.object({
   tailorNotes: z.string().max(5000).nullish(),
   priority: z.enum(['NORMAL', 'URGENT']).optional(),
 })
+
+/**
+ * GET /api/orders/[id] — the order's pricing options and garments, for "Repeat last order"
+ * in the new-order form (components/orders/customer-selector.tsx). Requires `view_orders`
+ * and the order scope; financial fields are stripped per role.
+ */
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { session, error } = await requireAnyPermission(['view_orders'])
+  if (error) return error
+  const actor = actorFromSession(session)
+  if (!actor) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+  const { id } = await params
+  const denied = await requireOrderAccess(actor, id)
+  if (denied) return denied
+
+  const order = await prisma.order.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      orderNumber: true,
+      stitchingTier: true,
+      isHandStitched: true,
+      isFullCanvas: true,
+      isRushOrder: true,
+      hasComplexDesign: true,
+      additionalFittings: true,
+      hasPremiumLining: true,
+      fabricWastagePercent: true,
+      designerConsultationFee: true,
+      items: {
+        select: { garmentPatternId: true, clothInventoryId: true, bodyType: true, quantityOrdered: true },
+      },
+    },
+  })
+  if (!order) return NextResponse.json({ error: 'Order not found' }, { status: 404 })
+
+  // field-acl names the fee `designerFee`, so drop the column itself for restricted roles
+  const { designerConsultationFee, ...rest } = order
+  const visible = canViewField(actor.role, 'order', 'designerFee') ? { ...rest, designerConsultationFee } : rest
+  return NextResponse.json({ order: filterApiResponse(visible, actor.role, 'order') })
+}
 
 export async function PATCH(
   request: Request,
