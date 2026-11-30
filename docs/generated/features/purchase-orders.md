@@ -106,13 +106,13 @@ mindmap
 
 ## Calls to other groups
 
-- `GET /api/customers`
-- `GET /api/orders`
 - `GET /api/suppliers`
 - `GET /api/inventory/reorder`
+- `GET /api/customers`
+- `GET /api/orders`
 - `POST /api/inventory/reorder/run`
-- `GET /api/inventory/accessories`
 - `GET /api/inventory/cloth`
+- `GET /api/inventory/accessories`
 
 ## Gaps
 
@@ -135,13 +135,13 @@ Start with `repolens analyze --query purchase-orders`. If you add runtime teleme
 | `GET /api/purchase-orders/{id}` | feature endpoint | app/(dashboard)/purchase-orders/[id]/page.tsx:192 → GET /api/purchase-orders/{id} → app/api/purchase-orders/[id]/route.ts:67 → PurchaseOrder | the client and handler locations, then each store boundary | exact |
 | `DELETE /api/purchase-orders/{id}` | feature endpoint | app/(dashboard)/purchase-orders/[id]/page.tsx:368 → DELETE /api/purchase-orders/{id} → app/api/purchase-orders/[id]/route.ts:232 → Alert → AuditLog → BusinessSettings → POItem → PurchaseOrder | the client and handler locations, then each store boundary | exact |
 | `POST /api/purchase-orders` | feature endpoint | app/(dashboard)/purchase-orders/new/page.tsx:118 → components/dashboard/create-po-dialog.tsx:142 → POST /api/purchase-orders → app/api/purchase-orders/route.ts:168 → AccessoryInventory → Alert → AuditLog → BusinessSettings → ClothInventory → POItem → PurchaseOrder → Supplier | the client and handler locations, then each store boundary | exact |
-| `GET /api/customers` | outbound request | no static caller found → GET /api/customers → app/api/customers/route.ts:50 → BusinessSettings → Customer | the client and handler locations, then each store boundary | exact |
-| `GET /api/orders` | outbound request | no static caller found → GET /api/orders → app/api/orders/route.ts:101 → Order | the client and handler locations, then each store boundary | exact |
 | `GET /api/suppliers` | outbound request | app/(dashboard)/purchase-orders/new/page.tsx:99 → components/dashboard/create-po-dialog.tsx:97 → GET /api/suppliers → app/api/suppliers/route.ts:23 → Supplier | the client and handler locations, then each store boundary | exact |
 | `GET /api/inventory/reorder` | outbound request | no static caller found → GET /api/inventory/reorder → app/api/inventory/reorder/route.ts:44 → AccessoryInventory → BusinessSettings → ClothInventory → POItem → SupplierPrice | the client and handler locations, then each store boundary | exact |
+| `GET /api/customers` | outbound request | no static caller found → GET /api/customers → app/api/customers/route.ts:50 → BusinessSettings → Customer | the client and handler locations, then each store boundary | exact |
+| `GET /api/orders` | outbound request | no static caller found → GET /api/orders → app/api/orders/route.ts:101 → Order | the client and handler locations, then each store boundary | exact |
 | `POST /api/inventory/reorder/run` | outbound request | no static caller found → POST /api/inventory/reorder/run → app/api/inventory/reorder/run/route.ts:35 → AccessoryInventory → Alert → AuditLog → BusinessSettings → ClothInventory → POItem → PurchaseOrder → SupplierPrice | the client and handler locations, then each store boundary | exact |
-| `GET /api/inventory/accessories` | outbound request | app/(dashboard)/purchase-orders/[id]/page.tsx:234 → GET /api/inventory/accessories → app/api/inventory/accessories/route.ts:41 → AccessoryInventory | the client and handler locations, then each store boundary | exact |
 | `GET /api/inventory/cloth` | outbound request | app/(dashboard)/purchase-orders/[id]/page.tsx:224 → GET /api/inventory/cloth → app/api/inventory/cloth/route.ts:52 → ClothInventory | the client and handler locations, then each store boundary | exact |
+| `GET /api/inventory/accessories` | outbound request | app/(dashboard)/purchase-orders/[id]/page.tsx:234 → GET /api/inventory/accessories → app/api/inventory/accessories/route.ts:41 → AccessoryInventory | the client and handler locations, then each store boundary | exact |
 
 ## Not known from the source
 

@@ -584,23 +584,23 @@
     }
   ],
   "calls_to_other_groups": [
-    "GET /api/garment-patterns/{dynamic}/accessories",
-    "PATCH /api/customers/{dynamic}/measurements/{dynamic}",
-    "PATCH /api/installments/{dynamic}",
-    "GET /api/users",
     "POST /api/whatsapp/send",
-    "POST /api/production/assign",
-    "GET /api/inventory/cloth",
-    "GET /api/customers",
     "GET /api/design-uploads",
-    "DELETE /api/design-uploads/{dynamic}",
-    "POST /api/design-uploads",
     "GET /api/design-uploads/{dynamic}",
+    "PATCH /api/installments/{dynamic}",
+    "DELETE /api/design-uploads/{dynamic}",
+    "GET /api/inventory/cloth",
+    "GET /api/garment-patterns/{dynamic}/accessories",
     "GET /api/customers/{dynamic}/measurements",
-    "GET /api/inventory/accessories",
-    "GET /api/garment-patterns",
+    "PATCH /api/customers/{dynamic}/measurements/{dynamic}",
+    "POST /api/production/assign",
+    "POST /api/design-uploads",
+    "GET /api/users",
+    "GET /api/customers",
+    "GET /api/customers/{dynamic}",
     "POST /api/customers",
-    "GET /api/customers/{dynamic}"
+    "GET /api/inventory/accessories",
+    "GET /api/garment-patterns"
   ],
   "gaps": [
     {
@@ -1031,106 +1031,6 @@
         "first_check": "the client and handler locations, then each store boundary"
       },
       {
-        "request": "GET /api/garment-patterns/{id}/accessories",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "components/orders/order-item-detail-dialog.tsx:272",
-          "GET /api/garment-patterns/{id}/accessories",
-          "app/api/garment-patterns/[id]/accessories/route.ts:22",
-          "GarmentAccessory",
-          "GarmentPattern"
-        ],
-        "caller_locations": [
-          "components/orders/order-item-detail-dialog.tsx:272"
-        ],
-        "handler_locations": [
-          "app/api/garment-patterns/[id]/accessories/route.ts:22"
-        ],
-        "stores": [
-          "GarmentAccessory",
-          "GarmentPattern"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "PATCH /api/customers/{id}/measurements/{measurementId}",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "no static caller found",
-          "PATCH /api/customers/{id}/measurements/{measurementId}",
-          "app/api/customers/[id]/measurements/[measurementId]/route.ts:121",
-          "Customer",
-          "Measurement"
-        ],
-        "caller_locations": [],
-        "handler_locations": [
-          "app/api/customers/[id]/measurements/[measurementId]/route.ts:121"
-        ],
-        "stores": [
-          "Customer",
-          "Measurement"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "PATCH /api/installments/{id}",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "components/payment-installments.tsx:69",
-          "PATCH /api/installments/{id}",
-          "app/api/installments/[id]/route.ts:122",
-          "BusinessSettings",
-          "Order",
-          "PaymentInstallment"
-        ],
-        "caller_locations": [
-          "components/payment-installments.tsx:69"
-        ],
-        "handler_locations": [
-          "app/api/installments/[id]/route.ts:122"
-        ],
-        "stores": [
-          "BusinessSettings",
-          "Order",
-          "PaymentInstallment"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "GET /api/users",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "no static caller found",
-          "GET /api/users",
-          "app/api/users/route.ts:40",
-          "User"
-        ],
-        "caller_locations": [],
-        "handler_locations": [
-          "app/api/users/route.ts:40"
-        ],
-        "stores": [
-          "User"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
         "request": "POST /api/whatsapp/send",
         "direction": "outbound request",
         "served": true,
@@ -1155,90 +1055,6 @@
         "first_check": "the client and handler locations, then each store boundary"
       },
       {
-        "request": "POST /api/production/assign",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "no static caller found",
-          "POST /api/production/assign",
-          "app/api/production/assign/route.ts:34",
-          "AuditLog",
-          "OrderHistory",
-          "OrderItem",
-          "User"
-        ],
-        "caller_locations": [],
-        "handler_locations": [
-          "app/api/production/assign/route.ts:34"
-        ],
-        "stores": [
-          "AuditLog",
-          "OrderHistory",
-          "OrderItem",
-          "User"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "GET /api/inventory/cloth",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "app/(dashboard)/orders/new/page.tsx:243",
-          "app/(dashboard)/orders/page.tsx:148",
-          "components/orders/order-item-edit.tsx:89",
-          "GET /api/inventory/cloth",
-          "app/api/inventory/cloth/route.ts:52",
-          "ClothInventory"
-        ],
-        "caller_locations": [
-          "app/(dashboard)/orders/new/page.tsx:243",
-          "app/(dashboard)/orders/page.tsx:148",
-          "components/orders/order-item-edit.tsx:89"
-        ],
-        "handler_locations": [
-          "app/api/inventory/cloth/route.ts:52"
-        ],
-        "stores": [
-          "ClothInventory"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "GET /api/customers",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "app/(dashboard)/orders/new/page.tsx:207",
-          "components/command-palette.tsx:116",
-          "GET /api/customers",
-          "app/api/customers/route.ts:50",
-          "BusinessSettings",
-          "Customer"
-        ],
-        "caller_locations": [
-          "app/(dashboard)/orders/new/page.tsx:207",
-          "components/command-palette.tsx:116"
-        ],
-        "handler_locations": [
-          "app/api/customers/route.ts:50"
-        ],
-        "stores": [
-          "BusinessSettings",
-          "Customer"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
         "request": "GET /api/design-uploads",
         "direction": "outbound request",
         "served": true,
@@ -1254,56 +1070,6 @@
         ],
         "handler_locations": [
           "app/api/design-uploads/route.ts:71"
-        ],
-        "stores": [
-          "DesignUpload",
-          "OrderItem"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "DELETE /api/design-uploads/{id}",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "components/orders/order-item-detail-dialog.tsx:401",
-          "DELETE /api/design-uploads/{id}",
-          "app/api/design-uploads/[id]/route.ts:108",
-          "DesignUpload"
-        ],
-        "caller_locations": [
-          "components/orders/order-item-detail-dialog.tsx:401"
-        ],
-        "handler_locations": [
-          "app/api/design-uploads/[id]/route.ts:108"
-        ],
-        "stores": [
-          "DesignUpload"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "POST /api/design-uploads",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "components/orders/order-item-detail-dialog.tsx:370",
-          "POST /api/design-uploads",
-          "app/api/design-uploads/route.ts:125",
-          "DesignUpload",
-          "OrderItem"
-        ],
-        "caller_locations": [
-          "components/orders/order-item-detail-dialog.tsx:370"
-        ],
-        "handler_locations": [
-          "app/api/design-uploads/route.ts:125"
         ],
         "stores": [
           "DesignUpload",
@@ -1339,6 +1105,112 @@
         "first_check": "the client and handler locations, then each store boundary"
       },
       {
+        "request": "PATCH /api/installments/{id}",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "components/payment-installments.tsx:69",
+          "PATCH /api/installments/{id}",
+          "app/api/installments/[id]/route.ts:122",
+          "BusinessSettings",
+          "Order",
+          "PaymentInstallment"
+        ],
+        "caller_locations": [
+          "components/payment-installments.tsx:69"
+        ],
+        "handler_locations": [
+          "app/api/installments/[id]/route.ts:122"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Order",
+          "PaymentInstallment"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "DELETE /api/design-uploads/{id}",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "components/orders/order-item-detail-dialog.tsx:401",
+          "DELETE /api/design-uploads/{id}",
+          "app/api/design-uploads/[id]/route.ts:108",
+          "DesignUpload"
+        ],
+        "caller_locations": [
+          "components/orders/order-item-detail-dialog.tsx:401"
+        ],
+        "handler_locations": [
+          "app/api/design-uploads/[id]/route.ts:108"
+        ],
+        "stores": [
+          "DesignUpload"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/cloth",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/orders/new/page.tsx:243",
+          "app/(dashboard)/orders/page.tsx:148",
+          "components/orders/order-item-edit.tsx:89",
+          "GET /api/inventory/cloth",
+          "app/api/inventory/cloth/route.ts:52",
+          "ClothInventory"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/orders/new/page.tsx:243",
+          "app/(dashboard)/orders/page.tsx:148",
+          "components/orders/order-item-edit.tsx:89"
+        ],
+        "handler_locations": [
+          "app/api/inventory/cloth/route.ts:52"
+        ],
+        "stores": [
+          "ClothInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/garment-patterns/{id}/accessories",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "components/orders/order-item-detail-dialog.tsx:272",
+          "GET /api/garment-patterns/{id}/accessories",
+          "app/api/garment-patterns/[id]/accessories/route.ts:22",
+          "GarmentAccessory",
+          "GarmentPattern"
+        ],
+        "caller_locations": [
+          "components/orders/order-item-detail-dialog.tsx:272"
+        ],
+        "handler_locations": [
+          "app/api/garment-patterns/[id]/accessories/route.ts:22"
+        ],
+        "stores": [
+          "GarmentAccessory",
+          "GarmentPattern"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
         "request": "GET /api/customers/{id}/measurements",
         "direction": "outbound request",
         "served": true,
@@ -1358,6 +1230,184 @@
         "stores": [
           "Customer",
           "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "PATCH /api/customers/{id}/measurements/{measurementId}",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "PATCH /api/customers/{id}/measurements/{measurementId}",
+          "app/api/customers/[id]/measurements/[measurementId]/route.ts:121",
+          "Customer",
+          "Measurement"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/customers/[id]/measurements/[measurementId]/route.ts:121"
+        ],
+        "stores": [
+          "Customer",
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/production/assign",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "POST /api/production/assign",
+          "app/api/production/assign/route.ts:34",
+          "AuditLog",
+          "OrderHistory",
+          "OrderItem",
+          "User"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/production/assign/route.ts:34"
+        ],
+        "stores": [
+          "AuditLog",
+          "OrderHistory",
+          "OrderItem",
+          "User"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/design-uploads",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "components/orders/order-item-detail-dialog.tsx:370",
+          "POST /api/design-uploads",
+          "app/api/design-uploads/route.ts:125",
+          "DesignUpload",
+          "OrderItem"
+        ],
+        "caller_locations": [
+          "components/orders/order-item-detail-dialog.tsx:370"
+        ],
+        "handler_locations": [
+          "app/api/design-uploads/route.ts:125"
+        ],
+        "stores": [
+          "DesignUpload",
+          "OrderItem"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/users",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/users",
+          "app/api/users/route.ts:40",
+          "User"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/users/route.ts:40"
+        ],
+        "stores": [
+          "User"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/orders/new/page.tsx:207",
+          "components/command-palette.tsx:116",
+          "GET /api/customers",
+          "app/api/customers/route.ts:50",
+          "BusinessSettings",
+          "Customer"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/orders/new/page.tsx:207",
+          "components/command-palette.tsx:116"
+        ],
+        "handler_locations": [
+          "app/api/customers/route.ts:50"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers/{id}",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "components/orders/customer-selector.tsx:335",
+          "GET /api/customers/{id}",
+          "app/api/customers/[id]/route.ts:44",
+          "Customer"
+        ],
+        "caller_locations": [
+          "components/orders/customer-selector.tsx:335"
+        ],
+        "handler_locations": [
+          "app/api/customers/[id]/route.ts:44"
+        ],
+        "stores": [
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/customers",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "components/orders/customer-selector.tsx:110",
+          "POST /api/customers",
+          "app/api/customers/route.ts:151",
+          "BusinessSettings",
+          "Customer"
+        ],
+        "caller_locations": [
+          "components/orders/customer-selector.tsx:110"
+        ],
+        "handler_locations": [
+          "app/api/customers/route.ts:151"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer"
         ],
         "resolution": [
           "exact"
@@ -1406,56 +1456,6 @@
         ],
         "stores": [
           "GarmentPattern"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "POST /api/customers",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "components/orders/customer-selector.tsx:110",
-          "POST /api/customers",
-          "app/api/customers/route.ts:151",
-          "BusinessSettings",
-          "Customer"
-        ],
-        "caller_locations": [
-          "components/orders/customer-selector.tsx:110"
-        ],
-        "handler_locations": [
-          "app/api/customers/route.ts:151"
-        ],
-        "stores": [
-          "BusinessSettings",
-          "Customer"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "GET /api/customers/{id}",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "components/orders/customer-selector.tsx:335",
-          "GET /api/customers/{id}",
-          "app/api/customers/[id]/route.ts:44",
-          "Customer"
-        ],
-        "caller_locations": [
-          "components/orders/customer-selector.tsx:335"
-        ],
-        "handler_locations": [
-          "app/api/customers/[id]/route.ts:44"
-        ],
-        "stores": [
-          "Customer"
         ],
         "resolution": [
           "exact"

@@ -315,13 +315,13 @@
     }
   ],
   "calls_to_other_groups": [
-    "GET /api/customers",
-    "GET /api/orders",
     "GET /api/suppliers",
     "GET /api/inventory/reorder",
+    "GET /api/customers",
+    "GET /api/orders",
     "POST /api/inventory/reorder/run",
-    "GET /api/inventory/accessories",
-    "GET /api/inventory/cloth"
+    "GET /api/inventory/cloth",
+    "GET /api/inventory/accessories"
   ],
   "gaps": [
     {
@@ -544,52 +544,6 @@
         "first_check": "the client and handler locations, then each store boundary"
       },
       {
-        "request": "GET /api/customers",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "no static caller found",
-          "GET /api/customers",
-          "app/api/customers/route.ts:50",
-          "BusinessSettings",
-          "Customer"
-        ],
-        "caller_locations": [],
-        "handler_locations": [
-          "app/api/customers/route.ts:50"
-        ],
-        "stores": [
-          "BusinessSettings",
-          "Customer"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "GET /api/orders",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "no static caller found",
-          "GET /api/orders",
-          "app/api/orders/route.ts:101",
-          "Order"
-        ],
-        "caller_locations": [],
-        "handler_locations": [
-          "app/api/orders/route.ts:101"
-        ],
-        "stores": [
-          "Order"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
         "request": "GET /api/suppliers",
         "direction": "outbound request",
         "served": true,
@@ -646,6 +600,52 @@
         "first_check": "the client and handler locations, then each store boundary"
       },
       {
+        "request": "GET /api/customers",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/customers",
+          "app/api/customers/route.ts:50",
+          "BusinessSettings",
+          "Customer"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/customers/route.ts:50"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/orders",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/orders",
+          "app/api/orders/route.ts:101",
+          "Order"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/orders/route.ts:101"
+        ],
+        "stores": [
+          "Order"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
         "request": "POST /api/inventory/reorder/run",
         "direction": "outbound request",
         "served": true,
@@ -682,30 +682,6 @@
         "first_check": "the client and handler locations, then each store boundary"
       },
       {
-        "request": "GET /api/inventory/accessories",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "app/(dashboard)/purchase-orders/[id]/page.tsx:234",
-          "GET /api/inventory/accessories",
-          "app/api/inventory/accessories/route.ts:41",
-          "AccessoryInventory"
-        ],
-        "caller_locations": [
-          "app/(dashboard)/purchase-orders/[id]/page.tsx:234"
-        ],
-        "handler_locations": [
-          "app/api/inventory/accessories/route.ts:41"
-        ],
-        "stores": [
-          "AccessoryInventory"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
         "request": "GET /api/inventory/cloth",
         "direction": "outbound request",
         "served": true,
@@ -723,6 +699,30 @@
         ],
         "stores": [
           "ClothInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/accessories",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:234",
+          "GET /api/inventory/accessories",
+          "app/api/inventory/accessories/route.ts:41",
+          "AccessoryInventory"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:234"
+        ],
+        "handler_locations": [
+          "app/api/inventory/accessories/route.ts:41"
+        ],
+        "stores": [
+          "AccessoryInventory"
         ],
         "resolution": [
           "exact"

@@ -42,13 +42,13 @@ None found.
 
 ## Calls to other groups
 
-- `GET /api/garment-patterns`
 - `GET /api/customers`
 - `GET /api/orders`
-- `GET /api/garment-patterns/{dynamic}`
+- `GET /api/garment-patterns`
 - `DELETE /api/garment-patterns/{dynamic}`
-- `POST /api/garment-patterns`
+- `GET /api/garment-patterns/{dynamic}`
 - `GET /api/inventory/accessories`
+- `POST /api/garment-patterns`
 - `PATCH /api/garment-patterns/{dynamic}`
 
 ## Gaps
@@ -63,13 +63,13 @@ Start with `repolens analyze --query garment-types`. If you add runtime telemetr
 
 | Request | Direction | Static chain | First check | Resolution |
 |---|---|---|---|---|
-| `GET /api/garment-patterns` | outbound request | app/(dashboard)/garment-types/page.tsx:67 → GET /api/garment-patterns → app/api/garment-patterns/route.ts:52 → GarmentPattern | the client and handler locations, then each store boundary | exact |
 | `GET /api/customers` | outbound request | no static caller found → GET /api/customers → app/api/customers/route.ts:50 → BusinessSettings → Customer | the client and handler locations, then each store boundary | exact |
 | `GET /api/orders` | outbound request | no static caller found → GET /api/orders → app/api/orders/route.ts:101 → Order | the client and handler locations, then each store boundary | exact |
-| `GET /api/garment-patterns/{id}` | outbound request | app/(dashboard)/garment-types/[id]/edit/page.tsx:96 → app/(dashboard)/garment-types/[id]/page.tsx:82 → GET /api/garment-patterns/{id} → app/api/garment-patterns/[id]/route.ts:53 → GarmentPattern | the client and handler locations, then each store boundary | exact |
+| `GET /api/garment-patterns` | outbound request | app/(dashboard)/garment-types/page.tsx:67 → GET /api/garment-patterns → app/api/garment-patterns/route.ts:52 → GarmentPattern | the client and handler locations, then each store boundary | exact |
 | `DELETE /api/garment-patterns/{id}` | outbound request | app/(dashboard)/garment-types/[id]/page.tsx:108 → DELETE /api/garment-patterns/{id} → app/api/garment-patterns/[id]/route.ts:183 → GarmentPattern → OrderItem | the client and handler locations, then each store boundary | exact |
-| `POST /api/garment-patterns` | outbound request | app/(dashboard)/garment-types/new/page.tsx:90 → POST /api/garment-patterns → app/api/garment-patterns/route.ts:88 → GarmentPattern | the client and handler locations, then each store boundary | exact |
+| `GET /api/garment-patterns/{id}` | outbound request | app/(dashboard)/garment-types/[id]/edit/page.tsx:96 → app/(dashboard)/garment-types/[id]/page.tsx:82 → GET /api/garment-patterns/{id} → app/api/garment-patterns/[id]/route.ts:53 → GarmentPattern | the client and handler locations, then each store boundary | exact |
 | `GET /api/inventory/accessories` | outbound request | app/(dashboard)/garment-types/[id]/edit/page.tsx:83 → app/(dashboard)/garment-types/new/page.tsx:77 → GET /api/inventory/accessories → app/api/inventory/accessories/route.ts:41 → AccessoryInventory | the client and handler locations, then each store boundary | exact |
+| `POST /api/garment-patterns` | outbound request | app/(dashboard)/garment-types/new/page.tsx:90 → POST /api/garment-patterns → app/api/garment-patterns/route.ts:88 → GarmentPattern | the client and handler locations, then each store boundary | exact |
 | `PATCH /api/garment-patterns/{id}` | outbound request | app/(dashboard)/garment-types/[id]/edit/page.tsx:138 → PATCH /api/garment-patterns/{id} → app/api/garment-patterns/[id]/route.ts:100 → GarmentAccessory → GarmentPattern | the client and handler locations, then each store boundary | exact |
 
 ## Not known from the source

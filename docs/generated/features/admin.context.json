@@ -149,9 +149,9 @@
     }
   ],
   "calls_to_other_groups": [
+    "PUT /api/settings",
     "GET /api/customers",
-    "GET /api/orders",
-    "PUT /api/settings"
+    "GET /api/orders"
   ],
   "gaps": [
     {
@@ -266,6 +266,40 @@
         "first_check": "the client and handler locations, then each store boundary"
       },
       {
+        "request": "PUT /api/settings",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "PUT /api/settings",
+          "app/api/settings/route.ts:138",
+          "AccessoryInventory",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "Expense",
+          "Order",
+          "PurchaseOrder"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/settings/route.ts:138"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "Expense",
+          "Order",
+          "PurchaseOrder"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
         "request": "GET /api/customers",
         "direction": "outbound request",
         "served": true,
@@ -305,40 +339,6 @@
         ],
         "stores": [
           "Order"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
-      {
-        "request": "PUT /api/settings",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "no static caller found",
-          "PUT /api/settings",
-          "app/api/settings/route.ts:138",
-          "AccessoryInventory",
-          "AuditLog",
-          "BusinessSettings",
-          "ClothInventory",
-          "Expense",
-          "Order",
-          "PurchaseOrder"
-        ],
-        "caller_locations": [],
-        "handler_locations": [
-          "app/api/settings/route.ts:138"
-        ],
-        "stores": [
-          "AccessoryInventory",
-          "AuditLog",
-          "BusinessSettings",
-          "ClothInventory",
-          "Expense",
-          "Order",
-          "PurchaseOrder"
         ],
         "resolution": [
           "exact"

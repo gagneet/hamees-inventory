@@ -42,13 +42,13 @@
   ],
   "stores": [],
   "calls_to_other_groups": [
-    "GET /api/garment-patterns",
     "GET /api/customers",
     "GET /api/orders",
-    "GET /api/garment-patterns/{dynamic}",
+    "GET /api/garment-patterns",
     "DELETE /api/garment-patterns/{dynamic}",
-    "POST /api/garment-patterns",
+    "GET /api/garment-patterns/{dynamic}",
     "GET /api/inventory/accessories",
+    "POST /api/garment-patterns",
     "PATCH /api/garment-patterns/{dynamic}"
   ],
   "gaps": [],
@@ -56,30 +56,6 @@
     "mode": "static guidance; no code or production instrumentation is installed",
     "impact_query": "repolens analyze --query garment-types",
     "traces": [
-      {
-        "request": "GET /api/garment-patterns",
-        "direction": "outbound request",
-        "served": true,
-        "static_chain": [
-          "app/(dashboard)/garment-types/page.tsx:67",
-          "GET /api/garment-patterns",
-          "app/api/garment-patterns/route.ts:52",
-          "GarmentPattern"
-        ],
-        "caller_locations": [
-          "app/(dashboard)/garment-types/page.tsx:67"
-        ],
-        "handler_locations": [
-          "app/api/garment-patterns/route.ts:52"
-        ],
-        "stores": [
-          "GarmentPattern"
-        ],
-        "resolution": [
-          "exact"
-        ],
-        "first_check": "the client and handler locations, then each store boundary"
-      },
       {
         "request": "GET /api/customers",
         "direction": "outbound request",
@@ -127,22 +103,20 @@
         "first_check": "the client and handler locations, then each store boundary"
       },
       {
-        "request": "GET /api/garment-patterns/{id}",
+        "request": "GET /api/garment-patterns",
         "direction": "outbound request",
         "served": true,
         "static_chain": [
-          "app/(dashboard)/garment-types/[id]/edit/page.tsx:96",
-          "app/(dashboard)/garment-types/[id]/page.tsx:82",
-          "GET /api/garment-patterns/{id}",
-          "app/api/garment-patterns/[id]/route.ts:53",
+          "app/(dashboard)/garment-types/page.tsx:67",
+          "GET /api/garment-patterns",
+          "app/api/garment-patterns/route.ts:52",
           "GarmentPattern"
         ],
         "caller_locations": [
-          "app/(dashboard)/garment-types/[id]/edit/page.tsx:96",
-          "app/(dashboard)/garment-types/[id]/page.tsx:82"
+          "app/(dashboard)/garment-types/page.tsx:67"
         ],
         "handler_locations": [
-          "app/api/garment-patterns/[id]/route.ts:53"
+          "app/api/garment-patterns/route.ts:52"
         ],
         "stores": [
           "GarmentPattern"
@@ -179,20 +153,22 @@
         "first_check": "the client and handler locations, then each store boundary"
       },
       {
-        "request": "POST /api/garment-patterns",
+        "request": "GET /api/garment-patterns/{id}",
         "direction": "outbound request",
         "served": true,
         "static_chain": [
-          "app/(dashboard)/garment-types/new/page.tsx:90",
-          "POST /api/garment-patterns",
-          "app/api/garment-patterns/route.ts:88",
+          "app/(dashboard)/garment-types/[id]/edit/page.tsx:96",
+          "app/(dashboard)/garment-types/[id]/page.tsx:82",
+          "GET /api/garment-patterns/{id}",
+          "app/api/garment-patterns/[id]/route.ts:53",
           "GarmentPattern"
         ],
         "caller_locations": [
-          "app/(dashboard)/garment-types/new/page.tsx:90"
+          "app/(dashboard)/garment-types/[id]/edit/page.tsx:96",
+          "app/(dashboard)/garment-types/[id]/page.tsx:82"
         ],
         "handler_locations": [
-          "app/api/garment-patterns/route.ts:88"
+          "app/api/garment-patterns/[id]/route.ts:53"
         ],
         "stores": [
           "GarmentPattern"
@@ -222,6 +198,30 @@
         ],
         "stores": [
           "AccessoryInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/garment-patterns",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/garment-types/new/page.tsx:90",
+          "POST /api/garment-patterns",
+          "app/api/garment-patterns/route.ts:88",
+          "GarmentPattern"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/garment-types/new/page.tsx:90"
+        ],
+        "handler_locations": [
+          "app/api/garment-patterns/route.ts:88"
+        ],
+        "stores": [
+          "GarmentPattern"
         ],
         "resolution": [
           "exact"

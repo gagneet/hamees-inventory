@@ -49,6 +49,10 @@ concurrency:
 
 env:
   REPOLENS_SHA: 30593c8b98fd22af7be1dd1ccf27e4046b13cfbb # repository-lens 0.3.0 (PR #24)
+  # repolens 0.3.0 orders some lists in docs/generated/features/ by set iteration, so the
+  # output changes with Python's per-process string hash seed. A fixed seed makes it stable;
+  # the committed docs were generated with the same one. Drop this once upstream sorts them.
+  PYTHONHASHSEED: "0"
 
 jobs:
   repolens:

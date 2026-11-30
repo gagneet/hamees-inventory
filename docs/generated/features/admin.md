@@ -66,9 +66,9 @@ mindmap
 
 ## Calls to other groups
 
+- `PUT /api/settings`
 - `GET /api/customers`
 - `GET /api/orders`
-- `PUT /api/settings`
 
 ## Gaps
 
@@ -88,9 +88,9 @@ Start with `repolens analyze --query admin`. If you add runtime telemetry, carry
 | `PATCH /api/admin/users/{id}` | feature endpoint | components/admin/users-manager.tsx:145 → components/admin/users-manager.tsx:172 → PATCH /api/admin/users/{id} → app/api/admin/users/[id]/route.ts:73 → AuditLog → User | the client and handler locations, then each store boundary | exact |
 | `POST /api/admin/users` | feature endpoint | components/admin/users-manager.tsx:117 → POST /api/admin/users → app/api/admin/users/route.ts:61 → AuditLog → User | the client and handler locations, then each store boundary | exact |
 | `GET /api/admin/users` | feature endpoint | components/admin/users-manager.tsx:92 → GET /api/admin/users → app/api/admin/users/route.ts:33 → User | the client and handler locations, then each store boundary | exact |
+| `PUT /api/settings` | outbound request | no static caller found → PUT /api/settings → app/api/settings/route.ts:138 → AccessoryInventory → AuditLog → BusinessSettings → ClothInventory → Expense → Order → PurchaseOrder | the client and handler locations, then each store boundary | exact |
 | `GET /api/customers` | outbound request | no static caller found → GET /api/customers → app/api/customers/route.ts:50 → BusinessSettings → Customer | the client and handler locations, then each store boundary | exact |
 | `GET /api/orders` | outbound request | no static caller found → GET /api/orders → app/api/orders/route.ts:101 → Order | the client and handler locations, then each store boundary | exact |
-| `PUT /api/settings` | outbound request | no static caller found → PUT /api/settings → app/api/settings/route.ts:138 → AccessoryInventory → AuditLog → BusinessSettings → ClothInventory → Expense → Order → PurchaseOrder | the client and handler locations, then each store boundary | exact |
 
 ## Not known from the source
 

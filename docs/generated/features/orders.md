@@ -166,23 +166,23 @@ mindmap
 
 ## Calls to other groups
 
-- `GET /api/garment-patterns/{dynamic}/accessories`
-- `PATCH /api/customers/{dynamic}/measurements/{dynamic}`
-- `PATCH /api/installments/{dynamic}`
-- `GET /api/users`
 - `POST /api/whatsapp/send`
-- `POST /api/production/assign`
-- `GET /api/inventory/cloth`
-- `GET /api/customers`
 - `GET /api/design-uploads`
-- `DELETE /api/design-uploads/{dynamic}`
-- `POST /api/design-uploads`
 - `GET /api/design-uploads/{dynamic}`
+- `PATCH /api/installments/{dynamic}`
+- `DELETE /api/design-uploads/{dynamic}`
+- `GET /api/inventory/cloth`
+- `GET /api/garment-patterns/{dynamic}/accessories`
 - `GET /api/customers/{dynamic}/measurements`
+- `PATCH /api/customers/{dynamic}/measurements/{dynamic}`
+- `POST /api/production/assign`
+- `POST /api/design-uploads`
+- `GET /api/users`
+- `GET /api/customers`
+- `GET /api/customers/{dynamic}`
+- `POST /api/customers`
 - `GET /api/inventory/accessories`
 - `GET /api/garment-patterns`
-- `POST /api/customers`
-- `GET /api/customers/{dynamic}`
 
 ## Gaps
 
@@ -211,23 +211,23 @@ Start with `repolens analyze --query orders`. If you add runtime telemetry, carr
 | `POST /api/orders` | feature endpoint | app/(dashboard)/orders/new/page.tsx:615 → POST /api/orders → app/api/orders/route.ts:335 → AccessoryInventory → AccessoryStockMovement → Alert → AuditLog → BusinessSettings → ClothInventory → Customer → CustomerEnquiry → GarmentPattern → Measurement → Order → POItem → PurchaseOrder → StockMovement → User | the client and handler locations, then each store boundary | exact |
 | `PATCH /api/orders/{id}` | feature endpoint | components/orders/order-actions.tsx:216 → components/orders/order-actions.tsx:253 → PATCH /api/orders/{id} → app/api/orders/[id]/route.ts:103 → BusinessSettings → Order → OrderHistory → PaymentInstallment | the client and handler locations, then each store boundary | exact |
 | `POST /api/orders/{id}/split` | feature endpoint | components/orders/split-order-dialog.tsx:129 → POST /api/orders/{id}/split → app/api/orders/[id]/split/route.ts:89 → AccessoryStockMovement → BusinessSettings → Order → OrderHistory → OrderItem → PaymentInstallment | the client and handler locations, then each store boundary | exact |
-| `GET /api/garment-patterns/{id}/accessories` | outbound request | components/orders/order-item-detail-dialog.tsx:272 → GET /api/garment-patterns/{id}/accessories → app/api/garment-patterns/[id]/accessories/route.ts:22 → GarmentAccessory → GarmentPattern | the client and handler locations, then each store boundary | exact |
-| `PATCH /api/customers/{id}/measurements/{measurementId}` | outbound request | no static caller found → PATCH /api/customers/{id}/measurements/{measurementId} → app/api/customers/[id]/measurements/[measurementId]/route.ts:121 → Customer → Measurement | the client and handler locations, then each store boundary | exact |
-| `PATCH /api/installments/{id}` | outbound request | components/payment-installments.tsx:69 → PATCH /api/installments/{id} → app/api/installments/[id]/route.ts:122 → BusinessSettings → Order → PaymentInstallment | the client and handler locations, then each store boundary | exact |
-| `GET /api/users` | outbound request | no static caller found → GET /api/users → app/api/users/route.ts:40 → User | the client and handler locations, then each store boundary | exact |
 | `POST /api/whatsapp/send` | outbound request | no static caller found → POST /api/whatsapp/send → app/api/whatsapp/send/route.ts:32 → Customer → Order | the client and handler locations, then each store boundary | exact |
-| `POST /api/production/assign` | outbound request | no static caller found → POST /api/production/assign → app/api/production/assign/route.ts:34 → AuditLog → OrderHistory → OrderItem → User | the client and handler locations, then each store boundary | exact |
-| `GET /api/inventory/cloth` | outbound request | app/(dashboard)/orders/new/page.tsx:243 → app/(dashboard)/orders/page.tsx:148 → components/orders/order-item-edit.tsx:89 → GET /api/inventory/cloth → app/api/inventory/cloth/route.ts:52 → ClothInventory | the client and handler locations, then each store boundary | exact |
-| `GET /api/customers` | outbound request | app/(dashboard)/orders/new/page.tsx:207 → components/command-palette.tsx:116 → GET /api/customers → app/api/customers/route.ts:50 → BusinessSettings → Customer | the client and handler locations, then each store boundary | exact |
 | `GET /api/design-uploads` | outbound request | components/orders/order-item-detail-dialog.tsx:260 → GET /api/design-uploads → app/api/design-uploads/route.ts:71 → DesignUpload → OrderItem | the client and handler locations, then each store boundary | exact |
-| `DELETE /api/design-uploads/{id}` | outbound request | components/orders/order-item-detail-dialog.tsx:401 → DELETE /api/design-uploads/{id} → app/api/design-uploads/[id]/route.ts:108 → DesignUpload | the client and handler locations, then each store boundary | exact |
-| `POST /api/design-uploads` | outbound request | components/orders/order-item-detail-dialog.tsx:370 → POST /api/design-uploads → app/api/design-uploads/route.ts:125 → DesignUpload → OrderItem | the client and handler locations, then each store boundary | exact |
 | `GET /api/design-uploads/{id}` | outbound request | components/orders/order-item-detail-dialog.tsx:1023 → GET /api/design-uploads/{id} → app/api/design-uploads/[id]/route.ts:45 → DesignUpload | the client and handler locations, then each store boundary | exact |
+| `PATCH /api/installments/{id}` | outbound request | components/payment-installments.tsx:69 → PATCH /api/installments/{id} → app/api/installments/[id]/route.ts:122 → BusinessSettings → Order → PaymentInstallment | the client and handler locations, then each store boundary | exact |
+| `DELETE /api/design-uploads/{id}` | outbound request | components/orders/order-item-detail-dialog.tsx:401 → DELETE /api/design-uploads/{id} → app/api/design-uploads/[id]/route.ts:108 → DesignUpload | the client and handler locations, then each store boundary | exact |
+| `GET /api/inventory/cloth` | outbound request | app/(dashboard)/orders/new/page.tsx:243 → app/(dashboard)/orders/page.tsx:148 → components/orders/order-item-edit.tsx:89 → GET /api/inventory/cloth → app/api/inventory/cloth/route.ts:52 → ClothInventory | the client and handler locations, then each store boundary | exact |
+| `GET /api/garment-patterns/{id}/accessories` | outbound request | components/orders/order-item-detail-dialog.tsx:272 → GET /api/garment-patterns/{id}/accessories → app/api/garment-patterns/[id]/accessories/route.ts:22 → GarmentAccessory → GarmentPattern | the client and handler locations, then each store boundary | exact |
 | `GET /api/customers/{id}/measurements` | outbound request | components/orders/add-order-item-measurement-dialog.tsx:171 → GET /api/customers/{id}/measurements → app/api/customers/[id]/measurements/route.ts:56 → Customer → Measurement | the client and handler locations, then each store boundary | exact |
+| `PATCH /api/customers/{id}/measurements/{measurementId}` | outbound request | no static caller found → PATCH /api/customers/{id}/measurements/{measurementId} → app/api/customers/[id]/measurements/[measurementId]/route.ts:121 → Customer → Measurement | the client and handler locations, then each store boundary | exact |
+| `POST /api/production/assign` | outbound request | no static caller found → POST /api/production/assign → app/api/production/assign/route.ts:34 → AuditLog → OrderHistory → OrderItem → User | the client and handler locations, then each store boundary | exact |
+| `POST /api/design-uploads` | outbound request | components/orders/order-item-detail-dialog.tsx:370 → POST /api/design-uploads → app/api/design-uploads/route.ts:125 → DesignUpload → OrderItem | the client and handler locations, then each store boundary | exact |
+| `GET /api/users` | outbound request | no static caller found → GET /api/users → app/api/users/route.ts:40 → User | the client and handler locations, then each store boundary | exact |
+| `GET /api/customers` | outbound request | app/(dashboard)/orders/new/page.tsx:207 → components/command-palette.tsx:116 → GET /api/customers → app/api/customers/route.ts:50 → BusinessSettings → Customer | the client and handler locations, then each store boundary | exact |
+| `GET /api/customers/{id}` | outbound request | components/orders/customer-selector.tsx:335 → GET /api/customers/{id} → app/api/customers/[id]/route.ts:44 → Customer | the client and handler locations, then each store boundary | exact |
+| `POST /api/customers` | outbound request | components/orders/customer-selector.tsx:110 → POST /api/customers → app/api/customers/route.ts:151 → BusinessSettings → Customer | the client and handler locations, then each store boundary | exact |
 | `GET /api/inventory/accessories` | outbound request | app/(dashboard)/orders/new/page.tsx:261 → GET /api/inventory/accessories → app/api/inventory/accessories/route.ts:41 → AccessoryInventory | the client and handler locations, then each store boundary | exact |
 | `GET /api/garment-patterns` | outbound request | app/(dashboard)/orders/new/page.tsx:225 → GET /api/garment-patterns → app/api/garment-patterns/route.ts:52 → GarmentPattern | the client and handler locations, then each store boundary | exact |
-| `POST /api/customers` | outbound request | components/orders/customer-selector.tsx:110 → POST /api/customers → app/api/customers/route.ts:151 → BusinessSettings → Customer | the client and handler locations, then each store boundary | exact |
-| `GET /api/customers/{id}` | outbound request | components/orders/customer-selector.tsx:335 → GET /api/customers/{id} → app/api/customers/[id]/route.ts:44 → Customer | the client and handler locations, then each store boundary | exact |
 
 ## Not known from the source
 
