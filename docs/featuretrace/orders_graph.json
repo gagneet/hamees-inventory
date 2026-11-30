@@ -1,0 +1,966 @@
+{
+  "tag": "orders",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 17,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/orders/[id]/page.tsx",
+      "tag": "orders",
+      "layer": "frontend",
+      "description": "page /orders/{id}",
+      "data_flow": "page /orders/{id} → server getAppSettings, queries in this file → BusinessSettings, Order.",
+      "related": [
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/(dashboard)/orders/new/page.tsx",
+      "tag": "orders",
+      "layer": "frontend",
+      "description": "page /orders/new",
+      "data_flow": "page /orders/new → GET /api/customers, GET /api/garment-patterns, GET /api/inventory/accessories and 2 more → AccessoryInventory, AccessoryStockMovement, Alert and 12 more.",
+      "related": [
+        "app/api/orders/route.ts",
+        "app/api/customers/route.ts",
+        "app/api/garment-patterns/route.ts",
+        "app/api/inventory/accessories/route.ts",
+        "app/api/inventory/cloth/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/orders/page.tsx",
+      "tag": "orders",
+      "layer": "frontend",
+      "description": "page /orders",
+      "data_flow": "page /orders → GET /api/inventory/cloth, GET /api/orders → ClothInventory, Order.",
+      "related": [
+        "app/api/orders/route.ts",
+        "app/api/inventory/cloth/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/api/design-uploads/[id]/route.ts",
+      "tag": "orders",
+      "layer": "router",
+      "description": "API GET, DELETE /api/design-uploads/{id}",
+      "data_flow": "components/orders/order-item-detail-dialog.tsx → GET, DELETE /api/design-uploads/{id} → DesignUpload.",
+      "related": [
+        "components/orders/order-item-detail-dialog.tsx",
+        "lib/authz.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "DesignUpload"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/design-uploads/route.ts",
+      "tag": "orders",
+      "layer": "router",
+      "description": "API GET, POST /api/design-uploads",
+      "data_flow": "components/orders/order-item-detail-dialog.tsx → GET, POST /api/design-uploads → DesignUpload, OrderItem.",
+      "related": [
+        "components/orders/order-item-detail-dialog.tsx",
+        "lib/authz.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "DesignUpload",
+        "OrderItem"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/excel/submit-order/route.ts",
+      "tag": "orders",
+      "layer": "router",
+      "description": "API GET, POST /api/excel/submit-order",
+      "data_flow": "no static caller found → GET, POST /api/excel/submit-order → BusinessSettings, ClothInventory, Customer and 5 more.",
+      "related": [
+        "lib/stock.ts",
+        "lib/phone-lookup.ts",
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "ClothInventory",
+        "Customer",
+        "GarmentPattern",
+        "Measurement",
+        "Order",
+        "StockMovement",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "tag": "orders",
+      "layer": "router",
+      "description": "API PATCH /api/orders/{id}/items/{itemId}",
+      "data_flow": "components/orders/order-item-edit.tsx → PATCH /api/orders/{id}/items/{itemId} → Alert, AuditLog, BusinessSettings and 9 more.",
+      "related": [
+        "lib/stock.ts",
+        "lib/authz.ts",
+        "lib/order-finance.ts",
+        "lib/reorder.ts",
+        "lib/settings.ts",
+        "components/orders/order-item-edit.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "Order",
+        "OrderHistory",
+        "OrderItem",
+        "POItem",
+        "PaymentInstallment",
+        "PurchaseOrder",
+        "StockMovement",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/[id]/route.ts",
+      "tag": "orders",
+      "layer": "router",
+      "description": "API GET, PATCH /api/orders/{id}",
+      "data_flow": "components/orders/customer-selector.tsx, components/orders/order-actions.tsx → GET, PATCH /api/orders/{id} → BusinessSettings, Order, OrderHistory and 1 more.",
+      "related": [
+        "lib/authz.ts",
+        "lib/order-finance.ts",
+        "components/orders/order-actions.tsx",
+        "lib/settings.ts",
+        "components/orders/customer-selector.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "Order",
+        "OrderHistory",
+        "PaymentInstallment"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/[id]/split/route.ts",
+      "tag": "orders",
+      "layer": "router",
+      "description": "API POST /api/orders/{id}/split",
+      "data_flow": "components/orders/split-order-dialog.tsx → POST /api/orders/{id}/split → AccessoryStockMovement, BusinessSettings, Order and 3 more.",
+      "related": [
+        "lib/authz.ts",
+        "lib/item-status.ts",
+        "lib/settings.ts",
+        "components/orders/split-order-dialog.tsx",
+        "lib/order-finance.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryStockMovement",
+        "BusinessSettings",
+        "Order",
+        "OrderHistory",
+        "OrderItem",
+        "PaymentInstallment"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/[id]/status/route.ts",
+      "tag": "orders",
+      "layer": "router",
+      "description": "API PATCH /api/orders/{id}/status",
+      "data_flow": "components/orders/order-actions.tsx → PATCH /api/orders/{id}/status → AccessoryInventory, AccessoryStockMovement, ClothInventory and 4 more.",
+      "related": [
+        "lib/stock.ts",
+        "lib/authz.ts",
+        "lib/item-status.ts",
+        "components/orders/order-actions.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "AccessoryStockMovement",
+        "ClothInventory",
+        "Order",
+        "OrderHistory",
+        "OrderItem",
+        "StockMovement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/[id]/tailor-notes/route.ts",
+      "tag": "orders",
+      "layer": "router",
+      "description": "API POST /api/orders/{id}/tailor-notes",
+      "data_flow": "components/orders/order-item-detail-dialog.tsx → POST /api/orders/{id}/tailor-notes → Order, OrderHistory.",
+      "related": [
+        "lib/authz.ts",
+        "components/orders/order-item-detail-dialog.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Order",
+        "OrderHistory"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/route.ts",
+      "tag": "orders",
+      "layer": "router",
+      "description": "API GET, POST /api/orders",
+      "data_flow": "page /orders, components/command-palette.tsx, components/orders/order-item-detail-dialog.tsx and 1 more → GET, POST /api/orders → AccessoryInventory, AccessoryStockMovement, Alert and 12 more.",
+      "related": [
+        "lib/stock.ts",
+        "lib/authz.ts",
+        "lib/reorder.ts",
+        "lib/order-finance.ts",
+        "lib/settings.ts",
+        "app/(dashboard)/orders/new/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "AccessoryStockMovement",
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "Customer",
+        "CustomerEnquiry",
+        "GarmentPattern",
+        "Measurement",
+        "Order",
+        "POItem",
+        "PurchaseOrder",
+        "StockMovement",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/orders/order-actions.tsx",
+      "tag": "orders",
+      "layer": "frontend",
+      "description": "API client for PATCH /api/orders/{id}, PATCH /api/orders/{id}/status",
+      "data_flow": "browser → PATCH /api/orders/{id}, PATCH /api/orders/{id}/status → AccessoryInventory, AccessoryStockMovement, BusinessSettings and 6 more.",
+      "related": [
+        "app/api/orders/[id]/route.ts",
+        "app/api/orders/[id]/status/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/orders/order-item-detail-dialog.tsx",
+      "tag": "orders",
+      "layer": "frontend",
+      "description": "API client for DELETE /api/design-uploads/{id}, GET /api/design-uploads, GET /api/design-uploads/{id} and 5 more",
+      "data_flow": "browser → DELETE /api/design-uploads/{id}, GET /api/design-uploads, GET /api/design-uploads/{id} and 5 more → DesignUpload, GarmentAccessory, GarmentPattern and 3 more.",
+      "related": [
+        "app/api/design-uploads/[id]/route.ts",
+        "app/api/design-uploads/route.ts",
+        "app/api/garment-patterns/[id]/accessories/route.ts",
+        "app/api/orders/[id]/items/[itemId]/status/route.ts",
+        "app/api/orders/[id]/tailor-notes/route.ts",
+        "app/api/orders/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/orders/order-item-edit.tsx",
+      "tag": "orders",
+      "layer": "frontend",
+      "description": "API client for GET /api/inventory/cloth, PATCH /api/orders/{id}/items/{itemId}",
+      "data_flow": "browser → GET /api/inventory/cloth, PATCH /api/orders/{id}/items/{itemId} → Alert, AuditLog, BusinessSettings and 9 more.",
+      "related": [
+        "app/api/inventory/cloth/route.ts",
+        "app/api/orders/[id]/items/[itemId]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/orders/split-order-dialog.tsx",
+      "tag": "orders",
+      "layer": "frontend",
+      "description": "API client for POST /api/orders/{id}/split",
+      "data_flow": "browser → POST /api/orders/{id}/split → AccessoryStockMovement, BusinessSettings, Order and 3 more.",
+      "related": [
+        "app/api/orders/[id]/split/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "lib/order-finance.ts",
+      "tag": "orders",
+      "layer": "service",
+      "description": "data access for Order, PaymentInstallment, PurchaseOrder",
+      "data_flow": "API DELETE /api/installments/{id}, PATCH /api/installments/{id}, PATCH /api/orders/{id} and 8 more → installmentsPaid, lockOrder, lockPurchaseOrder and 1 more → Order (reads), PaymentInstallment (reads, writes), PurchaseOrder (reads).",
+      "related": [
+        "app/api/orders/[id]/items/[itemId]/route.ts",
+        "app/api/orders/[id]/items/[itemId]/status/route.ts",
+        "app/api/orders/[id]/payments/route.ts",
+        "app/api/orders/[id]/route.ts",
+        "app/api/orders/[id]/split/route.ts",
+        "app/api/orders/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Order",
+        "PaymentInstallment",
+        "PurchaseOrder"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/orders/[id]/page.tsx",
+      "to": "server getAppSettings, queries in this file",
+      "type": "data_flow",
+      "label": "page /orders/{id} → server getAppSettings, queries in this file"
+    },
+    {
+      "from": "app/(dashboard)/orders/[id]/page.tsx",
+      "to": "BusinessSettings, Order.",
+      "type": "data_flow",
+      "label": "server getAppSettings, queries in this file → BusinessSettings, Order."
+    },
+    {
+      "from": "app/(dashboard)/orders/[id]/page.tsx",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/orders/new/page.tsx",
+      "to": "GET /api/customers, GET /api/garment-patterns, GET /api/inventory/accessories and 2 more",
+      "type": "data_flow",
+      "label": "page /orders/new → GET /api/customers, GET /api/garment-patterns, GET /api/inventory/accessories and 2 more"
+    },
+    {
+      "from": "app/(dashboard)/orders/new/page.tsx",
+      "to": "AccessoryInventory, AccessoryStockMovement, Alert and 12 more.",
+      "type": "data_flow",
+      "label": "GET /api/customers, GET /api/garment-patterns, GET /api/inventory/accessories and 2 more → AccessoryInventory, AccessoryStockMovement, Alert and 12 more."
+    },
+    {
+      "from": "app/(dashboard)/orders/new/page.tsx",
+      "to": "app/api/orders/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/orders/new/page.tsx",
+      "to": "app/api/customers/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/orders/new/page.tsx",
+      "to": "app/api/garment-patterns/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/orders/new/page.tsx",
+      "to": "app/api/inventory/accessories/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/orders/new/page.tsx",
+      "to": "app/api/inventory/cloth/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/orders/page.tsx",
+      "to": "GET /api/inventory/cloth, GET /api/orders",
+      "type": "data_flow",
+      "label": "page /orders → GET /api/inventory/cloth, GET /api/orders"
+    },
+    {
+      "from": "app/(dashboard)/orders/page.tsx",
+      "to": "ClothInventory, Order.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/cloth, GET /api/orders → ClothInventory, Order."
+    },
+    {
+      "from": "app/(dashboard)/orders/page.tsx",
+      "to": "app/api/orders/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/orders/page.tsx",
+      "to": "app/api/inventory/cloth/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/design-uploads/[id]/route.ts",
+      "to": "GET, DELETE /api/design-uploads/{id}",
+      "type": "data_flow",
+      "label": "components/orders/order-item-detail-dialog.tsx → GET, DELETE /api/design-uploads/{id}"
+    },
+    {
+      "from": "app/api/design-uploads/[id]/route.ts",
+      "to": "DesignUpload.",
+      "type": "data_flow",
+      "label": "GET, DELETE /api/design-uploads/{id} → DesignUpload."
+    },
+    {
+      "from": "app/api/design-uploads/[id]/route.ts",
+      "to": "components/orders/order-item-detail-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/design-uploads/[id]/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/design-uploads/route.ts",
+      "to": "GET, POST /api/design-uploads",
+      "type": "data_flow",
+      "label": "components/orders/order-item-detail-dialog.tsx → GET, POST /api/design-uploads"
+    },
+    {
+      "from": "app/api/design-uploads/route.ts",
+      "to": "DesignUpload, OrderItem.",
+      "type": "data_flow",
+      "label": "GET, POST /api/design-uploads → DesignUpload, OrderItem."
+    },
+    {
+      "from": "app/api/design-uploads/route.ts",
+      "to": "components/orders/order-item-detail-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/design-uploads/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/excel/submit-order/route.ts",
+      "to": "GET, POST /api/excel/submit-order",
+      "type": "data_flow",
+      "label": "no static caller found → GET, POST /api/excel/submit-order"
+    },
+    {
+      "from": "app/api/excel/submit-order/route.ts",
+      "to": "BusinessSettings, ClothInventory, Customer and 5 more.",
+      "type": "data_flow",
+      "label": "GET, POST /api/excel/submit-order → BusinessSettings, ClothInventory, Customer and 5 more."
+    },
+    {
+      "from": "app/api/excel/submit-order/route.ts",
+      "to": "lib/stock.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/excel/submit-order/route.ts",
+      "to": "lib/phone-lookup.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/excel/submit-order/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "to": "PATCH /api/orders/{id}/items/{itemId}",
+      "type": "data_flow",
+      "label": "components/orders/order-item-edit.tsx → PATCH /api/orders/{id}/items/{itemId}"
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "to": "Alert, AuditLog, BusinessSettings and 9 more.",
+      "type": "data_flow",
+      "label": "PATCH /api/orders/{id}/items/{itemId} → Alert, AuditLog, BusinessSettings and 9 more."
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "to": "lib/stock.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "to": "lib/order-finance.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "to": "components/orders/order-item-edit.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/route.ts",
+      "to": "GET, PATCH /api/orders/{id}",
+      "type": "data_flow",
+      "label": "components/orders/customer-selector.tsx, components/orders/order-actions.tsx → GET, PATCH /api/orders/{id}"
+    },
+    {
+      "from": "app/api/orders/[id]/route.ts",
+      "to": "BusinessSettings, Order, OrderHistory and 1 more.",
+      "type": "data_flow",
+      "label": "GET, PATCH /api/orders/{id} → BusinessSettings, Order, OrderHistory and 1 more."
+    },
+    {
+      "from": "app/api/orders/[id]/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/route.ts",
+      "to": "lib/order-finance.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/route.ts",
+      "to": "components/orders/order-actions.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/route.ts",
+      "to": "components/orders/customer-selector.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/split/route.ts",
+      "to": "POST /api/orders/{id}/split",
+      "type": "data_flow",
+      "label": "components/orders/split-order-dialog.tsx → POST /api/orders/{id}/split"
+    },
+    {
+      "from": "app/api/orders/[id]/split/route.ts",
+      "to": "AccessoryStockMovement, BusinessSettings, Order and 3 more.",
+      "type": "data_flow",
+      "label": "POST /api/orders/{id}/split → AccessoryStockMovement, BusinessSettings, Order and 3 more."
+    },
+    {
+      "from": "app/api/orders/[id]/split/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/split/route.ts",
+      "to": "lib/item-status.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/split/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/split/route.ts",
+      "to": "components/orders/split-order-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/split/route.ts",
+      "to": "lib/order-finance.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/status/route.ts",
+      "to": "PATCH /api/orders/{id}/status",
+      "type": "data_flow",
+      "label": "components/orders/order-actions.tsx → PATCH /api/orders/{id}/status"
+    },
+    {
+      "from": "app/api/orders/[id]/status/route.ts",
+      "to": "AccessoryInventory, AccessoryStockMovement, ClothInventory and 4 more.",
+      "type": "data_flow",
+      "label": "PATCH /api/orders/{id}/status → AccessoryInventory, AccessoryStockMovement, ClothInventory and 4 more."
+    },
+    {
+      "from": "app/api/orders/[id]/status/route.ts",
+      "to": "lib/stock.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/status/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/status/route.ts",
+      "to": "lib/item-status.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/status/route.ts",
+      "to": "components/orders/order-actions.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/tailor-notes/route.ts",
+      "to": "POST /api/orders/{id}/tailor-notes",
+      "type": "data_flow",
+      "label": "components/orders/order-item-detail-dialog.tsx → POST /api/orders/{id}/tailor-notes"
+    },
+    {
+      "from": "app/api/orders/[id]/tailor-notes/route.ts",
+      "to": "Order, OrderHistory.",
+      "type": "data_flow",
+      "label": "POST /api/orders/{id}/tailor-notes → Order, OrderHistory."
+    },
+    {
+      "from": "app/api/orders/[id]/tailor-notes/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/tailor-notes/route.ts",
+      "to": "components/orders/order-item-detail-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/route.ts",
+      "to": "GET, POST /api/orders",
+      "type": "data_flow",
+      "label": "page /orders, components/command-palette.tsx, components/orders/order-item-detail-dialog.tsx and 1 more → GET, POST /api/orders"
+    },
+    {
+      "from": "app/api/orders/route.ts",
+      "to": "AccessoryInventory, AccessoryStockMovement, Alert and 12 more.",
+      "type": "data_flow",
+      "label": "GET, POST /api/orders → AccessoryInventory, AccessoryStockMovement, Alert and 12 more."
+    },
+    {
+      "from": "app/api/orders/route.ts",
+      "to": "lib/stock.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/route.ts",
+      "to": "lib/order-finance.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/route.ts",
+      "to": "app/(dashboard)/orders/new/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-actions.tsx",
+      "to": "PATCH /api/orders/{id}, PATCH /api/orders/{id}/status",
+      "type": "data_flow",
+      "label": "browser → PATCH /api/orders/{id}, PATCH /api/orders/{id}/status"
+    },
+    {
+      "from": "components/orders/order-actions.tsx",
+      "to": "AccessoryInventory, AccessoryStockMovement, BusinessSettings and 6 more.",
+      "type": "data_flow",
+      "label": "PATCH /api/orders/{id}, PATCH /api/orders/{id}/status → AccessoryInventory, AccessoryStockMovement, BusinessSettings and 6 more."
+    },
+    {
+      "from": "components/orders/order-actions.tsx",
+      "to": "app/api/orders/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-actions.tsx",
+      "to": "app/api/orders/[id]/status/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-item-detail-dialog.tsx",
+      "to": "DELETE /api/design-uploads/{id}, GET /api/design-uploads, GET /api/design-uploads/{id} and 5 more",
+      "type": "data_flow",
+      "label": "browser → DELETE /api/design-uploads/{id}, GET /api/design-uploads, GET /api/design-uploads/{id} and 5 more"
+    },
+    {
+      "from": "components/orders/order-item-detail-dialog.tsx",
+      "to": "DesignUpload, GarmentAccessory, GarmentPattern and 3 more.",
+      "type": "data_flow",
+      "label": "DELETE /api/design-uploads/{id}, GET /api/design-uploads, GET /api/design-uploads/{id} and 5 more → DesignUpload, GarmentAccessory, GarmentPattern and 3 more."
+    },
+    {
+      "from": "components/orders/order-item-detail-dialog.tsx",
+      "to": "app/api/design-uploads/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-item-detail-dialog.tsx",
+      "to": "app/api/design-uploads/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-item-detail-dialog.tsx",
+      "to": "app/api/garment-patterns/[id]/accessories/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-item-detail-dialog.tsx",
+      "to": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-item-detail-dialog.tsx",
+      "to": "app/api/orders/[id]/tailor-notes/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-item-detail-dialog.tsx",
+      "to": "app/api/orders/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-item-edit.tsx",
+      "to": "GET /api/inventory/cloth, PATCH /api/orders/{id}/items/{itemId}",
+      "type": "data_flow",
+      "label": "browser → GET /api/inventory/cloth, PATCH /api/orders/{id}/items/{itemId}"
+    },
+    {
+      "from": "components/orders/order-item-edit.tsx",
+      "to": "Alert, AuditLog, BusinessSettings and 9 more.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/cloth, PATCH /api/orders/{id}/items/{itemId} → Alert, AuditLog, BusinessSettings and 9 more."
+    },
+    {
+      "from": "components/orders/order-item-edit.tsx",
+      "to": "app/api/inventory/cloth/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/order-item-edit.tsx",
+      "to": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/split-order-dialog.tsx",
+      "to": "POST /api/orders/{id}/split",
+      "type": "data_flow",
+      "label": "browser → POST /api/orders/{id}/split"
+    },
+    {
+      "from": "components/orders/split-order-dialog.tsx",
+      "to": "AccessoryStockMovement, BusinessSettings, Order and 3 more.",
+      "type": "data_flow",
+      "label": "POST /api/orders/{id}/split → AccessoryStockMovement, BusinessSettings, Order and 3 more."
+    },
+    {
+      "from": "components/orders/split-order-dialog.tsx",
+      "to": "app/api/orders/[id]/split/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/order-finance.ts",
+      "to": "installmentsPaid, lockOrder, lockPurchaseOrder and 1 more",
+      "type": "data_flow",
+      "label": "API DELETE /api/installments/{id}, PATCH /api/installments/{id}, PATCH /api/orders/{id} and 8 more → installmentsPaid, lockOrder, lockPurchaseOrder and 1 more"
+    },
+    {
+      "from": "lib/order-finance.ts",
+      "to": "Order (reads), PaymentInstallment (reads, writes), PurchaseOrder (reads).",
+      "type": "data_flow",
+      "label": "installmentsPaid, lockOrder, lockPurchaseOrder and 1 more → Order (reads), PaymentInstallment (reads, writes), PurchaseOrder (reads)."
+    },
+    {
+      "from": "lib/order-finance.ts",
+      "to": "app/api/orders/[id]/items/[itemId]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/order-finance.ts",
+      "to": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/order-finance.ts",
+      "to": "app/api/orders/[id]/payments/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/order-finance.ts",
+      "to": "app/api/orders/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/order-finance.ts",
+      "to": "app/api/orders/[id]/split/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/order-finance.ts",
+      "to": "app/api/orders/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AccessoryInventory",
+      "AccessoryStockMovement",
+      "Alert",
+      "AuditLog",
+      "BusinessSettings",
+      "ClothInventory",
+      "Customer",
+      "CustomerEnquiry",
+      "DesignUpload",
+      "GarmentPattern",
+      "Measurement",
+      "Order",
+      "OrderHistory",
+      "OrderItem",
+      "POItem",
+      "PaymentInstallment",
+      "PurchaseOrder",
+      "StockMovement",
+      "User"
+    ]
+  },
+  "feature_toggles": []
+}

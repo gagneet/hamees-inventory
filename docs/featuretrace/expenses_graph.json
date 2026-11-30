@@ -1,0 +1,139 @@
+{
+  "tag": "expenses",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 3,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/expenses/page.tsx",
+      "tag": "expenses",
+      "layer": "frontend",
+      "description": "page /expenses",
+      "data_flow": "page /expenses → DELETE /api/expenses/{id}, PATCH /api/expenses/{id}, POST /api/expenses → Expense.",
+      "related": [
+        "app/api/expenses/[id]/route.ts",
+        "app/api/expenses/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/api/expenses/[id]/route.ts",
+      "tag": "expenses",
+      "layer": "router",
+      "description": "API GET, PATCH, DELETE /api/expenses/{id}",
+      "data_flow": "page /expenses → GET, PATCH, DELETE /api/expenses/{id} → Expense.",
+      "related": [
+        "app/(dashboard)/expenses/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Expense"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/expenses/route.ts",
+      "tag": "expenses",
+      "layer": "router",
+      "description": "API GET, POST /api/expenses",
+      "data_flow": "page /expenses → GET, POST /api/expenses → BusinessSettings, Expense, Order and 1 more.",
+      "related": [
+        "lib/settings.ts",
+        "app/(dashboard)/expenses/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "Expense",
+        "Order",
+        "StockMovement"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/expenses/page.tsx",
+      "to": "DELETE /api/expenses/{id}, PATCH /api/expenses/{id}, POST /api/expenses",
+      "type": "data_flow",
+      "label": "page /expenses → DELETE /api/expenses/{id}, PATCH /api/expenses/{id}, POST /api/expenses"
+    },
+    {
+      "from": "app/(dashboard)/expenses/page.tsx",
+      "to": "Expense.",
+      "type": "data_flow",
+      "label": "DELETE /api/expenses/{id}, PATCH /api/expenses/{id}, POST /api/expenses → Expense."
+    },
+    {
+      "from": "app/(dashboard)/expenses/page.tsx",
+      "to": "app/api/expenses/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/expenses/page.tsx",
+      "to": "app/api/expenses/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/expenses/[id]/route.ts",
+      "to": "GET, PATCH, DELETE /api/expenses/{id}",
+      "type": "data_flow",
+      "label": "page /expenses → GET, PATCH, DELETE /api/expenses/{id}"
+    },
+    {
+      "from": "app/api/expenses/[id]/route.ts",
+      "to": "Expense.",
+      "type": "data_flow",
+      "label": "GET, PATCH, DELETE /api/expenses/{id} → Expense."
+    },
+    {
+      "from": "app/api/expenses/[id]/route.ts",
+      "to": "app/(dashboard)/expenses/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/expenses/route.ts",
+      "to": "GET, POST /api/expenses",
+      "type": "data_flow",
+      "label": "page /expenses → GET, POST /api/expenses"
+    },
+    {
+      "from": "app/api/expenses/route.ts",
+      "to": "BusinessSettings, Expense, Order and 1 more.",
+      "type": "data_flow",
+      "label": "GET, POST /api/expenses → BusinessSettings, Expense, Order and 1 more."
+    },
+    {
+      "from": "app/api/expenses/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/expenses/route.ts",
+      "to": "app/(dashboard)/expenses/page.tsx",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "BusinessSettings",
+      "Expense",
+      "Order",
+      "StockMovement"
+    ]
+  },
+  "feature_toggles": []
+}

@@ -1,0 +1,138 @@
+{
+  "tag": "tracking",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 3,
+  "nodes": [
+    {
+      "file": "app/api/public/track-request/route.ts",
+      "tag": "tracking",
+      "layer": "router",
+      "description": "API POST /api/public/track-request",
+      "data_flow": "no static caller found → POST /api/public/track-request → BusinessSettings, Order.",
+      "related": [
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "Order"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/track/[token]/page.tsx",
+      "tag": "tracking",
+      "layer": "frontend",
+      "description": "page /track/{token}",
+      "data_flow": "page /track/{token} → server getAppSettings, queries in this file → BusinessSettings, Order.",
+      "related": [
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/order-tracking.ts",
+      "tag": "tracking",
+      "layer": "service",
+      "description": "signed, short-lived order-tracking tokens",
+      "data_flow": "POST /api/public/track-request → trackingUrl() → WhatsApp link → /track/[token] → verify token.",
+      "related": [
+        "app/api/public/track-request/route.ts",
+        "app/track/[token]/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/api/public/track-request/route.ts",
+      "to": "POST /api/public/track-request",
+      "type": "data_flow",
+      "label": "no static caller found → POST /api/public/track-request"
+    },
+    {
+      "from": "app/api/public/track-request/route.ts",
+      "to": "BusinessSettings, Order.",
+      "type": "data_flow",
+      "label": "POST /api/public/track-request → BusinessSettings, Order."
+    },
+    {
+      "from": "app/api/public/track-request/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/track/[token]/page.tsx",
+      "to": "server getAppSettings, queries in this file",
+      "type": "data_flow",
+      "label": "page /track/{token} → server getAppSettings, queries in this file"
+    },
+    {
+      "from": "app/track/[token]/page.tsx",
+      "to": "BusinessSettings, Order.",
+      "type": "data_flow",
+      "label": "server getAppSettings, queries in this file → BusinessSettings, Order."
+    },
+    {
+      "from": "app/track/[token]/page.tsx",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/order-tracking.ts",
+      "to": "trackingUrl()",
+      "type": "data_flow",
+      "label": "POST /api/public/track-request → trackingUrl()"
+    },
+    {
+      "from": "lib/order-tracking.ts",
+      "to": "WhatsApp link",
+      "type": "data_flow",
+      "label": "trackingUrl() → WhatsApp link"
+    },
+    {
+      "from": "lib/order-tracking.ts",
+      "to": "/track/[token]",
+      "type": "data_flow",
+      "label": "WhatsApp link → /track/[token]"
+    },
+    {
+      "from": "lib/order-tracking.ts",
+      "to": "verify token.",
+      "type": "data_flow",
+      "label": "/track/[token] → verify token."
+    },
+    {
+      "from": "lib/order-tracking.ts",
+      "to": "app/api/public/track-request/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/order-tracking.ts",
+      "to": "app/track/[token]/page.tsx",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "BusinessSettings",
+      "Order"
+    ]
+  },
+  "feature_toggles": []
+}

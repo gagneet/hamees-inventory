@@ -1,0 +1,252 @@
+{
+  "tag": "payments",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 5,
+  "nodes": [
+    {
+      "file": "app/api/installments/[id]/route.ts",
+      "tag": "payments",
+      "layer": "router",
+      "description": "API GET, PATCH, DELETE /api/installments/{id}",
+      "data_flow": "components/payment-installments.tsx → GET, PATCH, DELETE /api/installments/{id} → BusinessSettings, Order, PaymentInstallment.",
+      "related": [
+        "lib/authz.ts",
+        "lib/order-finance.ts",
+        "lib/settings.ts",
+        "components/payment-installments.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "Order",
+        "PaymentInstallment"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/[id]/installments/route.ts",
+      "tag": "payments",
+      "layer": "router",
+      "description": "API GET, POST /api/orders/{id}/installments",
+      "data_flow": "components/payment-installments.tsx → GET, POST /api/orders/{id}/installments → Order, PaymentInstallment.",
+      "related": [
+        "lib/authz.ts",
+        "components/payment-installments.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Order",
+        "PaymentInstallment"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/[id]/payments/route.ts",
+      "tag": "payments",
+      "layer": "router",
+      "description": "API POST /api/orders/{id}/payments",
+      "data_flow": "components/orders/record-payment-dialog.tsx → POST /api/orders/{id}/payments → BusinessSettings, Order, OrderHistory and 1 more.",
+      "related": [
+        "lib/authz.ts",
+        "lib/settings.ts",
+        "components/orders/record-payment-dialog.tsx",
+        "lib/order-finance.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "Order",
+        "OrderHistory",
+        "PaymentInstallment"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/orders/record-payment-dialog.tsx",
+      "tag": "payments",
+      "layer": "frontend",
+      "description": "API client for POST /api/orders/{id}/payments",
+      "data_flow": "browser → POST /api/orders/{id}/payments → BusinessSettings, Order, OrderHistory and 1 more.",
+      "related": [
+        "app/api/orders/[id]/payments/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/payment-installments.tsx",
+      "tag": "payments",
+      "layer": "frontend",
+      "description": "API client for GET /api/orders/{id}/installments, PATCH /api/installments/{id}",
+      "data_flow": "browser → GET /api/orders/{id}/installments, PATCH /api/installments/{id} → BusinessSettings, Order, PaymentInstallment.",
+      "related": [
+        "app/api/installments/[id]/route.ts",
+        "app/api/orders/[id]/installments/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/api/installments/[id]/route.ts",
+      "to": "GET, PATCH, DELETE /api/installments/{id}",
+      "type": "data_flow",
+      "label": "components/payment-installments.tsx → GET, PATCH, DELETE /api/installments/{id}"
+    },
+    {
+      "from": "app/api/installments/[id]/route.ts",
+      "to": "BusinessSettings, Order, PaymentInstallment.",
+      "type": "data_flow",
+      "label": "GET, PATCH, DELETE /api/installments/{id} → BusinessSettings, Order, PaymentInstallment."
+    },
+    {
+      "from": "app/api/installments/[id]/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/installments/[id]/route.ts",
+      "to": "lib/order-finance.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/installments/[id]/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/installments/[id]/route.ts",
+      "to": "components/payment-installments.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/installments/route.ts",
+      "to": "GET, POST /api/orders/{id}/installments",
+      "type": "data_flow",
+      "label": "components/payment-installments.tsx → GET, POST /api/orders/{id}/installments"
+    },
+    {
+      "from": "app/api/orders/[id]/installments/route.ts",
+      "to": "Order, PaymentInstallment.",
+      "type": "data_flow",
+      "label": "GET, POST /api/orders/{id}/installments → Order, PaymentInstallment."
+    },
+    {
+      "from": "app/api/orders/[id]/installments/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/installments/route.ts",
+      "to": "components/payment-installments.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/payments/route.ts",
+      "to": "POST /api/orders/{id}/payments",
+      "type": "data_flow",
+      "label": "components/orders/record-payment-dialog.tsx → POST /api/orders/{id}/payments"
+    },
+    {
+      "from": "app/api/orders/[id]/payments/route.ts",
+      "to": "BusinessSettings, Order, OrderHistory and 1 more.",
+      "type": "data_flow",
+      "label": "POST /api/orders/{id}/payments → BusinessSettings, Order, OrderHistory and 1 more."
+    },
+    {
+      "from": "app/api/orders/[id]/payments/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/payments/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/payments/route.ts",
+      "to": "components/orders/record-payment-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/payments/route.ts",
+      "to": "lib/order-finance.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/record-payment-dialog.tsx",
+      "to": "POST /api/orders/{id}/payments",
+      "type": "data_flow",
+      "label": "browser → POST /api/orders/{id}/payments"
+    },
+    {
+      "from": "components/orders/record-payment-dialog.tsx",
+      "to": "BusinessSettings, Order, OrderHistory and 1 more.",
+      "type": "data_flow",
+      "label": "POST /api/orders/{id}/payments → BusinessSettings, Order, OrderHistory and 1 more."
+    },
+    {
+      "from": "components/orders/record-payment-dialog.tsx",
+      "to": "app/api/orders/[id]/payments/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/payment-installments.tsx",
+      "to": "GET /api/orders/{id}/installments, PATCH /api/installments/{id}",
+      "type": "data_flow",
+      "label": "browser → GET /api/orders/{id}/installments, PATCH /api/installments/{id}"
+    },
+    {
+      "from": "components/payment-installments.tsx",
+      "to": "BusinessSettings, Order, PaymentInstallment.",
+      "type": "data_flow",
+      "label": "GET /api/orders/{id}/installments, PATCH /api/installments/{id} → BusinessSettings, Order, PaymentInstallment."
+    },
+    {
+      "from": "components/payment-installments.tsx",
+      "to": "app/api/installments/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/payment-installments.tsx",
+      "to": "app/api/orders/[id]/installments/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "BusinessSettings",
+      "Order",
+      "OrderHistory",
+      "PaymentInstallment"
+    ]
+  },
+  "feature_toggles": []
+}

@@ -1,0 +1,758 @@
+{
+  "group": "purchase-orders",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [
+    {
+      "route": "/purchase-orders/new",
+      "file": "app/(dashboard)/purchase-orders/new/page.tsx"
+    },
+    {
+      "route": "/purchase-orders",
+      "file": "app/(dashboard)/purchase-orders/page.tsx"
+    },
+    {
+      "route": "/purchase-orders/{id}",
+      "file": "app/(dashboard)/purchase-orders/[id]/page.tsx"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/purchase-orders",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/purchase-orders/route.ts",
+          "line": 106
+        }
+      ],
+      "callers": [
+        "components/dashboard/pending-pos-dialog.tsx:76"
+      ],
+      "stores": [
+        "PurchaseOrder"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/purchase-orders/{id}",
+      "handlers": [
+        {
+          "symbol": "PATCH",
+          "file": "app/api/purchase-orders/[id]/route.ts",
+          "line": 113
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/purchase-orders/[id]/page.tsx:335"
+      ],
+      "stores": [
+        "BusinessSettings",
+        "POItem",
+        "PurchaseOrder"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/purchase-orders/{id}/receive",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/purchase-orders/[id]/receive/route.ts",
+          "line": 59
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/purchase-orders/[id]/page.tsx:256"
+      ],
+      "stores": [
+        "AccessoryInventory",
+        "AccessoryStockMovement",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "StockMovement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/purchase-orders/{id}/payment",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/purchase-orders/[id]/payment/route.ts",
+          "line": 47
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/purchase-orders/[id]/page.tsx:294"
+      ],
+      "stores": [
+        "BusinessSettings",
+        "PurchaseOrder"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/purchase-orders/{id}",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/purchase-orders/[id]/route.ts",
+          "line": 67
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/purchase-orders/[id]/page.tsx:192"
+      ],
+      "stores": [
+        "PurchaseOrder"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/purchase-orders/{id}",
+      "handlers": [
+        {
+          "symbol": "DELETE",
+          "file": "app/api/purchase-orders/[id]/route.ts",
+          "line": 232
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/purchase-orders/[id]/page.tsx:368"
+      ],
+      "stores": [
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "POItem",
+        "PurchaseOrder"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/purchase-orders",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/purchase-orders/route.ts",
+          "line": 168
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/purchase-orders/new/page.tsx:118",
+        "components/dashboard/create-po-dialog.tsx:142"
+      ],
+      "stores": [
+        "AccessoryInventory",
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "POItem",
+        "PurchaseOrder",
+        "Supplier"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/(dashboard)/purchase-orders/[id]/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/purchase-orders/new/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/(dashboard)/purchase-orders/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/api/purchase-orders/[id]/payment/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/purchase-orders/[id]/receive/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/purchase-orders/[id]/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/purchase-orders/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "components/dashboard/create-po-dialog.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "components/dashboard/pending-pos-dialog.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "lib/audit.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/order-finance.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/purchase-order-items.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/reorder.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/settings.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/stock.ts",
+      "layer": "service"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260911000000_release_hardening/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000000_money_minor_units/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000100_item_status_po_links_settings/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "PurchaseOrder",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "POItem",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "BusinessSettings",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "ClothInventory",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "AccessoryInventory",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "StockMovement",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "AccessoryStockMovement",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "AuditLog",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Alert",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Supplier",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [
+    "GET /api/customers",
+    "GET /api/orders",
+    "GET /api/suppliers",
+    "GET /api/inventory/reorder",
+    "POST /api/inventory/reorder/run",
+    "GET /api/inventory/accessories",
+    "GET /api/inventory/cloth"
+  ],
+  "gaps": [
+    {
+      "code": "DYNAMIC_HTTP_REQUEST",
+      "severity": "info",
+      "message": "HTTP URL or method requires runtime values.",
+      "evidence": "app/(dashboard)/purchase-orders/page.tsx:108"
+    }
+  ],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query purchase-orders",
+    "traces": [
+      {
+        "request": "GET /api/purchase-orders",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/dashboard/pending-pos-dialog.tsx:76",
+          "GET /api/purchase-orders",
+          "app/api/purchase-orders/route.ts:106",
+          "PurchaseOrder"
+        ],
+        "caller_locations": [
+          "components/dashboard/pending-pos-dialog.tsx:76"
+        ],
+        "handler_locations": [
+          "app/api/purchase-orders/route.ts:106"
+        ],
+        "stores": [
+          "PurchaseOrder"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "PATCH /api/purchase-orders/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:335",
+          "PATCH /api/purchase-orders/{id}",
+          "app/api/purchase-orders/[id]/route.ts:113",
+          "BusinessSettings",
+          "POItem",
+          "PurchaseOrder"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:335"
+        ],
+        "handler_locations": [
+          "app/api/purchase-orders/[id]/route.ts:113"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "POItem",
+          "PurchaseOrder"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/purchase-orders/{id}/receive",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:256",
+          "POST /api/purchase-orders/{id}/receive",
+          "app/api/purchase-orders/[id]/receive/route.ts:59",
+          "AccessoryInventory",
+          "AccessoryStockMovement",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "StockMovement"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:256"
+        ],
+        "handler_locations": [
+          "app/api/purchase-orders/[id]/receive/route.ts:59"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "AccessoryStockMovement",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "StockMovement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/purchase-orders/{id}/payment",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:294",
+          "POST /api/purchase-orders/{id}/payment",
+          "app/api/purchase-orders/[id]/payment/route.ts:47",
+          "BusinessSettings",
+          "PurchaseOrder"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:294"
+        ],
+        "handler_locations": [
+          "app/api/purchase-orders/[id]/payment/route.ts:47"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "PurchaseOrder"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/purchase-orders/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:192",
+          "GET /api/purchase-orders/{id}",
+          "app/api/purchase-orders/[id]/route.ts:67",
+          "PurchaseOrder"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:192"
+        ],
+        "handler_locations": [
+          "app/api/purchase-orders/[id]/route.ts:67"
+        ],
+        "stores": [
+          "PurchaseOrder"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "DELETE /api/purchase-orders/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:368",
+          "DELETE /api/purchase-orders/{id}",
+          "app/api/purchase-orders/[id]/route.ts:232",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "POItem",
+          "PurchaseOrder"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:368"
+        ],
+        "handler_locations": [
+          "app/api/purchase-orders/[id]/route.ts:232"
+        ],
+        "stores": [
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "POItem",
+          "PurchaseOrder"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/purchase-orders",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/new/page.tsx:118",
+          "components/dashboard/create-po-dialog.tsx:142",
+          "POST /api/purchase-orders",
+          "app/api/purchase-orders/route.ts:168",
+          "AccessoryInventory",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/new/page.tsx:118",
+          "components/dashboard/create-po-dialog.tsx:142"
+        ],
+        "handler_locations": [
+          "app/api/purchase-orders/route.ts:168"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "Supplier"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/customers",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/customers",
+          "app/api/customers/route.ts:50",
+          "BusinessSettings",
+          "Customer"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/customers/route.ts:50"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/orders",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/orders",
+          "app/api/orders/route.ts:101",
+          "Order"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/orders/route.ts:101"
+        ],
+        "stores": [
+          "Order"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/suppliers",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/new/page.tsx:99",
+          "components/dashboard/create-po-dialog.tsx:97",
+          "GET /api/suppliers",
+          "app/api/suppliers/route.ts:23",
+          "Supplier"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/new/page.tsx:99",
+          "components/dashboard/create-po-dialog.tsx:97"
+        ],
+        "handler_locations": [
+          "app/api/suppliers/route.ts:23"
+        ],
+        "stores": [
+          "Supplier"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/reorder",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/inventory/reorder",
+          "app/api/inventory/reorder/route.ts:44",
+          "AccessoryInventory",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "SupplierPrice"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/inventory/reorder/route.ts:44"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "SupplierPrice"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/inventory/reorder/run",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "POST /api/inventory/reorder/run",
+          "app/api/inventory/reorder/run/route.ts:35",
+          "AccessoryInventory",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "SupplierPrice"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/inventory/reorder/run/route.ts:35"
+        ],
+        "stores": [
+          "AccessoryInventory",
+          "Alert",
+          "AuditLog",
+          "BusinessSettings",
+          "ClothInventory",
+          "POItem",
+          "PurchaseOrder",
+          "SupplierPrice"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/accessories",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:234",
+          "GET /api/inventory/accessories",
+          "app/api/inventory/accessories/route.ts:41",
+          "AccessoryInventory"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:234"
+        ],
+        "handler_locations": [
+          "app/api/inventory/accessories/route.ts:41"
+        ],
+        "stores": [
+          "AccessoryInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/inventory/cloth",
+        "direction": "outbound request",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:224",
+          "GET /api/inventory/cloth",
+          "app/api/inventory/cloth/route.ts:52",
+          "ClothInventory"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/purchase-orders/[id]/page.tsx:224"
+        ],
+        "handler_locations": [
+          "app/api/inventory/cloth/route.ts:52"
+        ],
+        "stores": [
+          "ClothInventory"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [
+      "DYNAMIC_HTTP_REQUEST"
+    ],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "tag": "dashboard",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 5,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/dashboard/page.tsx",
+      "tag": "dashboard",
+      "layer": "frontend",
+      "description": "page /dashboard",
+      "data_flow": "page /dashboard → no served API call or server function found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/dashboard/enhanced-stats/route.ts",
+      "tag": "dashboard",
+      "layer": "router",
+      "description": "API GET /api/dashboard/enhanced-stats",
+      "data_flow": "components/dashboard/dashboard-client.tsx → GET /api/dashboard/enhanced-stats → AccessoryInventory, Alert, AuditLog and 14 more.",
+      "related": [
+        "app/api/dashboard/enhanced-stats/sections.ts",
+        "app/api/production/_lib/workload.ts",
+        "lib/reorder.ts",
+        "lib/generate-alerts.ts",
+        "lib/settings.ts",
+        "components/dashboard/dashboard-client.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "AuditLog",
+        "BusinessSettings",
+        "ClothInventory",
+        "Customer",
+        "Expense",
+        "GarmentPattern",
+        "Order",
+        "OrderHistory",
+        "OrderItem",
+        "POItem",
+        "PaymentInstallment",
+        "PurchaseOrder",
+        "StockMovement",
+        "SupplierPrice",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/dashboard/enhanced-stats/sections.ts",
+      "tag": "dashboard",
+      "layer": "service",
+      "description": "data access for AccessoryInventory, Alert, ClothInventory and 8 more",
+      "data_flow": "API GET /api/dashboard/enhanced-stats → buildAlerts, buildEfficiencyMetrics, buildFinancialSection and 9 more → AccessoryInventory (reads), Alert (reads), ClothInventory (reads) and 8 more.",
+      "related": [
+        "app/api/dashboard/enhanced-stats/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AccessoryInventory",
+        "Alert",
+        "ClothInventory",
+        "Customer",
+        "Expense",
+        "GarmentPattern",
+        "Order",
+        "OrderItem",
+        "PaymentInstallment",
+        "PurchaseOrder",
+        "StockMovement"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/dashboard/customer-retention-chart.tsx",
+      "tag": "dashboard",
+      "layer": "frontend",
+      "description": "API client for GET /api/customers/returning",
+      "data_flow": "browser → GET /api/customers/returning → Customer.",
+      "related": [
+        "app/api/customers/returning/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/dashboard/dashboard-client.tsx",
+      "tag": "dashboard",
+      "layer": "frontend",
+      "description": "API client for GET /api/dashboard/enhanced-stats",
+      "data_flow": "browser → GET /api/dashboard/enhanced-stats → AccessoryInventory, Alert, AuditLog and 14 more.",
+      "related": [
+        "app/api/dashboard/enhanced-stats/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/dashboard/page.tsx",
+      "to": "no served API call or server function found.",
+      "type": "data_flow",
+      "label": "page /dashboard → no served API call or server function found."
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/route.ts",
+      "to": "GET /api/dashboard/enhanced-stats",
+      "type": "data_flow",
+      "label": "components/dashboard/dashboard-client.tsx → GET /api/dashboard/enhanced-stats"
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/route.ts",
+      "to": "AccessoryInventory, Alert, AuditLog and 14 more.",
+      "type": "data_flow",
+      "label": "GET /api/dashboard/enhanced-stats → AccessoryInventory, Alert, AuditLog and 14 more."
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/route.ts",
+      "to": "app/api/dashboard/enhanced-stats/sections.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/route.ts",
+      "to": "app/api/production/_lib/workload.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/route.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/route.ts",
+      "to": "lib/generate-alerts.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/route.ts",
+      "to": "components/dashboard/dashboard-client.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/sections.ts",
+      "to": "buildAlerts, buildEfficiencyMetrics, buildFinancialSection and 9 more",
+      "type": "data_flow",
+      "label": "API GET /api/dashboard/enhanced-stats → buildAlerts, buildEfficiencyMetrics, buildFinancialSection and 9 more"
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/sections.ts",
+      "to": "AccessoryInventory (reads), Alert (reads), ClothInventory (reads) and 8 more.",
+      "type": "data_flow",
+      "label": "buildAlerts, buildEfficiencyMetrics, buildFinancialSection and 9 more → AccessoryInventory (reads), Alert (reads), ClothInventory (reads) and 8 more."
+    },
+    {
+      "from": "app/api/dashboard/enhanced-stats/sections.ts",
+      "to": "app/api/dashboard/enhanced-stats/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/dashboard/customer-retention-chart.tsx",
+      "to": "GET /api/customers/returning",
+      "type": "data_flow",
+      "label": "browser → GET /api/customers/returning"
+    },
+    {
+      "from": "components/dashboard/customer-retention-chart.tsx",
+      "to": "Customer.",
+      "type": "data_flow",
+      "label": "GET /api/customers/returning → Customer."
+    },
+    {
+      "from": "components/dashboard/customer-retention-chart.tsx",
+      "to": "app/api/customers/returning/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/dashboard/dashboard-client.tsx",
+      "to": "GET /api/dashboard/enhanced-stats",
+      "type": "data_flow",
+      "label": "browser → GET /api/dashboard/enhanced-stats"
+    },
+    {
+      "from": "components/dashboard/dashboard-client.tsx",
+      "to": "AccessoryInventory, Alert, AuditLog and 14 more.",
+      "type": "data_flow",
+      "label": "GET /api/dashboard/enhanced-stats → AccessoryInventory, Alert, AuditLog and 14 more."
+    },
+    {
+      "from": "components/dashboard/dashboard-client.tsx",
+      "to": "app/api/dashboard/enhanced-stats/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AccessoryInventory",
+      "Alert",
+      "AuditLog",
+      "BusinessSettings",
+      "ClothInventory",
+      "Customer",
+      "Expense",
+      "GarmentPattern",
+      "Order",
+      "OrderHistory",
+      "OrderItem",
+      "POItem",
+      "PaymentInstallment",
+      "PurchaseOrder",
+      "StockMovement",
+      "SupplierPrice",
+      "User"
+    ]
+  },
+  "feature_toggles": []
+}

@@ -130,3 +130,11 @@ backups/
 # deploy staging build / rollback copy (scripts/deploy.sh)
 /.next-staging/
 /.next-prev/
+
+# Repository Lens build output. The baselines and the lens digest in .repolens/ ARE committed.
+/.repolens/analysis/
+/.repolens/featuretrace-proposal/
+/.repolens/function_lens.json
+/.repolens/report/
+/.repolens/docs/
+/.impact-tracer/

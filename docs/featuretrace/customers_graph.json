@@ -1,0 +1,468 @@
+{
+  "tag": "customers",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 10,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/customers/[id]/page.tsx",
+      "tag": "customers",
+      "layer": "frontend",
+      "description": "page /customers/{id}",
+      "data_flow": "page /customers/{id} → queries in this file → Customer.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/(dashboard)/customers/new/page.tsx",
+      "tag": "customers",
+      "layer": "frontend",
+      "description": "page /customers/new",
+      "data_flow": "page /customers/new → POST /api/customers → BusinessSettings, Customer.",
+      "related": [
+        "app/api/customers/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/customers/page.tsx",
+      "tag": "customers",
+      "layer": "frontend",
+      "description": "page /customers",
+      "data_flow": "page /customers → GET /api/customers → BusinessSettings, Customer.",
+      "related": [
+        "app/api/customers/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/api/customers/[id]/route.ts",
+      "tag": "customers",
+      "layer": "router",
+      "description": "API GET, PATCH, DELETE /api/customers/{id}",
+      "data_flow": "components/customer-edit-dialog.tsx, components/orders/customer-selector.tsx → GET, PATCH, DELETE /api/customers/{id} → BusinessSettings, Customer.",
+      "related": [
+        "lib/authz.ts",
+        "lib/phone-lookup.ts",
+        "lib/settings.ts",
+        "components/customer-edit-dialog.tsx",
+        "components/orders/customer-selector.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "Customer"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/customers/returning/route.ts",
+      "tag": "customers",
+      "layer": "router",
+      "description": "API GET /api/customers/returning",
+      "data_flow": "components/dashboard/customer-retention-chart.tsx → GET /api/customers/returning → Customer.",
+      "related": [
+        "lib/authz.ts",
+        "components/dashboard/customer-retention-chart.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Customer"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/customers/route.ts",
+      "tag": "customers",
+      "layer": "router",
+      "description": "API GET, POST /api/customers",
+      "data_flow": "page /customers, page /orders/new, components/command-palette.tsx and 2 more → GET, POST /api/customers → BusinessSettings, Customer.",
+      "related": [
+        "lib/authz.ts",
+        "lib/phone-lookup.ts",
+        "lib/settings.ts",
+        "app/(dashboard)/customers/new/page.tsx",
+        "app/(dashboard)/customers/page.tsx",
+        "components/command-palette.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "Customer"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/command-palette.tsx",
+      "tag": "customers",
+      "layer": "frontend",
+      "description": "API client for GET /api/customers, GET /api/orders",
+      "data_flow": "browser → GET /api/customers, GET /api/orders → BusinessSettings, Customer, Order.",
+      "related": [
+        "app/api/customers/route.ts",
+        "app/api/orders/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/customer-edit-dialog.tsx",
+      "tag": "customers",
+      "layer": "frontend",
+      "description": "API client for PATCH /api/customers/{id}",
+      "data_flow": "browser → PATCH /api/customers/{id} → BusinessSettings, Customer.",
+      "related": [
+        "app/api/customers/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/orders/customer-selector.tsx",
+      "tag": "customers",
+      "layer": "frontend",
+      "description": "API client for GET /api/customers/{id}, GET /api/orders/{id}, POST /api/customers",
+      "data_flow": "browser → GET /api/customers/{id}, GET /api/orders/{id}, POST /api/customers → BusinessSettings, Customer, Order.",
+      "related": [
+        "app/api/customers/[id]/route.ts",
+        "app/api/customers/route.ts",
+        "app/api/orders/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "lib/phone-lookup.ts",
+      "tag": "customers",
+      "layer": "service",
+      "description": "data access for Customer",
+      "data_flow": "API PATCH /api/customers/{id}, POST /api/bulk-upload/preview, POST /api/bulk-upload/process and 3 more → findCustomersByPhone → Customer (reads).",
+      "related": [
+        "app/api/bulk-upload/preview/route.ts",
+        "app/api/bulk-upload/process/route.ts",
+        "lib/excel-processor.ts",
+        "lib/excel-upload.ts",
+        "app/api/customers/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Customer"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/customers/[id]/page.tsx",
+      "to": "queries in this file",
+      "type": "data_flow",
+      "label": "page /customers/{id} → queries in this file"
+    },
+    {
+      "from": "app/(dashboard)/customers/[id]/page.tsx",
+      "to": "Customer.",
+      "type": "data_flow",
+      "label": "queries in this file → Customer."
+    },
+    {
+      "from": "app/(dashboard)/customers/new/page.tsx",
+      "to": "POST /api/customers",
+      "type": "data_flow",
+      "label": "page /customers/new → POST /api/customers"
+    },
+    {
+      "from": "app/(dashboard)/customers/new/page.tsx",
+      "to": "BusinessSettings, Customer.",
+      "type": "data_flow",
+      "label": "POST /api/customers → BusinessSettings, Customer."
+    },
+    {
+      "from": "app/(dashboard)/customers/new/page.tsx",
+      "to": "app/api/customers/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/customers/page.tsx",
+      "to": "GET /api/customers",
+      "type": "data_flow",
+      "label": "page /customers → GET /api/customers"
+    },
+    {
+      "from": "app/(dashboard)/customers/page.tsx",
+      "to": "BusinessSettings, Customer.",
+      "type": "data_flow",
+      "label": "GET /api/customers → BusinessSettings, Customer."
+    },
+    {
+      "from": "app/(dashboard)/customers/page.tsx",
+      "to": "app/api/customers/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/route.ts",
+      "to": "GET, PATCH, DELETE /api/customers/{id}",
+      "type": "data_flow",
+      "label": "components/customer-edit-dialog.tsx, components/orders/customer-selector.tsx → GET, PATCH, DELETE /api/customers/{id}"
+    },
+    {
+      "from": "app/api/customers/[id]/route.ts",
+      "to": "BusinessSettings, Customer.",
+      "type": "data_flow",
+      "label": "GET, PATCH, DELETE /api/customers/{id} → BusinessSettings, Customer."
+    },
+    {
+      "from": "app/api/customers/[id]/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/route.ts",
+      "to": "lib/phone-lookup.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/route.ts",
+      "to": "components/customer-edit-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/[id]/route.ts",
+      "to": "components/orders/customer-selector.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/returning/route.ts",
+      "to": "GET /api/customers/returning",
+      "type": "data_flow",
+      "label": "components/dashboard/customer-retention-chart.tsx → GET /api/customers/returning"
+    },
+    {
+      "from": "app/api/customers/returning/route.ts",
+      "to": "Customer.",
+      "type": "data_flow",
+      "label": "GET /api/customers/returning → Customer."
+    },
+    {
+      "from": "app/api/customers/returning/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/returning/route.ts",
+      "to": "components/dashboard/customer-retention-chart.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/route.ts",
+      "to": "GET, POST /api/customers",
+      "type": "data_flow",
+      "label": "page /customers, page /orders/new, components/command-palette.tsx and 2 more → GET, POST /api/customers"
+    },
+    {
+      "from": "app/api/customers/route.ts",
+      "to": "BusinessSettings, Customer.",
+      "type": "data_flow",
+      "label": "GET, POST /api/customers → BusinessSettings, Customer."
+    },
+    {
+      "from": "app/api/customers/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/route.ts",
+      "to": "lib/phone-lookup.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/route.ts",
+      "to": "app/(dashboard)/customers/new/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/route.ts",
+      "to": "app/(dashboard)/customers/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/customers/route.ts",
+      "to": "components/command-palette.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/command-palette.tsx",
+      "to": "GET /api/customers, GET /api/orders",
+      "type": "data_flow",
+      "label": "browser → GET /api/customers, GET /api/orders"
+    },
+    {
+      "from": "components/command-palette.tsx",
+      "to": "BusinessSettings, Customer, Order.",
+      "type": "data_flow",
+      "label": "GET /api/customers, GET /api/orders → BusinessSettings, Customer, Order."
+    },
+    {
+      "from": "components/command-palette.tsx",
+      "to": "app/api/customers/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/command-palette.tsx",
+      "to": "app/api/orders/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/customer-edit-dialog.tsx",
+      "to": "PATCH /api/customers/{id}",
+      "type": "data_flow",
+      "label": "browser → PATCH /api/customers/{id}"
+    },
+    {
+      "from": "components/customer-edit-dialog.tsx",
+      "to": "BusinessSettings, Customer.",
+      "type": "data_flow",
+      "label": "PATCH /api/customers/{id} → BusinessSettings, Customer."
+    },
+    {
+      "from": "components/customer-edit-dialog.tsx",
+      "to": "app/api/customers/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/customer-selector.tsx",
+      "to": "GET /api/customers/{id}, GET /api/orders/{id}, POST /api/customers",
+      "type": "data_flow",
+      "label": "browser → GET /api/customers/{id}, GET /api/orders/{id}, POST /api/customers"
+    },
+    {
+      "from": "components/orders/customer-selector.tsx",
+      "to": "BusinessSettings, Customer, Order.",
+      "type": "data_flow",
+      "label": "GET /api/customers/{id}, GET /api/orders/{id}, POST /api/customers → BusinessSettings, Customer, Order."
+    },
+    {
+      "from": "components/orders/customer-selector.tsx",
+      "to": "app/api/customers/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/customer-selector.tsx",
+      "to": "app/api/customers/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/customer-selector.tsx",
+      "to": "app/api/orders/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/phone-lookup.ts",
+      "to": "findCustomersByPhone",
+      "type": "data_flow",
+      "label": "API PATCH /api/customers/{id}, POST /api/bulk-upload/preview, POST /api/bulk-upload/process and 3 more → findCustomersByPhone"
+    },
+    {
+      "from": "lib/phone-lookup.ts",
+      "to": "Customer (reads).",
+      "type": "data_flow",
+      "label": "findCustomersByPhone → Customer (reads)."
+    },
+    {
+      "from": "lib/phone-lookup.ts",
+      "to": "app/api/bulk-upload/preview/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/phone-lookup.ts",
+      "to": "app/api/bulk-upload/process/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/phone-lookup.ts",
+      "to": "lib/excel-processor.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/phone-lookup.ts",
+      "to": "lib/excel-upload.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/phone-lookup.ts",
+      "to": "app/api/customers/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "BusinessSettings",
+      "Customer"
+    ]
+  },
+  "feature_toggles": []
+}

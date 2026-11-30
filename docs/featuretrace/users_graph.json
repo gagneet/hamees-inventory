@@ -1,0 +1,220 @@
+{
+  "tag": "users",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 5,
+  "nodes": [
+    {
+      "file": "app/api/admin/users/[id]/route.ts",
+      "tag": "users",
+      "layer": "router",
+      "description": "API GET, PATCH /api/admin/users/{id}",
+      "data_flow": "components/admin/users-manager.tsx → GET, PATCH /api/admin/users/{id} → AuditLog, User.",
+      "related": [
+        "components/admin/users-manager.tsx",
+        "lib/audit.ts",
+        "lib/user-admin.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AuditLog",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/admin/users/route.ts",
+      "tag": "users",
+      "layer": "router",
+      "description": "API GET, POST /api/admin/users",
+      "data_flow": "components/admin/users-manager.tsx → GET, POST /api/admin/users → AuditLog, User.",
+      "related": [
+        "components/admin/users-manager.tsx",
+        "lib/audit.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AuditLog",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/users/route.ts",
+      "tag": "users",
+      "layer": "router",
+      "description": "API GET /api/users",
+      "data_flow": "components/orders/assign-tailor-dialog.tsx → GET /api/users → User.",
+      "related": [
+        "components/orders/assign-tailor-dialog.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/admin/users-manager.tsx",
+      "tag": "users",
+      "layer": "frontend",
+      "description": "API client for GET /api/admin/users, PATCH /api/admin/users/{id}, POST /api/admin/users",
+      "data_flow": "browser → GET /api/admin/users, PATCH /api/admin/users/{id}, POST /api/admin/users → AuditLog, User.",
+      "related": [
+        "app/api/admin/users/[id]/route.ts",
+        "app/api/admin/users/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "lib/user-admin.ts",
+      "tag": "users",
+      "layer": "service",
+      "description": "data access for User",
+      "data_flow": "API PATCH /api/admin/users/{id} → checkUserChange → User (reads).",
+      "related": [
+        "app/api/admin/users/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/api/admin/users/[id]/route.ts",
+      "to": "GET, PATCH /api/admin/users/{id}",
+      "type": "data_flow",
+      "label": "components/admin/users-manager.tsx → GET, PATCH /api/admin/users/{id}"
+    },
+    {
+      "from": "app/api/admin/users/[id]/route.ts",
+      "to": "AuditLog, User.",
+      "type": "data_flow",
+      "label": "GET, PATCH /api/admin/users/{id} → AuditLog, User."
+    },
+    {
+      "from": "app/api/admin/users/[id]/route.ts",
+      "to": "components/admin/users-manager.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/admin/users/[id]/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/admin/users/[id]/route.ts",
+      "to": "lib/user-admin.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/admin/users/route.ts",
+      "to": "GET, POST /api/admin/users",
+      "type": "data_flow",
+      "label": "components/admin/users-manager.tsx → GET, POST /api/admin/users"
+    },
+    {
+      "from": "app/api/admin/users/route.ts",
+      "to": "AuditLog, User.",
+      "type": "data_flow",
+      "label": "GET, POST /api/admin/users → AuditLog, User."
+    },
+    {
+      "from": "app/api/admin/users/route.ts",
+      "to": "components/admin/users-manager.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/admin/users/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/users/route.ts",
+      "to": "GET /api/users",
+      "type": "data_flow",
+      "label": "components/orders/assign-tailor-dialog.tsx → GET /api/users"
+    },
+    {
+      "from": "app/api/users/route.ts",
+      "to": "User.",
+      "type": "data_flow",
+      "label": "GET /api/users → User."
+    },
+    {
+      "from": "app/api/users/route.ts",
+      "to": "components/orders/assign-tailor-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/admin/users-manager.tsx",
+      "to": "GET /api/admin/users, PATCH /api/admin/users/{id}, POST /api/admin/users",
+      "type": "data_flow",
+      "label": "browser → GET /api/admin/users, PATCH /api/admin/users/{id}, POST /api/admin/users"
+    },
+    {
+      "from": "components/admin/users-manager.tsx",
+      "to": "AuditLog, User.",
+      "type": "data_flow",
+      "label": "GET /api/admin/users, PATCH /api/admin/users/{id}, POST /api/admin/users → AuditLog, User."
+    },
+    {
+      "from": "components/admin/users-manager.tsx",
+      "to": "app/api/admin/users/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/admin/users-manager.tsx",
+      "to": "app/api/admin/users/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/user-admin.ts",
+      "to": "checkUserChange",
+      "type": "data_flow",
+      "label": "API PATCH /api/admin/users/{id} → checkUserChange"
+    },
+    {
+      "from": "lib/user-admin.ts",
+      "to": "User (reads).",
+      "type": "data_flow",
+      "label": "checkUserChange → User (reads)."
+    },
+    {
+      "from": "lib/user-admin.ts",
+      "to": "app/api/admin/users/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AuditLog",
+      "User"
+    ]
+  },
+  "feature_toggles": []
+}

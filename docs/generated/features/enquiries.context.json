@@ -1,0 +1,253 @@
+{
+  "group": "enquiries",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [
+    {
+      "route": "/enquiries",
+      "file": "app/(dashboard)/enquiries/page.tsx"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/enquiries",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/enquiries/route.ts",
+          "line": 38
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/enquiries/page.tsx:117"
+      ],
+      "stores": [
+        "CustomerEnquiry"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/enquiries/{id}",
+      "handlers": [
+        {
+          "symbol": "PATCH",
+          "file": "app/api/enquiries/[id]/route.ts",
+          "line": 40
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/enquiries/page.tsx:139"
+      ],
+      "stores": [
+        "CustomerEnquiry"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/enquiries/{id}/convert",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/enquiries/[id]/convert/route.ts",
+          "line": 32
+        }
+      ],
+      "callers": [
+        "app/(dashboard)/enquiries/page.tsx:160"
+      ],
+      "stores": [
+        "BusinessSettings",
+        "Customer",
+        "CustomerEnquiry"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/(dashboard)/enquiries/page.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "app/api/enquiries/[id]/convert/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/enquiries/[id]/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/enquiries/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "lib/phone-lookup.ts",
+      "layer": "service"
+    },
+    {
+      "path": "lib/settings.ts",
+      "layer": "service"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260911000000_release_hardening/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000100_item_status_po_links_settings/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912120000_customer_enquiry/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912130000_enquiry_kind/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "CustomerEnquiry",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "Customer",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "BusinessSettings",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [],
+  "gaps": [],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query enquiries",
+    "traces": [
+      {
+        "request": "GET /api/enquiries",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/enquiries/page.tsx:117",
+          "GET /api/enquiries",
+          "app/api/enquiries/route.ts:38",
+          "CustomerEnquiry"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/enquiries/page.tsx:117"
+        ],
+        "handler_locations": [
+          "app/api/enquiries/route.ts:38"
+        ],
+        "stores": [
+          "CustomerEnquiry"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "PATCH /api/enquiries/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/enquiries/page.tsx:139",
+          "PATCH /api/enquiries/{id}",
+          "app/api/enquiries/[id]/route.ts:40",
+          "CustomerEnquiry"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/enquiries/page.tsx:139"
+        ],
+        "handler_locations": [
+          "app/api/enquiries/[id]/route.ts:40"
+        ],
+        "stores": [
+          "CustomerEnquiry"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/enquiries/{id}/convert",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "app/(dashboard)/enquiries/page.tsx:160",
+          "POST /api/enquiries/{id}/convert",
+          "app/api/enquiries/[id]/convert/route.ts:32",
+          "BusinessSettings",
+          "Customer",
+          "CustomerEnquiry"
+        ],
+        "caller_locations": [
+          "app/(dashboard)/enquiries/page.tsx:160"
+        ],
+        "handler_locations": [
+          "app/api/enquiries/[id]/convert/route.ts:32"
+        ],
+        "stores": [
+          "BusinessSettings",
+          "Customer",
+          "CustomerEnquiry"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

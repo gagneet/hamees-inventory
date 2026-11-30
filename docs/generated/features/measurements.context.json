@@ -1,0 +1,258 @@
+{
+  "group": "measurements",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/measurements/{id}",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/measurements/[id]/route.ts",
+          "line": 42
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/measurements/compare",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/measurements/compare/route.ts",
+          "line": 28
+        }
+      ],
+      "callers": [
+        "components/measurements/measurement-history.tsx:27"
+      ],
+      "stores": [
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/measurements/{id}",
+      "handlers": [
+        {
+          "symbol": "DELETE",
+          "file": "app/api/measurements/[id]/route.ts",
+          "line": 138
+        }
+      ],
+      "callers": [
+        "components/measurements/measurement-history.tsx:46"
+      ],
+      "stores": [
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/measurements/{id}",
+      "handlers": [
+        {
+          "symbol": "PATCH",
+          "file": "app/api/measurements/[id]/route.ts",
+          "line": 89
+        }
+      ],
+      "callers": [],
+      "stores": [
+        "Measurement"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/api/measurements/[id]/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/measurements/compare/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "components/measurements/measurement-history.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "Measurement",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [],
+  "gaps": [
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for GET /api/measurements/{dynamic}.",
+      "evidence": "app/api/measurements/[id]/route.ts"
+    },
+    {
+      "code": "API_HANDLER_WITHOUT_STATIC_CALLER",
+      "severity": "info",
+      "message": "No static frontend caller was found for PATCH /api/measurements/{dynamic}.",
+      "evidence": "app/api/measurements/[id]/route.ts"
+    }
+  ],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query measurements",
+    "traces": [
+      {
+        "request": "GET /api/measurements/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "GET /api/measurements/{id}",
+          "app/api/measurements/[id]/route.ts:42",
+          "Measurement"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/measurements/[id]/route.ts:42"
+        ],
+        "stores": [
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "POST /api/measurements/compare",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/measurements/measurement-history.tsx:27",
+          "POST /api/measurements/compare",
+          "app/api/measurements/compare/route.ts:28",
+          "Measurement"
+        ],
+        "caller_locations": [
+          "components/measurements/measurement-history.tsx:27"
+        ],
+        "handler_locations": [
+          "app/api/measurements/compare/route.ts:28"
+        ],
+        "stores": [
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "DELETE /api/measurements/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/measurements/measurement-history.tsx:46",
+          "DELETE /api/measurements/{id}",
+          "app/api/measurements/[id]/route.ts:138",
+          "Measurement"
+        ],
+        "caller_locations": [
+          "components/measurements/measurement-history.tsx:46"
+        ],
+        "handler_locations": [
+          "app/api/measurements/[id]/route.ts:138"
+        ],
+        "stores": [
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "PATCH /api/measurements/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "no static caller found",
+          "PATCH /api/measurements/{id}",
+          "app/api/measurements/[id]/route.ts:89",
+          "Measurement"
+        ],
+        "caller_locations": [],
+        "handler_locations": [
+          "app/api/measurements/[id]/route.ts:89"
+        ],
+        "stores": [
+          "Measurement"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [
+      "API_HANDLER_WITHOUT_STATIC_CALLER"
+    ],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

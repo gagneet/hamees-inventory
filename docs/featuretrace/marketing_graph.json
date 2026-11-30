@@ -1,0 +1,33 @@
+{
+  "tag": "marketing",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 1,
+  "nodes": [
+    {
+      "file": "app/page.tsx",
+      "tag": "marketing",
+      "layer": "frontend",
+      "description": "page /",
+      "data_flow": "page / → no served API call or server function found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/page.tsx",
+      "to": "no served API call or server function found.",
+      "type": "data_flow",
+      "label": "page / → no served API call or server function found."
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": []
+  },
+  "feature_toggles": []
+}

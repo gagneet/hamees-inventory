@@ -1,0 +1,86 @@
+{
+  "tag": "audit-log",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 1,
+  "nodes": [
+    {
+      "file": "lib/audit.ts",
+      "tag": "audit-log",
+      "layer": "service",
+      "description": "data access for AuditLog",
+      "data_flow": "API DELETE /api/purchase-orders/{id}, GET /api/dashboard/enhanced-stats, PATCH /api/admin/users/{id} and 11 more → audit → AuditLog (writes).",
+      "related": [
+        "app/api/inventory/accessories/[id]/route.ts",
+        "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+        "app/api/inventory/cloth/[id]/route.ts",
+        "app/api/inventory/reorder/run/route.ts",
+        "lib/reorder.ts",
+        "app/api/admin/users/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AuditLog"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "lib/audit.ts",
+      "to": "audit",
+      "type": "data_flow",
+      "label": "API DELETE /api/purchase-orders/{id}, GET /api/dashboard/enhanced-stats, PATCH /api/admin/users/{id} and 11 more → audit"
+    },
+    {
+      "from": "lib/audit.ts",
+      "to": "AuditLog (writes).",
+      "type": "data_flow",
+      "label": "audit → AuditLog (writes)."
+    },
+    {
+      "from": "lib/audit.ts",
+      "to": "app/api/inventory/accessories/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/audit.ts",
+      "to": "app/api/inventory/cloth/[id]/adjust-stock/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/audit.ts",
+      "to": "app/api/inventory/cloth/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/audit.ts",
+      "to": "app/api/inventory/reorder/run/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/audit.ts",
+      "to": "lib/reorder.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/audit.ts",
+      "to": "app/api/admin/users/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AuditLog"
+    ]
+  },
+  "feature_toggles": []
+}

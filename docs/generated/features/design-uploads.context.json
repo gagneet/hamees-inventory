@@ -1,0 +1,269 @@
+{
+  "group": "design-uploads",
+  "build": "repolens 0.3.0 caa2bc821d20 source 8cf541b77cd0 extras fastapi,sqlglot,tree-sitter",
+  "complete": true,
+  "note": "A feature group is a route area named by its first path segment, not a business feature.",
+  "pages": [],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/design-uploads",
+      "handlers": [
+        {
+          "symbol": "POST",
+          "file": "app/api/design-uploads/route.ts",
+          "line": 125
+        }
+      ],
+      "callers": [
+        "components/orders/order-item-detail-dialog.tsx:370"
+      ],
+      "stores": [
+        "DesignUpload",
+        "OrderItem"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/design-uploads/{id}",
+      "handlers": [
+        {
+          "symbol": "DELETE",
+          "file": "app/api/design-uploads/[id]/route.ts",
+          "line": 108
+        }
+      ],
+      "callers": [
+        "components/orders/order-item-detail-dialog.tsx:401"
+      ],
+      "stores": [
+        "DesignUpload"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/design-uploads/{id}",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/design-uploads/[id]/route.ts",
+          "line": 45
+        }
+      ],
+      "callers": [
+        "components/orders/order-item-detail-dialog.tsx:1023"
+      ],
+      "stores": [
+        "DesignUpload"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/design-uploads",
+      "handlers": [
+        {
+          "symbol": "GET",
+          "file": "app/api/design-uploads/route.ts",
+          "line": 71
+        }
+      ],
+      "callers": [
+        "components/orders/order-item-detail-dialog.tsx:260"
+      ],
+      "stores": [
+        "DesignUpload",
+        "OrderItem"
+      ],
+      "resolution": [
+        "exact"
+      ],
+      "served": true
+    }
+  ],
+  "files": [
+    {
+      "path": "app/api/design-uploads/[id]/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "app/api/design-uploads/route.ts",
+      "layer": "router"
+    },
+    {
+      "path": "components/orders/order-item-detail-dialog.tsx",
+      "layer": "frontend"
+    },
+    {
+      "path": "prisma/migrations/0_init/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000000_money_minor_units/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/migrations/20260912000100_item_status_po_links_settings/migration.sql",
+      "layer": "model"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "layer": "model"
+    },
+    {
+      "path": "scripts/fix-ownership.sql",
+      "layer": "model"
+    }
+  ],
+  "stores": [
+    {
+      "name": "OrderItem",
+      "kind": "postgres_table"
+    },
+    {
+      "name": "DesignUpload",
+      "kind": "postgres_table"
+    }
+  ],
+  "calls_to_other_groups": [],
+  "gaps": [],
+  "debugging": {
+    "mode": "static guidance; no code or production instrumentation is installed",
+    "impact_query": "repolens analyze --query design-uploads",
+    "traces": [
+      {
+        "request": "POST /api/design-uploads",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/orders/order-item-detail-dialog.tsx:370",
+          "POST /api/design-uploads",
+          "app/api/design-uploads/route.ts:125",
+          "DesignUpload",
+          "OrderItem"
+        ],
+        "caller_locations": [
+          "components/orders/order-item-detail-dialog.tsx:370"
+        ],
+        "handler_locations": [
+          "app/api/design-uploads/route.ts:125"
+        ],
+        "stores": [
+          "DesignUpload",
+          "OrderItem"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "DELETE /api/design-uploads/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/orders/order-item-detail-dialog.tsx:401",
+          "DELETE /api/design-uploads/{id}",
+          "app/api/design-uploads/[id]/route.ts:108",
+          "DesignUpload"
+        ],
+        "caller_locations": [
+          "components/orders/order-item-detail-dialog.tsx:401"
+        ],
+        "handler_locations": [
+          "app/api/design-uploads/[id]/route.ts:108"
+        ],
+        "stores": [
+          "DesignUpload"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/design-uploads/{id}",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/orders/order-item-detail-dialog.tsx:1023",
+          "GET /api/design-uploads/{id}",
+          "app/api/design-uploads/[id]/route.ts:45",
+          "DesignUpload"
+        ],
+        "caller_locations": [
+          "components/orders/order-item-detail-dialog.tsx:1023"
+        ],
+        "handler_locations": [
+          "app/api/design-uploads/[id]/route.ts:45"
+        ],
+        "stores": [
+          "DesignUpload"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      },
+      {
+        "request": "GET /api/design-uploads",
+        "direction": "feature endpoint",
+        "served": true,
+        "static_chain": [
+          "components/orders/order-item-detail-dialog.tsx:260",
+          "GET /api/design-uploads",
+          "app/api/design-uploads/route.ts:71",
+          "DesignUpload",
+          "OrderItem"
+        ],
+        "caller_locations": [
+          "components/orders/order-item-detail-dialog.tsx:260"
+        ],
+        "handler_locations": [
+          "app/api/design-uploads/route.ts:71"
+        ],
+        "stores": [
+          "DesignUpload",
+          "OrderItem"
+        ],
+        "resolution": [
+          "exact"
+        ],
+        "first_check": "the client and handler locations, then each store boundary"
+      }
+    ],
+    "diagnostics": [],
+    "safe_runtime_fields_if_instrumented": [
+      "trace or request id",
+      "route template",
+      "HTTP method",
+      "status code",
+      "duration",
+      "error class",
+      "store operation"
+    ],
+    "do_not_record": [
+      "request or response bodies",
+      "authorization headers",
+      "cookies",
+      "secrets"
+    ]
+  },
+  "unknowns": [
+    "Business purpose and rules: the source shows what the code touches, not why.",
+    "Authorization: middleware, guards and server-action checks are not modelled.",
+    "Request and response shapes the source does not declare as models.",
+    "Runtime behaviour: which branches run, feature flags, environment configuration."
+  ]
+}

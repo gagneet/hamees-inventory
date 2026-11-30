@@ -1,0 +1,302 @@
+{
+  "tag": "enquiries",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 7,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/enquiries/page.tsx",
+      "tag": "enquiries",
+      "layer": "frontend",
+      "description": "page /enquiries",
+      "data_flow": "page /enquiries → GET /api/enquiries, PATCH /api/enquiries/{id}, POST /api/enquiries/{id}/convert → BusinessSettings, Customer, CustomerEnquiry.",
+      "related": [
+        "app/api/enquiries/[id]/convert/route.ts",
+        "app/api/enquiries/[id]/route.ts",
+        "app/api/enquiries/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/api/enquiries/[id]/convert/route.ts",
+      "tag": "enquiries",
+      "layer": "router",
+      "description": "API POST /api/enquiries/{id}/convert",
+      "data_flow": "page /enquiries → POST /api/enquiries/{id}/convert → BusinessSettings, Customer, CustomerEnquiry.",
+      "related": [
+        "lib/phone-lookup.ts",
+        "lib/settings.ts",
+        "app/(dashboard)/enquiries/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "Customer",
+        "CustomerEnquiry"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/enquiries/[id]/route.ts",
+      "tag": "enquiries",
+      "layer": "router",
+      "description": "API PATCH /api/enquiries/{id}",
+      "data_flow": "page /enquiries → PATCH /api/enquiries/{id} → CustomerEnquiry.",
+      "related": [
+        "app/(dashboard)/enquiries/page.tsx",
+        "lib/authz.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "CustomerEnquiry"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/enquiries/route.ts",
+      "tag": "enquiries",
+      "layer": "router",
+      "description": "API GET /api/enquiries",
+      "data_flow": "page /enquiries → GET /api/enquiries → CustomerEnquiry.",
+      "related": [
+        "app/(dashboard)/enquiries/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "CustomerEnquiry"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/public/enquiries/route.ts",
+      "tag": "enquiries",
+      "layer": "router",
+      "description": "API POST /api/public/enquiries",
+      "data_flow": "components/public/enquiry-form.tsx → POST /api/public/enquiries → BusinessSettings, CustomerEnquiry.",
+      "related": [
+        "lib/settings.ts",
+        "components/public/enquiry-form.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "CustomerEnquiry"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/order/page.tsx",
+      "tag": "enquiries",
+      "layer": "frontend",
+      "description": "page /order",
+      "data_flow": "page /order → server getAppSettings, queries in this file → BusinessSettings, GarmentPattern.",
+      "related": [
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/public/enquiry-form.tsx",
+      "tag": "enquiries",
+      "layer": "frontend",
+      "description": "API client for POST /api/public/enquiries",
+      "data_flow": "browser → POST /api/public/enquiries → BusinessSettings, CustomerEnquiry.",
+      "related": [
+        "app/api/public/enquiries/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/enquiries/page.tsx",
+      "to": "GET /api/enquiries, PATCH /api/enquiries/{id}, POST /api/enquiries/{id}/convert",
+      "type": "data_flow",
+      "label": "page /enquiries → GET /api/enquiries, PATCH /api/enquiries/{id}, POST /api/enquiries/{id}/convert"
+    },
+    {
+      "from": "app/(dashboard)/enquiries/page.tsx",
+      "to": "BusinessSettings, Customer, CustomerEnquiry.",
+      "type": "data_flow",
+      "label": "GET /api/enquiries, PATCH /api/enquiries/{id}, POST /api/enquiries/{id}/convert → BusinessSettings, Customer, CustomerEnquiry."
+    },
+    {
+      "from": "app/(dashboard)/enquiries/page.tsx",
+      "to": "app/api/enquiries/[id]/convert/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/enquiries/page.tsx",
+      "to": "app/api/enquiries/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/enquiries/page.tsx",
+      "to": "app/api/enquiries/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/enquiries/[id]/convert/route.ts",
+      "to": "POST /api/enquiries/{id}/convert",
+      "type": "data_flow",
+      "label": "page /enquiries → POST /api/enquiries/{id}/convert"
+    },
+    {
+      "from": "app/api/enquiries/[id]/convert/route.ts",
+      "to": "BusinessSettings, Customer, CustomerEnquiry.",
+      "type": "data_flow",
+      "label": "POST /api/enquiries/{id}/convert → BusinessSettings, Customer, CustomerEnquiry."
+    },
+    {
+      "from": "app/api/enquiries/[id]/convert/route.ts",
+      "to": "lib/phone-lookup.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/enquiries/[id]/convert/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/enquiries/[id]/convert/route.ts",
+      "to": "app/(dashboard)/enquiries/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/enquiries/[id]/route.ts",
+      "to": "PATCH /api/enquiries/{id}",
+      "type": "data_flow",
+      "label": "page /enquiries → PATCH /api/enquiries/{id}"
+    },
+    {
+      "from": "app/api/enquiries/[id]/route.ts",
+      "to": "CustomerEnquiry.",
+      "type": "data_flow",
+      "label": "PATCH /api/enquiries/{id} → CustomerEnquiry."
+    },
+    {
+      "from": "app/api/enquiries/[id]/route.ts",
+      "to": "app/(dashboard)/enquiries/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/enquiries/[id]/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/enquiries/route.ts",
+      "to": "GET /api/enquiries",
+      "type": "data_flow",
+      "label": "page /enquiries → GET /api/enquiries"
+    },
+    {
+      "from": "app/api/enquiries/route.ts",
+      "to": "CustomerEnquiry.",
+      "type": "data_flow",
+      "label": "GET /api/enquiries → CustomerEnquiry."
+    },
+    {
+      "from": "app/api/enquiries/route.ts",
+      "to": "app/(dashboard)/enquiries/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/public/enquiries/route.ts",
+      "to": "POST /api/public/enquiries",
+      "type": "data_flow",
+      "label": "components/public/enquiry-form.tsx → POST /api/public/enquiries"
+    },
+    {
+      "from": "app/api/public/enquiries/route.ts",
+      "to": "BusinessSettings, CustomerEnquiry.",
+      "type": "data_flow",
+      "label": "POST /api/public/enquiries → BusinessSettings, CustomerEnquiry."
+    },
+    {
+      "from": "app/api/public/enquiries/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/public/enquiries/route.ts",
+      "to": "components/public/enquiry-form.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/order/page.tsx",
+      "to": "server getAppSettings, queries in this file",
+      "type": "data_flow",
+      "label": "page /order → server getAppSettings, queries in this file"
+    },
+    {
+      "from": "app/order/page.tsx",
+      "to": "BusinessSettings, GarmentPattern.",
+      "type": "data_flow",
+      "label": "server getAppSettings, queries in this file → BusinessSettings, GarmentPattern."
+    },
+    {
+      "from": "app/order/page.tsx",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/public/enquiry-form.tsx",
+      "to": "POST /api/public/enquiries",
+      "type": "data_flow",
+      "label": "browser → POST /api/public/enquiries"
+    },
+    {
+      "from": "components/public/enquiry-form.tsx",
+      "to": "BusinessSettings, CustomerEnquiry.",
+      "type": "data_flow",
+      "label": "POST /api/public/enquiries → BusinessSettings, CustomerEnquiry."
+    },
+    {
+      "from": "components/public/enquiry-form.tsx",
+      "to": "app/api/public/enquiries/route.ts",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "BusinessSettings",
+      "Customer",
+      "CustomerEnquiry"
+    ]
+  },
+  "feature_toggles": []
+}

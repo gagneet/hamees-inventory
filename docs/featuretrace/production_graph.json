@@ -1,0 +1,514 @@
+{
+  "tag": "production",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 12,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/orders/production/page.tsx",
+      "tag": "production",
+      "layer": "frontend",
+      "description": "page /orders/production",
+      "data_flow": "page /orders/production → queries in this file → OrderItem.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/(dashboard)/production/page.tsx",
+      "tag": "production",
+      "layer": "frontend",
+      "description": "page /production",
+      "data_flow": "page /production → no served API call or server function found.",
+      "related": [],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/(dashboard)/production/tailors/page.tsx",
+      "tag": "production",
+      "layer": "frontend",
+      "description": "page /production/tailors",
+      "data_flow": "page /production/tailors → server loadProductionOverview → BusinessSettings, OrderHistory, OrderItem and 1 more.",
+      "related": [
+        "app/api/production/_lib/workload.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "tag": "production",
+      "layer": "router",
+      "description": "API PATCH /api/orders/{id}/items/{itemId}/status",
+      "data_flow": "components/orders/item-status-control.tsx, components/orders/order-item-detail-dialog.tsx, components/orders/tailor-kanban.tsx → PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem.",
+      "related": [
+        "lib/item-status.ts",
+        "lib/authz.ts",
+        "components/orders/item-status-control.tsx",
+        "components/orders/order-item-detail-dialog.tsx",
+        "components/orders/tailor-kanban.tsx",
+        "lib/order-finance.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Order",
+        "OrderHistory",
+        "OrderItem"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/production/_lib/workload.ts",
+      "tag": "production",
+      "layer": "service",
+      "description": "data access for OrderHistory, OrderItem, User",
+      "data_flow": "API GET /api/dashboard/enhanced-stats, GET /api/production/workload → completedItemsTodayByTailor, countCompletedItemsToday, itemsReadySince and 2 more → OrderHistory (reads), OrderItem (reads), User (reads).",
+      "related": [
+        "app/api/dashboard/enhanced-stats/route.ts",
+        "app/api/dashboard/enhanced-stats/sections.ts",
+        "app/api/production/workload/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "OrderHistory",
+        "OrderItem",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/production/assign/route.ts",
+      "tag": "production",
+      "layer": "router",
+      "description": "API POST /api/production/assign",
+      "data_flow": "components/production/assign.ts → POST /api/production/assign → AuditLog, OrderHistory, OrderItem and 1 more.",
+      "related": [
+        "components/production/assign.ts",
+        "lib/audit.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "AuditLog",
+        "OrderHistory",
+        "OrderItem",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/production/workload/route.ts",
+      "tag": "production",
+      "layer": "router",
+      "description": "API GET /api/production/workload",
+      "data_flow": "no static caller found → GET /api/production/workload → BusinessSettings, OrderHistory, OrderItem and 1 more.",
+      "related": [
+        "app/api/production/_lib/workload.ts",
+        "lib/settings.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "BusinessSettings",
+        "OrderHistory",
+        "OrderItem",
+        "User"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "components/orders/assign-tailor-dialog.tsx",
+      "tag": "production",
+      "layer": "frontend",
+      "description": "API client for GET /api/users",
+      "data_flow": "browser → GET /api/users → User.",
+      "related": [
+        "app/api/users/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/orders/item-status-control.tsx",
+      "tag": "production",
+      "layer": "frontend",
+      "description": "API client for PATCH /api/orders/{id}/items/{itemId}/status",
+      "data_flow": "browser → PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem.",
+      "related": [
+        "app/api/orders/[id]/items/[itemId]/status/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/orders/tailor-kanban.tsx",
+      "tag": "production",
+      "layer": "frontend",
+      "description": "API client for PATCH /api/orders/{id}/items/{itemId}/status",
+      "data_flow": "browser → PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem.",
+      "related": [
+        "app/api/orders/[id]/items/[itemId]/status/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "components/production/assign.ts",
+      "tag": "production",
+      "layer": "frontend",
+      "description": "API client for POST /api/production/assign",
+      "data_flow": "browser → POST /api/production/assign → AuditLog, OrderHistory, OrderItem and 1 more.",
+      "related": [
+        "app/api/production/assign/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "lib/item-status.ts",
+      "tag": "production",
+      "layer": "service",
+      "description": "data access for Order, OrderHistory",
+      "data_flow": "API PATCH /api/orders/{id}/items/{itemId}/status, PATCH /api/orders/{id}/status, POST /api/orders/{id}/split → syncOrderStatus → Order (reads, writes), OrderHistory (writes).",
+      "related": [
+        "app/api/orders/[id]/items/[itemId]/status/route.ts",
+        "app/api/orders/[id]/split/route.ts",
+        "app/api/orders/[id]/status/route.ts",
+        "app/(dashboard)/orders/[id]/page.tsx",
+        "app/(dashboard)/orders/production/page.tsx",
+        "components/orders/item-status-control.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "Order",
+        "OrderHistory"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/orders/production/page.tsx",
+      "to": "queries in this file",
+      "type": "data_flow",
+      "label": "page /orders/production → queries in this file"
+    },
+    {
+      "from": "app/(dashboard)/orders/production/page.tsx",
+      "to": "OrderItem.",
+      "type": "data_flow",
+      "label": "queries in this file → OrderItem."
+    },
+    {
+      "from": "app/(dashboard)/production/page.tsx",
+      "to": "no served API call or server function found.",
+      "type": "data_flow",
+      "label": "page /production → no served API call or server function found."
+    },
+    {
+      "from": "app/(dashboard)/production/tailors/page.tsx",
+      "to": "server loadProductionOverview",
+      "type": "data_flow",
+      "label": "page /production/tailors → server loadProductionOverview"
+    },
+    {
+      "from": "app/(dashboard)/production/tailors/page.tsx",
+      "to": "BusinessSettings, OrderHistory, OrderItem and 1 more.",
+      "type": "data_flow",
+      "label": "server loadProductionOverview → BusinessSettings, OrderHistory, OrderItem and 1 more."
+    },
+    {
+      "from": "app/(dashboard)/production/tailors/page.tsx",
+      "to": "app/api/production/_lib/workload.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "to": "PATCH /api/orders/{id}/items/{itemId}/status",
+      "type": "data_flow",
+      "label": "components/orders/item-status-control.tsx, components/orders/order-item-detail-dialog.tsx, components/orders/tailor-kanban.tsx → PATCH /api/orders/{id}/items/{itemId}/status"
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "to": "Order, OrderHistory, OrderItem.",
+      "type": "data_flow",
+      "label": "PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem."
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "to": "lib/item-status.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "to": "lib/authz.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "to": "components/orders/item-status-control.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "to": "components/orders/order-item-detail-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "to": "components/orders/tailor-kanban.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "to": "lib/order-finance.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/production/_lib/workload.ts",
+      "to": "completedItemsTodayByTailor, countCompletedItemsToday, itemsReadySince and 2 more",
+      "type": "data_flow",
+      "label": "API GET /api/dashboard/enhanced-stats, GET /api/production/workload → completedItemsTodayByTailor, countCompletedItemsToday, itemsReadySince and 2 more"
+    },
+    {
+      "from": "app/api/production/_lib/workload.ts",
+      "to": "OrderHistory (reads), OrderItem (reads), User (reads).",
+      "type": "data_flow",
+      "label": "completedItemsTodayByTailor, countCompletedItemsToday, itemsReadySince and 2 more → OrderHistory (reads), OrderItem (reads), User (reads)."
+    },
+    {
+      "from": "app/api/production/_lib/workload.ts",
+      "to": "app/api/dashboard/enhanced-stats/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/production/_lib/workload.ts",
+      "to": "app/api/dashboard/enhanced-stats/sections.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/production/_lib/workload.ts",
+      "to": "app/api/production/workload/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/production/assign/route.ts",
+      "to": "POST /api/production/assign",
+      "type": "data_flow",
+      "label": "components/production/assign.ts → POST /api/production/assign"
+    },
+    {
+      "from": "app/api/production/assign/route.ts",
+      "to": "AuditLog, OrderHistory, OrderItem and 1 more.",
+      "type": "data_flow",
+      "label": "POST /api/production/assign → AuditLog, OrderHistory, OrderItem and 1 more."
+    },
+    {
+      "from": "app/api/production/assign/route.ts",
+      "to": "components/production/assign.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/production/assign/route.ts",
+      "to": "lib/audit.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/production/workload/route.ts",
+      "to": "GET /api/production/workload",
+      "type": "data_flow",
+      "label": "no static caller found → GET /api/production/workload"
+    },
+    {
+      "from": "app/api/production/workload/route.ts",
+      "to": "BusinessSettings, OrderHistory, OrderItem and 1 more.",
+      "type": "data_flow",
+      "label": "GET /api/production/workload → BusinessSettings, OrderHistory, OrderItem and 1 more."
+    },
+    {
+      "from": "app/api/production/workload/route.ts",
+      "to": "app/api/production/_lib/workload.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/production/workload/route.ts",
+      "to": "lib/settings.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/assign-tailor-dialog.tsx",
+      "to": "GET /api/users",
+      "type": "data_flow",
+      "label": "browser → GET /api/users"
+    },
+    {
+      "from": "components/orders/assign-tailor-dialog.tsx",
+      "to": "User.",
+      "type": "data_flow",
+      "label": "GET /api/users → User."
+    },
+    {
+      "from": "components/orders/assign-tailor-dialog.tsx",
+      "to": "app/api/users/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/item-status-control.tsx",
+      "to": "PATCH /api/orders/{id}/items/{itemId}/status",
+      "type": "data_flow",
+      "label": "browser → PATCH /api/orders/{id}/items/{itemId}/status"
+    },
+    {
+      "from": "components/orders/item-status-control.tsx",
+      "to": "Order, OrderHistory, OrderItem.",
+      "type": "data_flow",
+      "label": "PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem."
+    },
+    {
+      "from": "components/orders/item-status-control.tsx",
+      "to": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/orders/tailor-kanban.tsx",
+      "to": "PATCH /api/orders/{id}/items/{itemId}/status",
+      "type": "data_flow",
+      "label": "browser → PATCH /api/orders/{id}/items/{itemId}/status"
+    },
+    {
+      "from": "components/orders/tailor-kanban.tsx",
+      "to": "Order, OrderHistory, OrderItem.",
+      "type": "data_flow",
+      "label": "PATCH /api/orders/{id}/items/{itemId}/status → Order, OrderHistory, OrderItem."
+    },
+    {
+      "from": "components/orders/tailor-kanban.tsx",
+      "to": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "components/production/assign.ts",
+      "to": "POST /api/production/assign",
+      "type": "data_flow",
+      "label": "browser → POST /api/production/assign"
+    },
+    {
+      "from": "components/production/assign.ts",
+      "to": "AuditLog, OrderHistory, OrderItem and 1 more.",
+      "type": "data_flow",
+      "label": "POST /api/production/assign → AuditLog, OrderHistory, OrderItem and 1 more."
+    },
+    {
+      "from": "components/production/assign.ts",
+      "to": "app/api/production/assign/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/item-status.ts",
+      "to": "syncOrderStatus",
+      "type": "data_flow",
+      "label": "API PATCH /api/orders/{id}/items/{itemId}/status, PATCH /api/orders/{id}/status, POST /api/orders/{id}/split → syncOrderStatus"
+    },
+    {
+      "from": "lib/item-status.ts",
+      "to": "Order (reads, writes), OrderHistory (writes).",
+      "type": "data_flow",
+      "label": "syncOrderStatus → Order (reads, writes), OrderHistory (writes)."
+    },
+    {
+      "from": "lib/item-status.ts",
+      "to": "app/api/orders/[id]/items/[itemId]/status/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/item-status.ts",
+      "to": "app/api/orders/[id]/split/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/item-status.ts",
+      "to": "app/api/orders/[id]/status/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/item-status.ts",
+      "to": "app/(dashboard)/orders/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/item-status.ts",
+      "to": "app/(dashboard)/orders/production/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "lib/item-status.ts",
+      "to": "components/orders/item-status-control.tsx",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "AuditLog",
+      "BusinessSettings",
+      "Order",
+      "OrderHistory",
+      "OrderItem",
+      "User"
+    ]
+  },
+  "feature_toggles": []
+}

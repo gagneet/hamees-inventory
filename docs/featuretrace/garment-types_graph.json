@@ -1,0 +1,293 @@
+{
+  "tag": "garment-types",
+  "generated_by": "repolens featuretrace map",
+  "node_count": 7,
+  "nodes": [
+    {
+      "file": "app/(dashboard)/garment-types/[id]/edit/page.tsx",
+      "tag": "garment-types",
+      "layer": "frontend",
+      "description": "page /garment-types/{id}/edit",
+      "data_flow": "page /garment-types/{id}/edit → GET /api/garment-patterns/{id}, GET /api/inventory/accessories, PATCH /api/garment-patterns/{id} → AccessoryInventory, GarmentAccessory, GarmentPattern.",
+      "related": [
+        "app/api/garment-patterns/[id]/route.ts",
+        "app/api/inventory/accessories/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/garment-types/[id]/page.tsx",
+      "tag": "garment-types",
+      "layer": "frontend",
+      "description": "page /garment-types/{id}",
+      "data_flow": "page /garment-types/{id} → DELETE /api/garment-patterns/{id}, GET /api/garment-patterns/{id} → GarmentPattern, OrderItem.",
+      "related": [
+        "app/api/garment-patterns/[id]/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/garment-types/new/page.tsx",
+      "tag": "garment-types",
+      "layer": "frontend",
+      "description": "page /garment-types/new",
+      "data_flow": "page /garment-types/new → GET /api/inventory/accessories, POST /api/garment-patterns → AccessoryInventory, GarmentPattern.",
+      "related": [
+        "app/api/garment-patterns/route.ts",
+        "app/api/inventory/accessories/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/(dashboard)/garment-types/page.tsx",
+      "tag": "garment-types",
+      "layer": "frontend",
+      "description": "page /garment-types",
+      "data_flow": "page /garment-types → GET /api/garment-patterns → GarmentPattern.",
+      "related": [
+        "app/api/garment-patterns/route.ts"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [],
+      "tests": [],
+      "line_no": 2
+    },
+    {
+      "file": "app/api/garment-patterns/[id]/accessories/route.ts",
+      "tag": "garment-types",
+      "layer": "router",
+      "description": "API GET /api/garment-patterns/{id}/accessories",
+      "data_flow": "components/orders/order-item-detail-dialog.tsx → GET /api/garment-patterns/{id}/accessories → GarmentAccessory, GarmentPattern.",
+      "related": [
+        "components/orders/order-item-detail-dialog.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "GarmentAccessory",
+        "GarmentPattern"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/garment-patterns/[id]/route.ts",
+      "tag": "garment-types",
+      "layer": "router",
+      "description": "API GET, PATCH, DELETE /api/garment-patterns/{id}",
+      "data_flow": "page /garment-types/{id}, page /garment-types/{id}/edit → GET, PATCH, DELETE /api/garment-patterns/{id} → GarmentAccessory, GarmentPattern, OrderItem.",
+      "related": [
+        "app/(dashboard)/garment-types/[id]/edit/page.tsx",
+        "app/(dashboard)/garment-types/[id]/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "GarmentAccessory",
+        "GarmentPattern",
+        "OrderItem"
+      ],
+      "tests": [],
+      "line_no": 1
+    },
+    {
+      "file": "app/api/garment-patterns/route.ts",
+      "tag": "garment-types",
+      "layer": "router",
+      "description": "API GET, POST /api/garment-patterns",
+      "data_flow": "page /garment-types/new, page /garment-types, page /orders/new → GET, POST /api/garment-patterns → GarmentPattern.",
+      "related": [
+        "app/(dashboard)/garment-types/new/page.tsx",
+        "app/(dashboard)/garment-types/page.tsx",
+        "app/(dashboard)/orders/new/page.tsx"
+      ],
+      "toggle": null,
+      "collections": [],
+      "tables": [
+        "GarmentPattern"
+      ],
+      "tests": [],
+      "line_no": 1
+    }
+  ],
+  "edges": [
+    {
+      "from": "app/(dashboard)/garment-types/[id]/edit/page.tsx",
+      "to": "GET /api/garment-patterns/{id}, GET /api/inventory/accessories, PATCH /api/garment-patterns/{id}",
+      "type": "data_flow",
+      "label": "page /garment-types/{id}/edit → GET /api/garment-patterns/{id}, GET /api/inventory/accessories, PATCH /api/garment-patterns/{id}"
+    },
+    {
+      "from": "app/(dashboard)/garment-types/[id]/edit/page.tsx",
+      "to": "AccessoryInventory, GarmentAccessory, GarmentPattern.",
+      "type": "data_flow",
+      "label": "GET /api/garment-patterns/{id}, GET /api/inventory/accessories, PATCH /api/garment-patterns/{id} → AccessoryInventory, GarmentAccessory, GarmentPattern."
+    },
+    {
+      "from": "app/(dashboard)/garment-types/[id]/edit/page.tsx",
+      "to": "app/api/garment-patterns/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/garment-types/[id]/edit/page.tsx",
+      "to": "app/api/inventory/accessories/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/garment-types/[id]/page.tsx",
+      "to": "DELETE /api/garment-patterns/{id}, GET /api/garment-patterns/{id}",
+      "type": "data_flow",
+      "label": "page /garment-types/{id} → DELETE /api/garment-patterns/{id}, GET /api/garment-patterns/{id}"
+    },
+    {
+      "from": "app/(dashboard)/garment-types/[id]/page.tsx",
+      "to": "GarmentPattern, OrderItem.",
+      "type": "data_flow",
+      "label": "DELETE /api/garment-patterns/{id}, GET /api/garment-patterns/{id} → GarmentPattern, OrderItem."
+    },
+    {
+      "from": "app/(dashboard)/garment-types/[id]/page.tsx",
+      "to": "app/api/garment-patterns/[id]/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/garment-types/new/page.tsx",
+      "to": "GET /api/inventory/accessories, POST /api/garment-patterns",
+      "type": "data_flow",
+      "label": "page /garment-types/new → GET /api/inventory/accessories, POST /api/garment-patterns"
+    },
+    {
+      "from": "app/(dashboard)/garment-types/new/page.tsx",
+      "to": "AccessoryInventory, GarmentPattern.",
+      "type": "data_flow",
+      "label": "GET /api/inventory/accessories, POST /api/garment-patterns → AccessoryInventory, GarmentPattern."
+    },
+    {
+      "from": "app/(dashboard)/garment-types/new/page.tsx",
+      "to": "app/api/garment-patterns/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/garment-types/new/page.tsx",
+      "to": "app/api/inventory/accessories/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/(dashboard)/garment-types/page.tsx",
+      "to": "GET /api/garment-patterns",
+      "type": "data_flow",
+      "label": "page /garment-types → GET /api/garment-patterns"
+    },
+    {
+      "from": "app/(dashboard)/garment-types/page.tsx",
+      "to": "GarmentPattern.",
+      "type": "data_flow",
+      "label": "GET /api/garment-patterns → GarmentPattern."
+    },
+    {
+      "from": "app/(dashboard)/garment-types/page.tsx",
+      "to": "app/api/garment-patterns/route.ts",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/garment-patterns/[id]/accessories/route.ts",
+      "to": "GET /api/garment-patterns/{id}/accessories",
+      "type": "data_flow",
+      "label": "components/orders/order-item-detail-dialog.tsx → GET /api/garment-patterns/{id}/accessories"
+    },
+    {
+      "from": "app/api/garment-patterns/[id]/accessories/route.ts",
+      "to": "GarmentAccessory, GarmentPattern.",
+      "type": "data_flow",
+      "label": "GET /api/garment-patterns/{id}/accessories → GarmentAccessory, GarmentPattern."
+    },
+    {
+      "from": "app/api/garment-patterns/[id]/accessories/route.ts",
+      "to": "components/orders/order-item-detail-dialog.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/garment-patterns/[id]/route.ts",
+      "to": "GET, PATCH, DELETE /api/garment-patterns/{id}",
+      "type": "data_flow",
+      "label": "page /garment-types/{id}, page /garment-types/{id}/edit → GET, PATCH, DELETE /api/garment-patterns/{id}"
+    },
+    {
+      "from": "app/api/garment-patterns/[id]/route.ts",
+      "to": "GarmentAccessory, GarmentPattern, OrderItem.",
+      "type": "data_flow",
+      "label": "GET, PATCH, DELETE /api/garment-patterns/{id} → GarmentAccessory, GarmentPattern, OrderItem."
+    },
+    {
+      "from": "app/api/garment-patterns/[id]/route.ts",
+      "to": "app/(dashboard)/garment-types/[id]/edit/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/garment-patterns/[id]/route.ts",
+      "to": "app/(dashboard)/garment-types/[id]/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/garment-patterns/route.ts",
+      "to": "GET, POST /api/garment-patterns",
+      "type": "data_flow",
+      "label": "page /garment-types/new, page /garment-types, page /orders/new → GET, POST /api/garment-patterns"
+    },
+    {
+      "from": "app/api/garment-patterns/route.ts",
+      "to": "GarmentPattern.",
+      "type": "data_flow",
+      "label": "GET, POST /api/garment-patterns → GarmentPattern."
+    },
+    {
+      "from": "app/api/garment-patterns/route.ts",
+      "to": "app/(dashboard)/garment-types/new/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/garment-patterns/route.ts",
+      "to": "app/(dashboard)/garment-types/page.tsx",
+      "type": "related",
+      "label": ""
+    },
+    {
+      "from": "app/api/garment-patterns/route.ts",
+      "to": "app/(dashboard)/orders/new/page.tsx",
+      "type": "related",
+      "label": ""
+    }
+  ],
+  "data_stores": {
+    "collections": [],
+    "postgres_tables": [
+      "GarmentAccessory",
+      "GarmentPattern",
+      "OrderItem"
+    ]
+  },
+  "feature_toggles": []
+}
