@@ -50,7 +50,7 @@ async function main() {
     data: {
       email: 'owner@hameesattire.com',
       password: hashedPassword,
-      name: 'Shop Owner',
+      name: 'Jagmeet Dhariwal',
       role: UserRole.OWNER,
       phone: '+91-8400008096',
     },
@@ -60,7 +60,7 @@ async function main() {
     data: {
       email: 'admin@hameesattire.com',
       password: hashedPassword,
-      name: 'Admin User',
+      name: 'Harlan Singh Pannu',
       role: UserRole.ADMIN,
       phone: '+91-8400008097',
     },
