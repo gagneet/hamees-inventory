@@ -1,7 +1,7 @@
 'use server'
 
 import { signOut as signOutFromAuth } from '@/lib/auth'
-import { redirect } from 'next/navigation'
+import { redirect, unstable_rethrow } from 'next/navigation'
 
 /**
  * Server action that signs out the current user.
@@ -10,10 +10,13 @@ import { redirect } from 'next/navigation'
  * function, which redirects the user to the staff login (`/login`) using the
  * `redirectTo` option — the root path is the public marketing site.
  *
- * If an error occurs during sign-out, the error is logged to the server
- * console and the user is redirected to the login page with an error query
- * parameter (`/login?error=signout`). Nothing renders that parameter today — it is a marker in
- * the URL for support, not a message the user sees.
+ * `signOutFromAuth` ends by throwing Next's redirect signal; `unstable_rethrow` passes that
+ * (and any other framework signal) through. Catching it used to log every successful sign-out
+ * as a failure and send the user to `/login?error=signout`.
+ *
+ * If a real error occurs during sign-out, it is logged to the server console and the user is
+ * redirected to `/login?error=signout`, where the login page says the sign-out may not have
+ * completed.
  *
  * This function is intended to be called from client components and manages
  * navigation via redirects instead of propagating errors to the caller.
@@ -25,6 +28,7 @@ export async function signOut() {
   try {
     await signOutFromAuth({ redirectTo: '/login' })
   } catch (error) {
+    unstable_rethrow(error)
     console.error('Failed to sign out:', error)
     redirect('/login?error=signout')
   }

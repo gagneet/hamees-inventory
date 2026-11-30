@@ -73,7 +73,12 @@ export async function GET(request: Request) {
       })) ?? []
 
     const counts =
-      (await prisma.customerEnquiry.groupBy({ by: ['status'], _count: { _all: true } })) ?? []
+      (await prisma.customerEnquiry.groupBy({
+        by: ['status'],
+        // Counts beside the status filter follow the type filter, so the numbers match the list
+        where: kind ? { kind } : undefined,
+        _count: { _all: true },
+      })) ?? []
 
     return NextResponse.json({
       enquiries,

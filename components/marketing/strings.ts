@@ -209,35 +209,35 @@ export const STR: Record<Lang, Strings> = {
 }
 
 export const COLLECTIONS = [
-  { key: 'bespoke', img: '/marketing/bespoke.png', name: 'Bespoke',
+  { key: 'bespoke', img: '/marketing/bespoke.webp', name: 'Bespoke',
     note: 'Cut from your pattern, nothing borrowed.',
     long: 'A full bespoke commission: your own paper pattern, cloth chosen together, three fittings and a canvas built by hand. This is the work the house is known for.',
     meta: 'From 6 weeks · 3 fittings' },
-  { key: 'suits', img: '/marketing/suits.png', name: 'Suits',
+  { key: 'suits', img: '/marketing/suits.webp', name: 'Suits',
     note: 'Two and three-piece, soft shoulder.',
     long: 'Business and occasion suiting in a soft Punjabi silhouette. Lightweight canvas for Amritsar summers, heavier worsteds for winter weddings.',
     meta: 'From 4 weeks · 2 fittings' },
-  { key: 'wedding', img: '/marketing/wedding.png', name: 'Wedding & Groom',
+  { key: 'wedding', img: '/marketing/wedding.webp', name: 'Wedding & Groom',
     note: 'Sherwani, bandhgala, the whole party.',
     long: 'Groom wear and family sets: sherwanis, bandhgalas, jodhpuris, with dupatta, safa and buttons matched to the cloth. Books out first every season.',
     meta: 'Book 8–10 weeks ahead' },
-  { key: 'art', img: '/marketing/handpainted.png', name: 'Hand-painted / Art',
+  { key: 'art', img: '/marketing/handpainted.webp', name: 'Hand-painted / Art',
     note: 'Painted linen, one of one.',
     long: 'Hand-painted linen developed by our creative head Harlagan Singh — bold outlines, earthy strokes, each piece finished as a single edition.',
     meta: 'One of one · 3 weeks' },
-  { key: 'celebrities', img: '/marketing/celebrities.png', name: 'Celebrities',
+  { key: 'celebrities', img: '/marketing/celebrities.webp', name: 'Celebrities',
     note: 'Stage, album and screen wardrobes.',
     long: 'Wardrobes built around the performer: sculpted tailoring and elevated Punjabi silhouettes for album shoots, tours and film.',
     meta: 'By arrangement' },
-  { key: 'accessories', img: '/marketing/accessories.png', name: 'Accessories',
+  { key: 'accessories', img: '/marketing/accessories.webp', name: 'Accessories',
     note: 'Buttons, ties, safa, squares.',
     long: 'The small pieces that finish a look: hand-knotted ties, pocket squares, safa cloth and buttons cut to match the garment.',
     meta: 'In store' },
 ]
 
 export const IG_IMGS = [
-  '/marketing/cafe.png', '/marketing/doors.png', '/marketing/handpainted.png',
-  '/marketing/suits.png', '/marketing/wedding.png', '/marketing/celebrities.png',
+  '/marketing/cafe.webp', '/marketing/doors.webp', '/marketing/handpainted.webp',
+  '/marketing/suits.webp', '/marketing/wedding.webp', '/marketing/celebrities.webp',
 ]
 
 export const STEPS = [

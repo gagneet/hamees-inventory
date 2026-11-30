@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams
   const { businessName, tagline } = await getAppSettings()
 
   return (
@@ -68,6 +69,12 @@ export default async function LoginPage() {
             <Scissors className="h-10 w-10 text-primary" />
             <h1 className="text-3xl font-bold text-primary">{businessName}</h1>
           </div>
+
+          {error === 'signout' && (
+            <p role="alert" className="mb-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+              Sign-out may not have completed. If this is a shared device, close the browser to end the session.
+            </p>
+          )}
 
           <LoginForm businessName={businessName} tagline={tagline} />
 
