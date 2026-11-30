@@ -88,7 +88,7 @@ async function main() {
     data: {
       email: 'admin@hameesattire.com',
       password: hashedPassword,
-      name: 'Harlan Singh Pannu',
+      name: 'Harlagan Singh Pannu',
       role: UserRole.ADMIN,
       phone: '+91 98765 43211',
     },

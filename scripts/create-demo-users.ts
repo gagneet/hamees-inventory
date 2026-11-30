@@ -26,7 +26,7 @@ const demoUsers: DemoUser[] = [
   {
     email: 'admin@hameesattire.com',
     password: 'admin123',
-    name: 'Harlan Singh Pannu',
+    name: 'Harlagan Singh Pannu',
     role: 'ADMIN',
     phone: '+91-9876543211',
   },
