@@ -69,13 +69,13 @@
         "static_chain": [
           "no static caller found",
           "POST /api/public/enquiries",
-          "app/api/public/enquiries/route.ts:83",
+          "app/api/public/enquiries/route.ts:85",
           "BusinessSettings",
           "CustomerEnquiry"
         ],
         "caller_locations": [],
         "handler_locations": [
-          "app/api/public/enquiries/route.ts:83"
+          "app/api/public/enquiries/route.ts:85"
         ],
         "stores": [
           "BusinessSettings",

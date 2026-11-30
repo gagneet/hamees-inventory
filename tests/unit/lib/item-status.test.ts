@@ -60,6 +60,11 @@ describe('checkItemStatusTransition', () => {
     expect(checkItemStatusTransition(owner, own('NEW'), 'CUTTING', 'CANCELLED')).toMatchObject({ ok: false, status: 400 })
   })
 
+  it('blocks changes on a delivered or cancelled item even when the order is still open', () => {
+    expect(checkItemStatusTransition(tailor, own('DELIVERED'), 'READY', 'READY')).toMatchObject({ ok: false, status: 400 })
+    expect(checkItemStatusTransition(owner, own('CANCELLED'), 'NEW', 'NEW')).toMatchObject({ ok: false, status: 400 })
+  })
+
   it("hides a colleague's item from a tailor (404)", () => {
     const item = { assignedTailorId: 'someone-else', status: 'CUTTING' }
     expect(checkItemStatusTransition(tailor, item, 'STITCHING', 'CUTTING')).toMatchObject({ ok: false, status: 404 })

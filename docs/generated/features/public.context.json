@@ -32,7 +32,7 @@
         {
           "symbol": "POST",
           "file": "app/api/public/enquiries/route.ts",
-          "line": 83
+          "line": 85
         }
       ],
       "callers": [
@@ -156,7 +156,7 @@
         "static_chain": [
           "components/public/enquiry-form.tsx:65",
           "POST /api/public/enquiries",
-          "app/api/public/enquiries/route.ts:83",
+          "app/api/public/enquiries/route.ts:85",
           "BusinessSettings",
           "CustomerEnquiry"
         ],
@@ -164,7 +164,7 @@
           "components/public/enquiry-form.tsx:65"
         ],
         "handler_locations": [
-          "app/api/public/enquiries/route.ts:83"
+          "app/api/public/enquiries/route.ts:85"
         ],
         "stores": [
           "BusinessSettings",

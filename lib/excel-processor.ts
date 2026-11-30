@@ -437,7 +437,7 @@ function generateSummary(result: UploadResult): string {
     `🔄 Duplicates Found: ${result.duplicateCount}`,
     `⏭️ Skipped: ${result.skippedCount}`,
     '',
-    `Success Rate: ${((result.successCount / result.totalRecords) * 100).toFixed(1)}%`
+    `Success Rate: ${result.totalRecords > 0 ? ((result.successCount / result.totalRecords) * 100).toFixed(1) : '0.0'}%`
   ]
 
   if (result.failureDetails.length > 0) {

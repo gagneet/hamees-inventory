@@ -106,6 +106,9 @@ export function checkItemStatusTransition(
   if (isTerminalStatus(orderStatus)) {
     return { ok: false, status: 400, reason: `Items of a ${orderStatus.toLowerCase()} order cannot change status` }
   }
+  if (isTerminalStatus(item.status)) {
+    return { ok: false, status: 400, reason: `A ${item.status.toLowerCase()} item cannot change status` }
+  }
   // Same test as canSeeAllOrders() in lib/authz
   const seesAll = hasPermission(actor.role, 'view_all_orders')
   if (!seesAll && item.assignedTailorId !== actor.id) {

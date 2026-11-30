@@ -38,7 +38,7 @@ mindmap
 | Method | Path | Handler | Callers | Stores | Resolution |
 |---|---|---|---|---|---|
 | POST | `/api/public/track-request` | app/api/public/track-request/route.ts:72 | none found | BusinessSettings, Order | exact |
-| POST | `/api/public/enquiries` | app/api/public/enquiries/route.ts:83 | components/public/enquiry-form.tsx:65 | BusinessSettings, CustomerEnquiry | exact |
+| POST | `/api/public/enquiries` | app/api/public/enquiries/route.ts:85 | components/public/enquiry-form.tsx:65 | BusinessSettings, CustomerEnquiry | exact |
 
 ## Pages
 
@@ -76,7 +76,7 @@ Start with `repolens analyze --query public`. If you add runtime telemetry, carr
 | Request | Direction | Static chain | First check | Resolution |
 |---|---|---|---|---|
 | `POST /api/public/track-request` | feature endpoint | no static caller found → POST /api/public/track-request → app/api/public/track-request/route.ts:72 → BusinessSettings → Order | the client and handler locations, then each store boundary | exact |
-| `POST /api/public/enquiries` | feature endpoint | components/public/enquiry-form.tsx:65 → POST /api/public/enquiries → app/api/public/enquiries/route.ts:83 → BusinessSettings → CustomerEnquiry | the client and handler locations, then each store boundary | exact |
+| `POST /api/public/enquiries` | feature endpoint | components/public/enquiry-form.tsx:65 → POST /api/public/enquiries → app/api/public/enquiries/route.ts:85 → BusinessSettings → CustomerEnquiry | the client and handler locations, then each store boundary | exact |
 
 ## Not known from the source
 

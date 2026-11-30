@@ -62,7 +62,9 @@ const enquirySchema = z.object({
 /** Salted so a stored hash cannot be reversed against the small space of IPv4 addresses. */
 function hashIp(ip: string): string | null {
   if (!ip || ip === 'unknown') return null
-  const salt = process.env.NEXTAUTH_SECRET ?? process.env.AUTH_SECRET ?? 'hamees-enquiry'
+  // No secret, no hash: a well-known salt would make every stored hash reversible
+  const salt = process.env.NEXTAUTH_SECRET ?? process.env.AUTH_SECRET
+  if (!salt) return null
   return createHash('sha256').update(`${salt}:${ip}`).digest('hex').slice(0, 32)
 }
 

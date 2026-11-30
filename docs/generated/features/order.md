@@ -63,7 +63,7 @@ Start with `repolens analyze --query order`. If you add runtime telemetry, carry
 
 | Request | Direction | Static chain | First check | Resolution |
 |---|---|---|---|---|
-| `POST /api/public/enquiries` | outbound request | no static caller found → POST /api/public/enquiries → app/api/public/enquiries/route.ts:83 → BusinessSettings → CustomerEnquiry | the client and handler locations, then each store boundary | exact |
+| `POST /api/public/enquiries` | outbound request | no static caller found → POST /api/public/enquiries → app/api/public/enquiries/route.ts:85 → BusinessSettings → CustomerEnquiry | the client and handler locations, then each store boundary | exact |
 
 ## Not known from the source
 
