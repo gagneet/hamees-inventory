@@ -6,7 +6,7 @@ name: repolens
 #
 # WHERE REPOLENS COMES FROM
 # The strata repository vendors a copy under tools/repolens (with VENDORED.json). Here it is
-# checked out from the public upstream repository at a pinned commit SHA instead: the same
+# checked out from the private upstream repository (read-only deploy key) at a pinned commit SHA instead: the same
 # reproducibility as a vendored copy (a SHA cannot move), without 4 MB of someone else's
 # tree in this one or a VENDORED.json to keep honest. To upgrade, bump REPOLENS_SHA, rerun
 # the commands in CLAUDE.md and commit the regenerated artefacts with it.
@@ -67,6 +67,8 @@ jobs:
           repository: gagneet/repository-lens
           ref: ${{ env.REPOLENS_SHA }}
           path: .repolens-tool
+          # The repository is private: a read-only deploy key held as a secret fetches it.
+          ssh-key: ${{ secrets.REPOLENS_DEPLOY_KEY }}
           persist-credentials: false
 
       - uses: actions/setup-python@v7
