@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "hamees-inventory",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Drafted by repolens from static evidence in the source. Gaps are listed per operation in x-repolens-gaps; nothing that the source does not declare is filled in."
   },
   "paths": {
