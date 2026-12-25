@@ -86,3 +86,7 @@ baseline = ".repolens/docstring_baseline.json"
 [docs.typescript]
 entry_points = ["lib"]
 tsconfig = "tsconfig.json"
+
+[report]
+# Folders semgrep reads; its rules come from [report] semgrep_config or REPOLENS_SEMGREP_CONFIG.
+semgrep_roots = ["app", "components", "lib"]

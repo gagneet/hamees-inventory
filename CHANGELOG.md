@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-25 — In-range security updates
+
+### Security
+- Lockfile updates inside the declared ranges for `source-map-js`, `cross-spawn`, `semver`, `es-toolkit`, `mysql2` and `effect`: 8 advisories (1 critical) down to 2 high. No override and no legacy peer flag.
+- The 2 left are `effect` and `mysql2` bundled in the Prisma command-line tool; no fixed release exists yet.
+
+### Changed
+- `repolens.toml` names the folders semgrep reads. Rebuild before the next start: the app was stopped when the lockfile changed.
+
 ## [1.0.1] - 2026-11-30 — Security upgrade, no package overrides, per-garment tailor dialog
 
 ### Security
